@@ -1151,6 +1151,51 @@ time, .article-read-time, .article-card-date, .project-card-date,
   padding-block-end: calc(var(--s-12) + env(safe-area-inset-bottom, 0px));
   font-size: var(--t-meta);
   color: var(--text-muted);
+  /* أفقٌ تحت الحقوق: تُترك مساحةٌ يظهر فيها الضوء والقناطر */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block-end: calc(clamp(13rem, 30vw, 22rem) + env(safe-area-inset-bottom, 0px));
+}
+/* الخلفية: سماء نقطية ومعبد على الساحل، أُعيد تلوينها بدرجات الحبر واللازوردي.
+   أفقياً ‎86%‎ يُبقي المعبد في الجوال حين يُقصّ الطرفان. عمودياً ‎64%‎ لا
+   أثر له إلا في الشاشات العريضة، حين تتمدّد الصورة بالعرض فيُقصّ ارتفاعها:
+   يبقى المعبد والأفق تحت سطر التذييل بدل أن يغيبا خلف ظلّه. */
+.footer::before,
+.footer::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.footer::before{
+  inset-block-start: -10%;
+  background: url('/assets/images/footer-horizon.webp') 86% 64% / cover no-repeat;
+}
+/* ظلّ من الأعلى يحمي النص، وعتمة خفيفة في الطرفين تعطي العمق */
+.footer::after{
+  background:
+    linear-gradient(to bottom,
+      var(--ink-1) 0%,
+      color-mix(in oklab, var(--ink-1) 82%, transparent) 30%,
+      color-mix(in oklab, var(--ink-1) 25%, transparent) 62%,
+      transparent 78%),
+    radial-gradient(120% 90% at 50% 100%, transparent 55%, color-mix(in oklab, var(--ink-1) 55%, transparent) 100%);
+}
+/* عمقٌ بالحركة: الأفق ينزل أبطأ من الصفحة وهي تبلغ نهايتها */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .footer::before{
+      animation: footer-depth linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 0%;
+    }
+  }
+}
+@keyframes footer-depth{
+  from{ transform: translateY(-8%) scale(1.06); }
+  to  { transform: none; }
 }
 /* في الرئيسية يتّصل بقسم التواصل الداكن، فلا ورق بينهما */
 .footer--joined{
