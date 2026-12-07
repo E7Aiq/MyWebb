@@ -1989,7 +1989,7 @@ const MANAGED_ASSETS = {
             { file: 'hero.css', note: 'الهيرو «الورق»: المدار والنقاط وزخرفة الريزو — بعد responsive.css كي يغلب على الشريط' }
         ],
         // صورة الهيرو هي LCP: تُحمَّل مسبقاً قبل أن يكتشفها المحلّل
-        preload: [{ href: '/assets/images/hero/profile-bust.webp', type: 'image/webp' }],
+        preload: [{ href: '/assets/images/hero/profile-bust-wide.webp', type: 'image/webp' }],
         js: ['js/i18n.js', 'js/covers.js', 'main.js', 'js/hero-orbit.js', 'animations.js', 'projects.js', 'js/articles-list.js']
     },
     '404.html': {

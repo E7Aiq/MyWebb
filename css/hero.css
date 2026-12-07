@@ -399,19 +399,20 @@
    كاملة بلا دائرة، خلفيتها ورقٌ قريب من ورق الموقع وحوافّها تذوب فيه. أمام:
    النصف السفلي (orbit-front) يمرّ فوق الصدر. النقاط روابط فتبقى فوق الكلّ. */
 .hero-bust{
+  /* الصدر والكتفان: القصّ بعرض الصورة كلّه، والوجه بمقاسه وموضعه كما كان */
   position: absolute;
-  left: 30%;
+  left: 23.94%;
   top: 12.96%;
-  inline-size: 42.857%;                    /* 300 من 700 */
-  block-size: 79.07%;                      /* 427 من 540 */
+  inline-size: 54.66%;                     /* 383 من 700 */
+  block-size: 88.96%;                      /* 480 من 540 */
   z-index: 1;
   -webkit-mask:
-    linear-gradient(to bottom, transparent 0, #000 7%, #000 66%, transparent 96%),
-    radial-gradient(ellipse 50% 72% at 50% 44%, #000 70%, transparent 100%);
+    linear-gradient(to bottom, transparent 0, #000 6%, #000 74%, transparent 97%),
+    radial-gradient(ellipse 50% 68% at 50% 46%, #000 76%, transparent 100%);
   -webkit-mask-composite: source-in;
           mask:
-    linear-gradient(to bottom, transparent 0, #000 7%, #000 66%, transparent 96%),
-    radial-gradient(ellipse 50% 72% at 50% 44%, #000 70%, transparent 100%);
+    linear-gradient(to bottom, transparent 0, #000 6%, #000 74%, transparent 97%),
+    radial-gradient(ellipse 50% 68% at 50% 46%, #000 76%, transparent 100%);
           mask-composite: intersect;
 }
 .hero-bust picture,
