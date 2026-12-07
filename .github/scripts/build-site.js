@@ -1987,7 +1987,7 @@ const MANAGED_ASSETS = {
             { file: 'article.css' },
             { file: 'responsive.css' }
         ],
-        js: ['js/i18n.js', 'js/covers.js', 'main.js', 'animations.js', 'projects.js', 'js/articles-list.js']
+        js: ['js/i18n.js', 'js/covers.js', 'main.js', 'js/hero-orbit.js', 'animations.js', 'projects.js', 'js/articles-list.js']
     },
     '404.html': {
         css: [

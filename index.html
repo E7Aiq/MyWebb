@@ -16,7 +16,7 @@
          يدوياً. لرفع الباعث: ارفع cacheBuster في data/site.json وحده. ── -->
     <!-- seo:assets:begin -->
     <!-- مورف الصورة بين القائمة والتفاصيل — يُسجَّل مبكّراً كي يُلتقط pagereveal -->
-    <script src="/js/view-transitions.js?v=r45"></script>
+    <script src="/js/view-transitions.js?v=r46"></script>
 
     <!-- تحميل مسبق لما يظهر فوق حدّ الشاشة فقط -->
     <link rel="preload" href="/assets/fonts/thmanyahserifdisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,12 +24,12 @@
     <link rel="preload" href="/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/css/style.css?v=r45">
-    <link rel="stylesheet" href="/css/animations.css?v=r45">
+    <link rel="stylesheet" href="/css/style.css?v=r46">
+    <link rel="stylesheet" href="/css/animations.css?v=r46">
     <!-- بطاقات المختارات: المشروع في project.css والمقال في article.css -->
-    <link rel="stylesheet" href="/css/project.css?v=r45">
-    <link rel="stylesheet" href="/css/article.css?v=r45">
-    <link rel="stylesheet" href="/css/responsive.css?v=r45">
+    <link rel="stylesheet" href="/css/project.css?v=r46">
+    <link rel="stylesheet" href="/css/article.css?v=r46">
+    <link rel="stylesheet" href="/css/responsive.css?v=r46">
     <!-- seo:assets:end -->
 
     <!-- Speculation Rules: يهيّئ روابط الموقع نفسها مسبقاً عند التلويح (moderate)
@@ -163,7 +163,7 @@
 <body>
     <a class="skip-link" data-en="Skip to content" href="#about">تخطَّ إلى المحتوى</a>
 
-    <nav class="navbar" id="navbar">
+    <nav class="navbar navbar--home" id="navbar">
         <div class="container nav-container">
             <!-- data-en على الاسم لا على الرابط: طبقة i18n تكتب textContent
                  فتمحو الشعار لو حمله الرابط نفسه. -->
@@ -194,73 +194,127 @@
     </nav>
 
     <main>
-        <!-- ── الهيرو: الاسم أطروحة، والصورة نافذة يدور حولها المدار ────────── -->
+        <!-- ── الهيرو: الشعار نظاماً بصرياً ─────────────────────────────────
+             الشعار ثلاثة مدارات مائلة حول نقطة. هنا الصورة هي النقطة، والمدارات
+             تحيط بها، وثلاث نقاط ملوّنة تسير عليها ببطء — كلّ نقطة رابطٌ إلى
+             صفحة. المدار هو التنقّل: لا مداخل ولا بطاقات تحت النص. -->
         <section class="hero" id="hero">
-            <div class="container hero-inner">
+            <div class="hero-inner">
                 <div class="hero-text">
-                    <h1 class="hero-title">
-                        <img class="hero-mark" src="assets/logos/mark.webp" alt="" aria-hidden="true"
-                             width="300" height="244" decoding="async">
-                        <!-- الاسم وحده. كان تحته سطر لاتيني ثابت «Mohammed
-                             Alzobaidi» يظهر دائماً؛ صار الاسم يتبع لغة
-                             الواجهة فلا تتكرّر الهوية مرّتين في الشاشة.
-                             salt مرّة واحدة في الجملة، على كلمة واحدة،
-                             ولا تُطبَّق على كلمتين متجاورتين. -->
-                        <span class="name-ar" data-en="Mohammed Alzobaidi">محمد <span class="swash">الزبيدي</span></span>
-                    </h1>
+                    <!-- salt على «الزبيدي» وحدها -->
+                    <h1 class="hero-name" data-en="Mohammed Alzobaidi"><span class="hero-name-line">محمد</span> <span class="hero-name-line swash">الزبيدي</span></h1>
                     <p class="hero-role" data-en="Data &amp; AI Solutions Developer">مطوّر حلول البيانات والذكاء الاصطناعي</p>
-                    <p class="hero-tagline" data-en="A number without context is noise; a question without a plan is ink on paper.">رقمٌ بلا سياق، ضجيج. وسؤالٌ بلا تخطيط، حبرٌ على ورق</p>
-
-                    <!-- «ذُرى» و«بان» بابان شقيقان: لكلٍّ شعاره واسمه وكلمة تشرح
-                         وجهته، بلون قسمه. والتواصل فعلٌ لا وجهة، فهو الزرّ الصلب. -->
-                    <div class="hero-cta">
-                        <a href="/projects/" class="hero-door brand-dhura" aria-label="ذُرى — مشاريعي" data-en-label="Dhura — My projects">
-                            <img src="assets/logos/dhura-20.webp" alt="" width="48" height="60" decoding="async">
-                            <span class="hero-door-word swash">ذُرى</span>
-                            <span class="hero-door-gloss" data-en="Projects">المشاريع</span>
-                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
-                        </a>
-                        <a href="/articles/" class="hero-door brand-ban" aria-label="بان — مدوّنتي" data-en-label="Ban — My writing">
-                            <img src="assets/logos/ban-20.webp" alt="" width="56" height="60" decoding="async">
-                            <span class="hero-door-word swash">بان</span>
-                            <span class="hero-door-gloss" data-en="Writing">المقالات</span>
-                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
-                        </a>
-                        <a href="#contact" class="btn btn-primary hero-contact" data-en="Get in touch">تواصل معي</a>
-                    </div>
+                    <p class="hero-line" data-en="A number without context is noise; a question without a plan is ink on paper.">رقمٌ بلا سياق، ضجيج. وسؤالٌ بلا تخطيط، حبرٌ على ورق</p>
+                    <!-- الزرّ يحمل الشعار نفسه بلون الورق (قناع من mark-20.webp المحمّل
+                         أصلاً في الشريط)، ومن خلفه مداران يمتدّان عبر اللازورد ويُقصّان عند
+                         حافّته. data-en على النصّ لا على الرابط: i18n يكتب textContent
+                         فيمحو ما سواه. -->
+                    <a href="/#contact" class="hero-cta">
+                        <span class="cta-mark" aria-hidden="true">
+                            <svg class="cta-orbit" viewBox="-17 -14 34 28" focusable="false">
+                                <g class="cta-arcs">
+                                    <ellipse class="cta-arc cta-arc--far" rx="62" ry="29" transform="rotate(-22)" stroke-dasharray="200 26 72"></ellipse>
+                                    <ellipse class="cta-arc cta-arc--mid" rx="36" ry="17.5" transform="rotate(-22)" stroke-dasharray="108 14 52"></ellipse>
+                                    <!-- قمرٌ على المدار البعيد ونظيره المقابل: يظهر من الزوج
+                                         ما يقع داخل الزرّ — الأيسر بالعربية والأيمن بالإنجليزية -->
+                                    <circle class="cta-moon" cx="-58.1" cy="21.4" r="2"></circle>
+                                    <circle class="cta-moon" cx="58.1" cy="-21.4" r="2"></circle>
+                                </g>
+                            </svg>
+                        </span>
+                        <span class="cta-text" data-en="Get in touch">تواصل معي</span>
+                    </a>
                 </div>
 
-                <!-- المدار من لقطة «عني»: نقطة ذُرى ونقطة بان حول من يتوسّطهما.
-                     نسختان من الإهليلج نفسه: الخلفية كاملة تمرّ وراء الرأس،
-                     والأمامية مقصوصة على نصفه القريب فتعود أمام الكتفين. -->
-                <div class="hero-image">
-                    <svg class="hero-orbit hero-orbit--back" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-                        <ellipse class="orbit-path" cx="300" cy="300" rx="285" ry="170" transform="rotate(-28 300 300)"></ellipse>
-                        <circle class="orbit-dot brand-ban" cx="509" cy="123" r="8"></circle>
-                    </svg>
-                    <div class="hero-portrait">
-                        <!-- الصورة الأهمّ في الموقع لا تتوقّف على صيغة واحدة:
-                             WebP لمن يدعمها، وJPEG لمن لا يدعمها (Safari دون 14،
-                             وبعض عارضات المعاينة). الملف الاحتياطي موجود أصلاً
-                             لأن og:image يستعمله، فلا وزن إضافي. -->
-                        <picture>
+                <!-- إحداثيات الرسم كلّها بوحدة التصميم: مركز الصورة (0,0)، وعلى
+                     الحاسوب الـ SVG بعرض 730px فالوحدة بكسل. الصورة <img> تحت
+                     الرسم تماماً كي تبقى WebP مع JPEG احتياطي وأولوية LCP. -->
+                <div class="hero-orbit">
+                    <div class="orbit-stage">
+                        <div class="hero-glow" aria-hidden="true"></div>
+                        <picture class="hero-photo">
                             <source srcset="assets/images/profile.webp" type="image/webp">
-                            <img src="assets/images/profile.jpg" alt="محمد الزبيدي" class="profile-img"
-                                 width="640" height="857" fetchpriority="high">
+                            <img src="assets/images/profile.jpg" alt="محمد الزبيدي"
+                                 width="640" height="857" fetchpriority="high" decoding="async">
                         </picture>
+
+                        <nav class="orbit-nav" aria-label="أقسام الموقع" data-en-label="Site sections">
+                            <svg class="orbit-svg" viewBox="-380 -300 730 570" focusable="false">
+                                <defs>
+                                    <!-- مسار النقطة الداخلية: خطّ منتصف الهلال (متوسّط حافّتيه: المركز
+                                         (-2.25، 1.25) ونصفا القطر 232×136.5)، لا حافّته الخارجية -->
+                                    <path id="orbitPathIn" d="M212.86 -85.66A232 136.5 -22 1 1 -217.36 88.16A232 136.5 -22 1 1 212.86 -85.66"></path>
+                                </defs>
+                                <g class="orbit-lines" aria-hidden="true">
+                                    <circle class="orbit-ring" r="118"></circle>
+                                    <!-- الداخلي هلالٌ كالشعار: سميك أسفل اليسار، شعرة أعلى اليمين -->
+                                    <path class="orbit-inner" fill-rule="evenodd"
+                                          d="M213.9 -85.0A235 140 -22 1 1 -221.9 91.0A235 140 -22 1 1 213.9 -85.0ZM211.8 -86.3A229 133 -22 1 1 -212.8 85.3A229 133 -22 1 1 211.8 -86.3Z"></path>
+                                    <!-- الأوسط: فجوة أسفل اليسار. الخارجي: فجوة أعلى اليمين -->
+                                    <path id="orbitPathMid" class="orbit-mid" pathLength="100" stroke-dasharray="40 14 46"
+                                          d="M260.7 -114.4A292 184 -22 1 1 -280.7 104.4A292 184 -22 1 1 260.7 -114.4"></path>
+                                    <path id="orbitPathOut" class="orbit-out" pathLength="100" stroke-dasharray="83 11 6"
+                                          d="M306.7 -143.4A348 228 -22 1 1 -338.7 117.4A348 228 -22 1 1 306.7 -143.4"></path>
+                                </g>
+
+                                <!-- دورة كاملة: 64s و88s و112s. البدء السالب يضع النقاط عند
+                                     12.5% و57% و71% من مساراتها، فتتوزّع ولا تتزاحم. -->
+                                <a class="orbit-link" href="/#about"
+                                   aria-label="عني — من أنا" data-en-label="About — Who I am">
+                                    <g class="orbit-mover">
+                                        <animateMotion dur="64s" begin="-8s" repeatCount="indefinite" calcMode="linear">
+                                            <mpath href="#orbitPathIn" xlink:href="#orbitPathIn"></mpath>
+                                        </animateMotion>
+                                        <g class="orbit-fix">
+                                            <g class="orbit-dot">
+                                                <circle class="orbit-hit" r="22"></circle>
+                                                <circle class="orbit-halo" r="10"></circle>
+                                                <circle class="orbit-focus" r="14"></circle>
+                                                <circle class="orbit-core" r="5"></circle>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </a>
+                                <a class="orbit-link brand-dhura" href="/projects/"
+                                   aria-label="ذُرى — المشاريع" data-en-label="Dhura — Projects">
+                                    <g class="orbit-mover">
+                                        <animateMotion dur="88s" begin="-50.16s" repeatCount="indefinite" calcMode="linear">
+                                            <mpath href="#orbitPathMid" xlink:href="#orbitPathMid"></mpath>
+                                        </animateMotion>
+                                        <g class="orbit-fix">
+                                            <g class="orbit-dot">
+                                                <circle class="orbit-hit" r="22"></circle>
+                                                <circle class="orbit-halo" r="10"></circle>
+                                                <circle class="orbit-focus" r="14"></circle>
+                                                <circle class="orbit-core" r="5"></circle>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </a>
+                                <a class="orbit-link brand-ban" href="/articles/"
+                                   aria-label="بان — المقالات" data-en-label="Ban — Writing">
+                                    <g class="orbit-mover">
+                                        <animateMotion dur="112s" begin="-79.52s" repeatCount="indefinite" calcMode="linear">
+                                            <mpath href="#orbitPathOut" xlink:href="#orbitPathOut"></mpath>
+                                        </animateMotion>
+                                        <g class="orbit-fix">
+                                            <g class="orbit-dot">
+                                                <circle class="orbit-hit" r="22"></circle>
+                                                <circle class="orbit-halo" r="10"></circle>
+                                                <circle class="orbit-focus" r="14"></circle>
+                                                <circle class="orbit-core" r="5"></circle>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </a>
+                            </svg>
+
+                            <!-- البطاقات تُوضع من js/hero-orbit.js فوق نقطتها، وتُحبس داخل الشاشة -->
+                            <span class="orbit-label" aria-hidden="true"><b data-en="About">عني</b> <span data-en="Who I am">من أنا</span></span>
+                            <span class="orbit-label" aria-hidden="true"><b>ذُرى</b> <span data-en="Projects">المشاريع</span></span>
+                            <span class="orbit-label" aria-hidden="true"><b>بان</b> <span data-en="Writing">المقالات</span></span>
+                        </nav>
                     </div>
-                    <svg class="hero-orbit hero-orbit--front" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-                        <defs>
-                            <clipPath id="orbitNear">
-                                <rect x="0" y="300" width="600" height="300" transform="rotate(-28 300 300)"></rect>
-                            </clipPath>
-                        </defs>
-                        <ellipse class="orbit-path" cx="300" cy="300" rx="285" ry="170" transform="rotate(-28 300 300)"
-                                 clip-path="url(#orbitNear)"></ellipse>
-                        <circle class="orbit-dot brand-dhura" cx="77.5" cy="468" r="10"></circle>
-                    </svg>
                 </div>
             </div>
         </section>
@@ -890,12 +944,13 @@
     </footer>
     <!-- seo:scripts:begin -->
     <!-- Scripts -->
-    <script src="/js/i18n.js?v=r45"></script>
-    <script src="/js/covers.js?v=r45"></script>
-    <script src="/main.js?v=r45"></script>
-    <script src="/animations.js?v=r45"></script>
-    <script src="/projects.js?v=r45"></script>
-    <script src="/js/articles-list.js?v=r45"></script>
+    <script src="/js/i18n.js?v=r46"></script>
+    <script src="/js/covers.js?v=r46"></script>
+    <script src="/main.js?v=r46"></script>
+    <script src="/js/hero-orbit.js?v=r46"></script>
+    <script src="/animations.js?v=r46"></script>
+    <script src="/projects.js?v=r46"></script>
+    <script src="/js/articles-list.js?v=r46"></script>
     <!-- seo:scripts:end -->
 </body>
 </html>

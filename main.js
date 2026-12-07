@@ -208,9 +208,14 @@
     }
 
     // ── تمرير سلس للمراسي ─────────────────────────────────────────────────
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    /* «/#contact» و«/#about» (زرّ الهيرو ونقطة «عني» في المدار) مراسٍ في
+       الصفحة نفسها حين نكون في الرئيسية، فتنزلق مثل «#contact» لا تقفز.
+       ‏a يطابق روابط SVG أيضاً. */
+    const onHome = sectionOf(window.location.pathname) === 'home';
+    document.querySelectorAll(onHome ? 'a[href^="#"], a[href^="/#"]' : 'a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
+            const raw = this.getAttribute('href') || '';
+            const href = raw.slice(raw.indexOf('#'));
             if (!href || href === '#') return;
 
             const target = document.querySelector(href);
