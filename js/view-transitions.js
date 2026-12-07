@@ -64,9 +64,9 @@
     return null;
   }
 
-  // ── باب القسم في الهيرو ⇆ شعار غلاف القسم ─────────────────────────────
-  // الطرفان صورتان للشعار نفسه بمقاسين، فيُسمّيان باسم واحد: الصغير في
-  // الباب يكبر إلى موضعه في مدار الغلاف.
+  // ── نقطة المدار في الهيرو ⇆ شعار غلاف القسم ───────────────────────────
+  // يُسمّى الطرفان باسم واحد: النقطة الصغيرة تكبر إلى موضع الشعار في مدار
+  // الغلاف، فتبدو الصفحة التالية كأنها تتفتّح من النقطة نفسها.
   var EMBLEM = 'vt-emblem';
 
   function indexSection(url) {
@@ -92,7 +92,8 @@
     if (!e.viewTransition) return;
     var section = indexSection(e.activation && e.activation.entry && e.activation.entry.url);
     if (!section) return;
-    var door = document.querySelector('.hero-door[href="/' + section + '/"] img');
+    // نقطة المدار المنقورة في الهيرو تكبر إلى شعار القسم في الصفحة التالية
+    var door = document.querySelector('.orbit-dot[href="/' + section + '/"]');
     if (door) nameFor(door, e, 'finished');
   });
 

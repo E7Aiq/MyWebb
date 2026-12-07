@@ -16,20 +16,23 @@
          يدوياً. لرفع الباعث: ارفع cacheBuster في data/site.json وحده. ── -->
     <!-- seo:assets:begin -->
     <!-- مورف الصورة بين القائمة والتفاصيل — يُسجَّل مبكّراً كي يُلتقط pagereveal -->
-    <script src="/js/view-transitions.js?v=r46"></script>
+    <script src="/js/view-transitions.js?v=r48"></script>
 
     <!-- تحميل مسبق لما يظهر فوق حدّ الشاشة فقط -->
     <link rel="preload" href="/assets/fonts/thmanyahserifdisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/thmanyahseriftext-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/images/hero/profile-bust.webp" as="image" type="image/webp" fetchpriority="high">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/css/style.css?v=r46">
-    <link rel="stylesheet" href="/css/animations.css?v=r46">
+    <link rel="stylesheet" href="/css/style.css?v=r48">
+    <link rel="stylesheet" href="/css/animations.css?v=r48">
     <!-- بطاقات المختارات: المشروع في project.css والمقال في article.css -->
-    <link rel="stylesheet" href="/css/project.css?v=r46">
-    <link rel="stylesheet" href="/css/article.css?v=r46">
-    <link rel="stylesheet" href="/css/responsive.css?v=r46">
+    <link rel="stylesheet" href="/css/project.css?v=r48">
+    <link rel="stylesheet" href="/css/article.css?v=r48">
+    <link rel="stylesheet" href="/css/responsive.css?v=r48">
+    <!-- الهيرو «الورق»: المدار والنقاط وزخرفة الريزو — بعد responsive.css كي يغلب على الشريط -->
+    <link rel="stylesheet" href="/css/hero.css?v=r48">
     <!-- seo:assets:end -->
 
     <!-- Speculation Rules: يهيّئ روابط الموقع نفسها مسبقاً عند التلويح (moderate)
@@ -194,125 +197,114 @@
     </nav>
 
     <main>
-        <!-- ── الهيرو: الشعار نظاماً بصرياً ─────────────────────────────────
-             الشعار ثلاثة مدارات مائلة حول نقطة. هنا الصورة هي النقطة، والمدارات
-             تحيط بها، وثلاث نقاط ملوّنة تسير عليها ببطء — كلّ نقطة رابطٌ إلى
-             صفحة. المدار هو التنقّل: لا مداخل ولا بطاقات تحت النص. -->
+        <!-- ── الهيرو: «الورق» — طباعة ريزو ──────────────────────────────────
+             الشعار ثلاثة مدارات مائلة حول نقطة؛ هنا الصورة هي النقطة، والمدارات
+             بحبرٍ مطبوع حولها، وثلاث نقاط ملوّنة تسير عليها ببطء — كلّ نقطة رابطٌ
+             إلى صفحة. المدار هو التنقّل: لا ذُرى ولا بان تحت النص. الزخرفة (كتل
+             الريزو وشبكات النقاط والحُبيبات) كلّها aria-hidden ولا تلمس النص. -->
         <section class="hero" id="hero">
-            <div class="hero-inner">
+            <div class="hero-grain" aria-hidden="true"></div>
+            <!-- كتل الزاويتين على الحاسوب -->
+            <div class="riso riso--orange riso--corner" aria-hidden="true"></div>
+            <div class="dotgrid dotgrid--orange dotgrid--corner" aria-hidden="true"></div>
+            <div class="riso riso--teal riso--corner" aria-hidden="true"></div>
+            <div class="dotgrid dotgrid--teal dotgrid--corner" aria-hidden="true"></div>
+
+            <div class="container hero-inner">
                 <div class="hero-text">
+                    <!-- كتل الجوال: البرتقالية بجانب «محمد»، والتركوازية بجانب «الزبيدي» -->
+                    <div class="riso riso--orange riso--side" aria-hidden="true"></div>
+                    <div class="dotgrid dotgrid--orange dotgrid--side" aria-hidden="true"></div>
+                    <div class="riso riso--teal riso--side" aria-hidden="true"></div>
+                    <div class="dotgrid dotgrid--teal dotgrid--side" aria-hidden="true"></div>
+
                     <!-- salt على «الزبيدي» وحدها -->
                     <h1 class="hero-name" data-en="Mohammed Alzobaidi"><span class="hero-name-line">محمد</span> <span class="hero-name-line swash">الزبيدي</span></h1>
                     <p class="hero-role" data-en="Data &amp; AI Solutions Developer">مطوّر حلول البيانات والذكاء الاصطناعي</p>
-                    <p class="hero-line" data-en="A number without context is noise; a question without a plan is ink on paper.">رقمٌ بلا سياق، ضجيج. وسؤالٌ بلا تخطيط، حبرٌ على ورق</p>
-                    <!-- الزرّ يحمل الشعار نفسه بلون الورق (قناع من mark-20.webp المحمّل
-                         أصلاً في الشريط)، ومن خلفه مداران يمتدّان عبر اللازورد ويُقصّان عند
-                         حافّته. data-en على النصّ لا على الرابط: i18n يكتب textContent
-                         فيمحو ما سواه. -->
-                    <a href="/#contact" class="hero-cta">
-                        <span class="cta-mark" aria-hidden="true">
-                            <svg class="cta-orbit" viewBox="-17 -14 34 28" focusable="false">
-                                <g class="cta-arcs">
-                                    <ellipse class="cta-arc cta-arc--far" rx="62" ry="29" transform="rotate(-22)" stroke-dasharray="200 26 72"></ellipse>
-                                    <ellipse class="cta-arc cta-arc--mid" rx="36" ry="17.5" transform="rotate(-22)" stroke-dasharray="108 14 52"></ellipse>
-                                    <!-- قمرٌ على المدار البعيد ونظيره المقابل: يظهر من الزوج
-                                         ما يقع داخل الزرّ — الأيسر بالعربية والأيمن بالإنجليزية -->
-                                    <circle class="cta-moon" cx="-58.1" cy="21.4" r="2"></circle>
-                                    <circle class="cta-moon" cx="58.1" cy="-21.4" r="2"></circle>
-                                </g>
-                            </svg>
-                        </span>
+                    <!-- على الجوال ينكسر بعد «ضجيج.» -->
+                    <p class="hero-line" data-en="A number without context is noise; a question without a plan is ink on paper.">رقمٌ بلا سياق، ضجيج.<br class="hero-br"> وسؤالٌ بلا تخطيط، حبرٌ على ورق</p>
+                    <!-- data-en على النصّ لا على الرابط: i18n يكتب textContent فيمحو الشعار -->
+                    <a href="#contact" class="hero-cta">
+                        <svg class="cta-orbits" viewBox="0 0 200 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                            <ellipse cx="62" cy="30" rx="70" ry="24" transform="rotate(-14 62 30)"></ellipse>
+                            <ellipse cx="62" cy="30" rx="112" ry="38" transform="rotate(-14 62 30)"></ellipse>
+                        </svg>
+                        <img class="cta-mark" src="assets/logos/mark-20.webp" alt="" width="132" height="107" decoding="async">
                         <span class="cta-text" data-en="Get in touch">تواصل معي</span>
                     </a>
                 </div>
 
-                <!-- إحداثيات الرسم كلّها بوحدة التصميم: مركز الصورة (0,0)، وعلى
-                     الحاسوب الـ SVG بعرض 730px فالوحدة بكسل. الصورة <img> تحت
-                     الرسم تماماً كي تبقى WebP مع JPEG احتياطي وأولوية LCP. -->
                 <div class="hero-orbit">
+                    <!-- المسرح بنسبة الـ viewBox (700×540) ومركز المدار (0,0) منه عند
+                         (360، 280). ثلاث طبقات: نصف المدار العلوي، ثم الصورة، ثم السفلي. -->
                     <div class="orbit-stage">
-                        <div class="hero-glow" aria-hidden="true"></div>
-                        <picture class="hero-photo">
-                            <source srcset="assets/images/profile.webp" type="image/webp">
-                            <img src="assets/images/profile.jpg" alt="محمد الزبيدي"
-                                 width="640" height="857" fetchpriority="high" decoding="async">
-                        </picture>
-
-                        <nav class="orbit-nav" aria-label="أقسام الموقع" data-en-label="Site sections">
-                            <svg class="orbit-svg" viewBox="-380 -300 730 570" focusable="false">
-                                <defs>
-                                    <!-- مسار النقطة الداخلية: خطّ منتصف الهلال (متوسّط حافّتيه: المركز
-                                         (-2.25، 1.25) ونصفا القطر 232×136.5)، لا حافّته الخارجية -->
-                                    <path id="orbitPathIn" d="M212.86 -85.66A232 136.5 -22 1 1 -217.36 88.16A232 136.5 -22 1 1 212.86 -85.66"></path>
-                                </defs>
-                                <g class="orbit-lines" aria-hidden="true">
-                                    <circle class="orbit-ring" r="118"></circle>
-                                    <!-- الداخلي هلالٌ كالشعار: سميك أسفل اليسار، شعرة أعلى اليمين -->
-                                    <path class="orbit-inner" fill-rule="evenodd"
-                                          d="M213.9 -85.0A235 140 -22 1 1 -221.9 91.0A235 140 -22 1 1 213.9 -85.0ZM211.8 -86.3A229 133 -22 1 1 -212.8 85.3A229 133 -22 1 1 211.8 -86.3Z"></path>
-                                    <!-- الأوسط: فجوة أسفل اليسار. الخارجي: فجوة أعلى اليمين -->
-                                    <path id="orbitPathMid" class="orbit-mid" pathLength="100" stroke-dasharray="40 14 46"
-                                          d="M260.7 -114.4A292 184 -22 1 1 -280.7 104.4A292 184 -22 1 1 260.7 -114.4"></path>
-                                    <path id="orbitPathOut" class="orbit-out" pathLength="100" stroke-dasharray="83 11 6"
-                                          d="M306.7 -143.4A348 228 -22 1 1 -338.7 117.4A348 228 -22 1 1 306.7 -143.4"></path>
+                        <svg class="orbit-svg" viewBox="-360 -280 700 540" width="700" height="540" aria-hidden="true" focusable="false">
+                            <defs>
+                                <!-- حبر الطباعة: ضجيجٌ يصير قناعاً لشفافية الخطّ -->
+                                <filter id="inkGrain" x="-5%" y="-5%" width="110%" height="110%">
+                                    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"></feTurbulence>
+                                    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="a"></feColorMatrix>
+                                    <feComposite in="SourceGraphic" in2="a" operator="in"></feComposite>
+                                </filter>
+                                <!-- الهلال رذاذٌ لا كتلة: إزاحة صغيرة وقناع أكثف -->
+                                <filter id="inkSpray" x="-5%" y="-5%" width="110%" height="110%">
+                                    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="n"></feTurbulence>
+                                    <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+                                    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.15" result="a"></feColorMatrix>
+                                    <feComposite in="d" in2="a" operator="in"></feComposite>
+                                </filter>
+                            <!-- العمق: الخطّ المائل عبر المركز يقسم المدار — العلوي خلف الرأس، والسفلي أمام الصدر -->
+                                <clipPath id="orbitBack"><rect x="-500" y="-500" width="1000" height="500" transform="rotate(-24)"></rect></clipPath>
+                                <clipPath id="orbitFront"><rect x="-500" y="0" width="1000" height="500" transform="rotate(-24)"></rect></clipPath>
+                                <g id="orbitInk">
+                                    <!-- خيطٌ شعريّ يصل انقطاع المدارين (نصف بكسل في كل مقاس): يبقى الانقطاع
+                                         شكلَ الهوية، ويُقرأ المدار مكتملاً -->
+                                    <path class="ring-thread" vector-effect="non-scaling-stroke" d="M259.6 -125.6A294 186 -24 1 1 -277.6 113.6A294 186 -24 1 1 259.6 -125.6"></path>
+                                    <path class="ring-thread" vector-effect="non-scaling-stroke" d="M297.3 -151.5A343 224 -24 1 1 -329.3 127.5A343 224 -24 1 1 297.3 -151.5"></path>
+                                    <g class="orbit-rings" filter="url(#inkGrain)">
+                                <path class="ring ring--inner" d="M208.9 -91.8A233 154 -24 1 1 -216.9 97.8A233 154 -24 1 1 208.9 -91.8"></path>
+                                <path class="ring ring--mid" pathLength="100" stroke-dasharray="40 14 46" d="M259.6 -125.6A294 186 -24 1 1 -277.6 113.6A294 186 -24 1 1 259.6 -125.6"></path>
+                                <path class="ring ring--out" pathLength="100" stroke-dasharray="83 11 6" d="M297.3 -151.5A343 224 -24 1 1 -329.3 127.5A343 224 -24 1 1 297.3 -151.5"></path>
+                            </g>
+                                    <path class="crescent" fill-rule="evenodd" filter="url(#inkSpray)" d="M208.9 -91.8A233 154 -24 1 1 -216.9 97.8A233 154 -24 1 1 208.9 -91.8ZM206.1 -93.1A225 146 -24 1 1 -204.9 89.9A225 146 -24 1 1 206.1 -93.1Z"></path>
                                 </g>
+                            </defs>
+                            <use href="#orbitInk" clip-path="url(#orbitBack)"></use>
+                            <!-- نُثار برتقالي حول الصورة (بذرة ثابتة 2026): أكثف أسفل اليسار وعلى اليمين -->
+                            <g class="specks"><circle cx="-52" cy="152.2" r="0.88" opacity="0.51"/><circle cx="170.2" cy="-19.1" r="1.73" opacity="0.67"/><circle cx="170.2" cy="-5.4" r="1.05" opacity="0.71"/><circle cx="-18.1" cy="149" r="1.31" opacity="0.81"/><circle cx="146.8" cy="-32.5" r="1.97" opacity="0.86"/><circle cx="209.1" cy="-74.7" r="1.39" opacity="0.44"/><circle cx="-75.8" cy="132.5" r="1.85" opacity="0.75"/><circle cx="133.6" cy="-29.5" r="1.64" opacity="0.58"/><circle cx="-56.8" cy="139.1" r="0.90" opacity="0.65"/><circle cx="157.5" cy="31.6" r="1.36" opacity="0.86"/><circle cx="5" cy="140.6" r="1.40" opacity="0.41"/><circle cx="-139.3" cy="28.1" r="0.81" opacity="0.75"/><circle cx="142.5" cy="47.8" r="1.35" opacity="0.51"/><circle cx="157.4" cy="34.7" r="1.32" opacity="0.63"/><circle cx="168.7" cy="-13.6" r="1.45" opacity="0.73"/><circle cx="-145.4" cy="85.8" r="1.86" opacity="0.62"/><circle cx="-50.5" cy="133" r="0.79" opacity="0.73"/><circle cx="145" cy="-90.1" r="1.90" opacity="0.53"/><circle cx="-145.6" cy="90.3" r="1.78" opacity="0.80"/><circle cx="124.5" cy="68.1" r="1.90" opacity="0.45"/><circle cx="175" cy="-96.4" r="1.39" opacity="0.63"/><circle cx="196.3" cy="-40.9" r="1.35" opacity="0.43"/><circle cx="-108.6" cy="137.7" r="1.26" opacity="0.62"/><circle cx="-104.4" cy="87.2" r="1.48" opacity="0.87"/><circle cx="-147.8" cy="102.2" r="1.69" opacity="0.88"/><circle cx="171.8" cy="-69.4" r="0.94" opacity="0.56"/><circle cx="162" cy="1.7" r="1.65" opacity="0.47"/><circle cx="31.8" cy="136" r="1.95" opacity="0.84"/><circle cx="-201.9" cy="23.6" r="1.73" opacity="0.86"/><circle cx="-153.5" cy="57.2" r="1.76" opacity="0.66"/><circle cx="-184.4" cy="97" r="0.81" opacity="0.57"/><circle cx="-147.7" cy="119.2" r="0.78" opacity="0.66"/><circle cx="-94.7" cy="103.8" r="1.94" opacity="0.69"/><circle cx="137.1" cy="30.2" r="1.40" opacity="0.62"/><circle cx="-42.5" cy="130.3" r="1.25" opacity="0.50"/><circle cx="148.4" cy="43.3" r="1.80" opacity="0.63"/><circle cx="132.9" cy="-62.5" r="1.64" opacity="0.84"/><circle cx="-13" cy="142.7" r="1.95" opacity="0.48"/><circle cx="156.8" cy="-36.8" r="1.28" opacity="0.61"/><circle cx="-98.7" cy="109.9" r="1.37" opacity="0.79"/><circle cx="-160.4" cy="50.7" r="1.16" opacity="0.64"/><circle cx="-180.1" cy="90.2" r="1.81" opacity="0.52"/><circle cx="128.5" cy="-122.8" r="1.26" opacity="0.79"/><circle cx="130.2" cy="-124" r="1.95" opacity="0.58"/><circle cx="-47.9" cy="141.8" r="0.89" opacity="0.76"/><circle cx="170" cy="-51.6" r="1.02" opacity="0.55"/><circle cx="-91.8" cy="114.6" r="1.94" opacity="0.49"/><circle cx="188.1" cy="-31.5" r="1.65" opacity="0.49"/><circle cx="188.5" cy="-82.7" r="1.11" opacity="0.56"/><circle cx="-104.6" cy="90.5" r="1.26" opacity="0.85"/><circle cx="138.3" cy="-22.7" r="0.78" opacity="0.46"/><circle cx="170.7" cy="-12" r="1.92" opacity="0.58"/><circle cx="156.2" cy="-94.1" r="1.91" opacity="0.56"/><circle cx="-67" cy="135.3" r="1.97" opacity="0.84"/><circle cx="166.8" cy="46" r="1.24" opacity="0.87"/><circle cx="-53.5" cy="147.8" r="1.30" opacity="0.41"/><circle cx="189.4" cy="-67.6" r="0.90" opacity="0.78"/><circle cx="-150.5" cy="-65.5" r="1.43" opacity="0.57"/><circle cx="175.6" cy="-24.4" r="0.90" opacity="0.46"/><circle cx="-102.4" cy="133.5" r="1.57" opacity="0.41"/><circle cx="141.9" cy="-49.9" r="1.28" opacity="0.51"/><circle cx="-164.8" cy="59.6" r="1.58" opacity="0.87"/><circle cx="135.7" cy="-47.9" r="0.78" opacity="0.54"/><circle cx="-134.1" cy="71.2" r="1.14" opacity="0.87"/><circle cx="163.4" cy="25.6" r="1.95" opacity="0.66"/><circle cx="-58.3" cy="143.7" r="1.69" opacity="0.56"/><circle cx="80.3" cy="113.4" r="1.96" opacity="0.74"/><circle cx="196.4" cy="-5.6" r="1.88" opacity="0.60"/><circle cx="142.7" cy="-45.4" r="1.79" opacity="0.57"/><circle cx="-69.2" cy="138.4" r="1.34" opacity="0.79"/><circle cx="133.5" cy="44" r="1.54" opacity="0.48"/><circle cx="129" cy="81.9" r="1.63" opacity="0.80"/><circle cx="132.8" cy="-44.1" r="1.22" opacity="0.77"/><circle cx="-94.3" cy="98.6" r="1.02" opacity="0.82"/><circle cx="8.7" cy="-144.9" r="1.94" opacity="0.59"/><circle cx="-167.1" cy="-17.5" r="0.95" opacity="0.65"/><circle cx="-109.8" cy="100.8" r="0.80" opacity="0.70"/><circle cx="130.6" cy="-62.9" r="1.12" opacity="0.67"/><circle cx="-178.8" cy="77.5" r="0.76" opacity="0.70"/><circle cx="-117.1" cy="108.6" r="1.77" opacity="0.85"/><circle cx="143.2" cy="-2.9" r="1.40" opacity="0.49"/><circle cx="-166.8" cy="35.6" r="1.85" opacity="0.72"/><circle cx="-151" cy="-17.4" r="1.21" opacity="0.51"/><circle cx="-123.3" cy="149.2" r="1.36" opacity="0.84"/><circle cx="156.1" cy="-36.9" r="1.52" opacity="0.72"/><circle cx="-151.3" cy="83.4" r="1.79" opacity="0.74"/><circle cx="-114.7" cy="123.5" r="0.85" opacity="0.79"/><circle cx="-76.1" cy="146.1" r="1.03" opacity="0.56"/><circle cx="-119.8" cy="97.9" r="1.88" opacity="0.76"/><circle cx="191.7" cy="-59.5" r="1.03" opacity="0.74"/><circle cx="-169.4" cy="100.7" r="1.26" opacity="0.80"/><circle cx="-177.6" cy="50.2" r="0.91" opacity="0.53"/><circle cx="130.9" cy="58.1" r="1.80" opacity="0.62"/><circle cx="-112.7" cy="151.1" r="1.45" opacity="0.46"/><circle cx="-92.8" cy="125.8" r="1.25" opacity="0.41"/><circle cx="180.7" cy="-48.9" r="1.90" opacity="0.85"/><circle cx="199.6" cy="-87.7" r="1.58" opacity="0.67"/><circle cx="-108.4" cy="148.9" r="1.66" opacity="0.41"/><circle cx="142.7" cy="24.6" r="1.17" opacity="0.72"/><circle cx="-167.8" cy="116.6" r="1.17" opacity="0.42"/><circle cx="-49.4" cy="129.2" r="1.81" opacity="0.53"/><circle cx="-128.1" cy="82.3" r="1.54" opacity="0.44"/><circle cx="146.4" cy="46.2" r="0.76" opacity="0.45"/><circle cx="-147.2" cy="101" r="0.96" opacity="0.55"/><circle cx="152.4" cy="49.8" r="1.60" opacity="0.68"/><circle cx="-104.6" cy="99.4" r="1.67" opacity="0.89"/><circle cx="157.4" cy="-99.2" r="1.18" opacity="0.57"/><circle cx="137" cy="41.2" r="1.85" opacity="0.82"/><circle cx="-130.9" cy="133" r="1.07" opacity="0.78"/><circle cx="-115.9" cy="96.1" r="1.80" opacity="0.60"/><circle cx="-134.1" cy="35.4" r="1.65" opacity="0.73"/><circle cx="180.1" cy="4.9" r="1.12" opacity="0.64"/><circle cx="-45.3" cy="135.9" r="1.15" opacity="0.57"/><circle cx="-153.2" cy="137.5" r="1.83" opacity="0.49"/><circle cx="-155.7" cy="-27" r="1.23" opacity="0.45"/><circle cx="139.3" cy="-51.9" r="1.33" opacity="0.50"/><circle cx="-52.2" cy="149.8" r="1.09" opacity="0.84"/><circle cx="-118.4" cy="119.2" r="1.80" opacity="0.56"/><circle cx="-137.6" cy="110.9" r="1.42" opacity="0.48"/><circle cx="120.3" cy="67.4" r="1.77" opacity="0.73"/><circle cx="-123.6" cy="125" r="0.79" opacity="0.79"/><circle cx="59.2" cy="123.7" r="1.43" opacity="0.58"/><circle cx="-116.7" cy="86.8" r="0.94" opacity="0.72"/><circle cx="-147.7" cy="92.4" r="0.79" opacity="0.51"/><circle cx="-59.5" cy="147.8" r="0.94" opacity="0.56"/><circle cx="134.2" cy="-29.8" r="0.76" opacity="0.45"/><circle cx="144.6" cy="-45.1" r="1.70" opacity="0.48"/><circle cx="-11.1" cy="148" r="1.28" opacity="0.62"/><circle cx="195.2" cy="5.1" r="1.02" opacity="0.48"/><circle cx="-145.2" cy="77.5" r="1.82" opacity="0.75"/><circle cx="-96.7" cy="-102.1" r="1.93" opacity="0.70"/><circle cx="-192.3" cy="84.4" r="1.67" opacity="0.46"/><circle cx="-95.2" cy="105.6" r="0.97" opacity="0.72"/><circle cx="-40.3" cy="154.5" r="1.98" opacity="0.42"/><circle cx="-86.6" cy="-116.4" r="1.74" opacity="0.54"/><circle cx="-198.6" cy="29.7" r="1.80" opacity="0.64"/><circle cx="-151.5" cy="118.9" r="1.45" opacity="0.88"/><circle cx="-65.4" cy="154.6" r="1.59" opacity="0.56"/><circle cx="-76" cy="142.9" r="1.33" opacity="0.57"/><circle cx="118.3" cy="-76" r="1.10" opacity="0.42"/><circle cx="136.6" cy="-24.8" r="1.90" opacity="0.68"/><circle cx="-74.4" cy="132.9" r="1.35" opacity="0.41"/><circle cx="125.3" cy="-68.9" r="0.88" opacity="0.45"/><circle cx="-137.2" cy="124.3" r="0.84" opacity="0.70"/><circle cx="-139.7" cy="-78.9" r="1.88" opacity="0.76"/><circle cx="-79.1" cy="152.3" r="1.61" opacity="0.60"/><circle cx="-161.9" cy="116.8" r="1.27" opacity="0.64"/><circle cx="132.4" cy="-114.6" r="1.49" opacity="0.64"/><circle cx="-197.6" cy="84.8" r="1.23" opacity="0.42"/><circle cx="-153.3" cy="80.6" r="1.08" opacity="0.62"/><circle cx="135.7" cy="15.7" r="1.50" opacity="0.66"/><circle cx="100.4" cy="96.9" r="1.02" opacity="0.44"/><circle cx="-88.8" cy="107.6" r="1.99" opacity="0.60"/><circle cx="-123" cy="79.7" r="1.08" opacity="0.80"/><circle cx="-124.5" cy="73.9" r="1.89" opacity="0.51"/><circle cx="192.5" cy="-36.9" r="1.45" opacity="0.85"/><circle cx="-151.5" cy="-68.4" r="1.62" opacity="0.82"/><circle cx="-193.1" cy="91.6" r="1.95" opacity="0.85"/><circle cx="-85.2" cy="-118" r="0.81" opacity="0.45"/><circle cx="175.1" cy="-19.9" r="0.80" opacity="0.86"/><circle cx="-148.2" cy="111.3" r="1.43" opacity="0.67"/><circle cx="-48.1" cy="128.1" r="1.19" opacity="0.67"/><circle cx="-98.9" cy="108.3" r="0.77" opacity="0.59"/><circle cx="-99.1" cy="107.8" r="1.45" opacity="0.65"/><circle cx="-85.1" cy="119.4" r="1.56" opacity="0.48"/><circle cx="-60.7" cy="125.1" r="1.93" opacity="0.83"/><circle cx="145" cy="65.5" r="1.34" opacity="0.75"/><circle cx="135.3" cy="-42.1" r="0.75" opacity="0.59"/><circle cx="-157.9" cy="2" r="1.46" opacity="0.66"/><circle cx="-186.3" cy="42" r="1.49" opacity="0.73"/><circle cx="-87.1" cy="119.7" r="1.59" opacity="0.74"/><circle cx="148" cy="14.2" r="1.41" opacity="0.89"/><circle cx="-124.3" cy="118.2" r="1.05" opacity="0.64"/><circle cx="-112.1" cy="-89.6" r="1.58" opacity="0.46"/><circle cx="-22.9" cy="145" r="1.14" opacity="0.60"/><circle cx="-69.1" cy="121.9" r="1.54" opacity="0.40"/><circle cx="139.4" cy="0.8" r="1.79" opacity="0.62"/><circle cx="-97.5" cy="142.5" r="1.66" opacity="0.82"/><circle cx="-173.9" cy="85.8" r="1.26" opacity="0.55"/><circle cx="-126.8" cy="52.2" r="1.02" opacity="0.75"/><circle cx="150.3" cy="55.8" r="1.25" opacity="0.83"/><circle cx="155.8" cy="-2.4" r="1.50" opacity="0.72"/><circle cx="-157.7" cy="89.6" r="1.13" opacity="0.67"/><circle cx="-48" cy="-129.7" r="1.90" opacity="0.52"/><circle cx="-144.7" cy="12.1" r="0.96" opacity="0.62"/><circle cx="158.6" cy="3.2" r="1.22" opacity="0.65"/><circle cx="-127.4" cy="116.7" r="1.17" opacity="0.55"/><circle cx="-179.3" cy="118.2" r="1.54" opacity="0.67"/><circle cx="161.3" cy="31.4" r="1.95" opacity="0.65"/><circle cx="154.2" cy="-32.7" r="1.24" opacity="0.51"/><circle cx="-47.6" cy="153.7" r="1.82" opacity="0.80"/><circle cx="150.5" cy="19" r="1.83" opacity="0.83"/><circle cx="-138.4" cy="110.5" r="1.34" opacity="0.81"/><circle cx="-134" cy="59.5" r="0.79" opacity="0.44"/><circle cx="-140.5" cy="106.9" r="1.54" opacity="0.90"/><circle cx="154.2" cy="13.6" r="1.15" opacity="0.85"/><circle cx="-136.6" cy="45.1" r="1.53" opacity="0.45"/><circle cx="-172.8" cy="101.3" r="1.84" opacity="0.68"/><circle cx="-95" cy="117.8" r="0.94" opacity="0.63"/><circle cx="137.3" cy="-30" r="2.00" opacity="0.80"/><circle cx="-164" cy="91.8" r="1.28" opacity="0.90"/><circle cx="-99.8" cy="95.4" r="1.34" opacity="0.77"/><circle cx="-137.1" cy="89.8" r="0.84" opacity="0.76"/><circle cx="-67.1" cy="123.5" r="1.82" opacity="0.70"/><circle cx="146.6" cy="8.5" r="1.75" opacity="0.79"/><circle cx="141.7" cy="-82.8" r="1.54" opacity="0.69"/><circle cx="133.8" cy="52.9" r="1.82" opacity="0.83"/><circle cx="-107.5" cy="96.4" r="1.27" opacity="0.42"/><circle cx="139.7" cy="-101.3" r="1.11" opacity="0.77"/><circle cx="170" cy="21.9" r="1.30" opacity="0.58"/><circle cx="-163.4" cy="-53.9" r="1.14" opacity="0.84"/><circle cx="-153.6" cy="25.4" r="1.15" opacity="0.86"/><circle cx="175.4" cy="-66.5" r="1.26" opacity="0.61"/><circle cx="-101.3" cy="115.7" r="1.78" opacity="0.62"/><circle cx="167.6" cy="3.9" r="1.46" opacity="0.58"/><circle cx="140.9" cy="-55.4" r="1.35" opacity="0.58"/><circle cx="-165.2" cy="74.1" r="1.83" opacity="0.55"/><circle cx="37" cy="-132.9" r="1.16" opacity="0.53"/><circle cx="-132.5" cy="30.6" r="1.02" opacity="0.44"/><circle cx="-51.5" cy="147.1" r="1.92" opacity="0.88"/><circle cx="-167" cy="33.8" r="1.52" opacity="0.54"/><circle cx="-155.8" cy="51.8" r="0.90" opacity="0.90"/><circle cx="37.6" cy="-131.9" r="1.49" opacity="0.77"/><circle cx="-163.1" cy="-14.1" r="0.78" opacity="0.79"/><circle cx="-173.9" cy="-37.7" r="1.45" opacity="0.82"/><circle cx="-138.3" cy="38.6" r="1.55" opacity="0.89"/><circle cx="-96.2" cy="120.3" r="0.81" opacity="0.63"/><circle cx="168.1" cy="12.6" r="1.73" opacity="0.54"/><circle cx="178.7" cy="-92.6" r="1.29" opacity="0.53"/><circle cx="148.6" cy="-49.5" r="1.70" opacity="0.74"/><circle cx="-103.8" cy="94.2" r="1.33" opacity="0.44"/><circle cx="-116.8" cy="-80.7" r="1.59" opacity="0.54"/><circle cx="-153.3" cy="5.8" r="0.87" opacity="0.67"/><circle cx="-29.3" cy="141.6" r="1.18" opacity="0.79"/><circle cx="-89.5" cy="109.5" r="1.44" opacity="0.74"/><circle cx="-59.6" cy="127.5" r="1.70" opacity="0.87"/><circle cx="-103" cy="149.4" r="1.49" opacity="0.71"/><circle cx="-207.7" cy="29.5" r="1.18" opacity="0.87"/><circle cx="164.1" cy="-26.5" r="1.90" opacity="0.86"/><circle cx="6" cy="146.8" r="1.64" opacity="0.50"/><circle cx="-197.7" cy="90.3" r="1.78" opacity="0.44"/><circle cx="-79.8" cy="143.1" r="1.79" opacity="0.86"/><circle cx="-131.3" cy="-64.4" r="1.85" opacity="0.73"/><circle cx="192.1" cy="13.7" r="1.00" opacity="0.71"/><circle cx="-145.1" cy="127.8" r="1.60" opacity="0.67"/><circle cx="78" cy="111.6" r="1.80" opacity="0.69"/><circle cx="-77.4" cy="113.7" r="1.56" opacity="0.84"/><circle cx="-36.8" cy="153.9" r="1.44" opacity="0.66"/><circle cx="131.6" cy="-119.9" r="1.86" opacity="0.79"/><circle cx="-121.5" cy="146.1" r="0.82" opacity="0.70"/></g>
+                            <g class="specks specks--navy"><circle cx="276.6" cy="181.9" r="2.54" opacity="0.56"/><circle cx="-211.8" cy="247.7" r="1.84" opacity="0.72"/><circle cx="-293.7" cy="-171.9" r="1.58" opacity="0.48"/><circle cx="-325.4" cy="-129.7" r="2.55" opacity="0.80"/><circle cx="-154.8" cy="-226.4" r="1.26" opacity="0.78"/><circle cx="203.5" cy="128.2" r="2.44" opacity="0.65"/><circle cx="-272.8" cy="-245.8" r="2.41" opacity="0.55"/><circle cx="113.9" cy="207.5" r="1.99" opacity="0.56"/><circle cx="309.6" cy="52.6" r="1.77" opacity="0.67"/><circle cx="-349.7" cy="21.3" r="1.30" opacity="0.80"/><circle cx="321.3" cy="-252.2" r="1.64" opacity="0.50"/><circle cx="-340.5" cy="-247.8" r="1.22" opacity="0.83"/></g>
+                        </svg>
+                        <!-- الصورة كاملة بلا دائرة: خلفيتها ورقٌ قريبٌ من ورق الموقع، وحوافّها
+                             تذوب فيه، فتبدو مطبوعة على الورقة نفسها -->
+                        <div class="hero-bust">
+                            <picture>
+                                <source srcset="assets/images/hero/profile-bust.webp" type="image/webp">
+                                <img src="assets/images/hero/profile-bust.jpg" alt="محمد الزبيدي"
+                                     width="600" height="854" fetchpriority="high" decoding="async">
+                            </picture>
+                        </div>
+                        <!-- الطبقة الأمامية: النصف السفلي من المدارات يمرّ فوق الصدر -->
+                        <svg class="orbit-front" viewBox="-360 -280 700 540" width="700" height="540" aria-hidden="true" focusable="false">
+                            <use href="#orbitInk" clip-path="url(#orbitFront)"></use>
+                        </svg>
 
-                                <!-- دورة كاملة: 64s و88s و112s. البدء السالب يضع النقاط عند
-                                     12.5% و57% و71% من مساراتها، فتتوزّع ولا تتزاحم. -->
-                                <a class="orbit-link" href="/#about"
-                                   aria-label="عني — من أنا" data-en-label="About — Who I am">
-                                    <g class="orbit-mover">
-                                        <animateMotion dur="64s" begin="-8s" repeatCount="indefinite" calcMode="linear">
-                                            <mpath href="#orbitPathIn" xlink:href="#orbitPathIn"></mpath>
-                                        </animateMotion>
-                                        <g class="orbit-fix">
-                                            <g class="orbit-dot">
-                                                <circle class="orbit-hit" r="22"></circle>
-                                                <circle class="orbit-halo" r="10"></circle>
-                                                <circle class="orbit-focus" r="14"></circle>
-                                                <circle class="orbit-core" r="5"></circle>
-                                            </g>
-                                        </g>
-                                    </g>
-                                </a>
-                                <a class="orbit-link brand-dhura" href="/projects/"
-                                   aria-label="ذُرى — المشاريع" data-en-label="Dhura — Projects">
-                                    <g class="orbit-mover">
-                                        <animateMotion dur="88s" begin="-50.16s" repeatCount="indefinite" calcMode="linear">
-                                            <mpath href="#orbitPathMid" xlink:href="#orbitPathMid"></mpath>
-                                        </animateMotion>
-                                        <g class="orbit-fix">
-                                            <g class="orbit-dot">
-                                                <circle class="orbit-hit" r="22"></circle>
-                                                <circle class="orbit-halo" r="10"></circle>
-                                                <circle class="orbit-focus" r="14"></circle>
-                                                <circle class="orbit-core" r="5"></circle>
-                                            </g>
-                                        </g>
-                                    </g>
-                                </a>
-                                <a class="orbit-link brand-ban" href="/articles/"
-                                   aria-label="بان — المقالات" data-en-label="Ban — Writing">
-                                    <g class="orbit-mover">
-                                        <animateMotion dur="112s" begin="-79.52s" repeatCount="indefinite" calcMode="linear">
-                                            <mpath href="#orbitPathOut" xlink:href="#orbitPathOut"></mpath>
-                                        </animateMotion>
-                                        <g class="orbit-fix">
-                                            <g class="orbit-dot">
-                                                <circle class="orbit-hit" r="22"></circle>
-                                                <circle class="orbit-halo" r="10"></circle>
-                                                <circle class="orbit-focus" r="14"></circle>
-                                                <circle class="orbit-core" r="5"></circle>
-                                            </g>
-                                        </g>
-                                    </g>
-                                </a>
-                            </svg>
-
-                            <!-- البطاقات تُوضع من js/hero-orbit.js فوق نقطتها، وتُحبس داخل الشاشة -->
-                            <span class="orbit-label" aria-hidden="true"><b data-en="About">عني</b> <span data-en="Who I am">من أنا</span></span>
-                            <span class="orbit-label" aria-hidden="true"><b>ذُرى</b> <span data-en="Projects">المشاريع</span></span>
-                            <span class="orbit-label" aria-hidden="true"><b>بان</b> <span data-en="Writing">المقالات</span></span>
+                        <!-- النقاط روابط حقيقية (44×44) تسير بـ offset-path على مسارات المدارات
+                             نفسها؛ يحسب js/hero-orbit.js المسار بالبكسل لكل مقاس. الدورة واحدة
+                             للثلاث (120s) والبدء متباعدٌ بثلث المسار (‎--start‎)، فتبقى النقاط
+                             متباعدة نحو 120° أبداً ولا تتقارب. -->
+                        <nav class="orbit-nav" aria-label="أقسام الموقع" data-en-label="Site sections">
+                            <a class="orbit-dot dot--inner" href="#about" data-ring="inner" style="--start: .138; --dur: 120s"
+                               aria-label="عنّي" data-en-label="About me">
+                                <span class="orbit-label" aria-hidden="true"><b data-en="About me">عنّي</b></span>
+                            </a>
+                            <a class="orbit-dot dot--mid" href="/projects/" data-ring="mid" style="--start: .4713; --dur: 120s"
+                               aria-label="ذُرى — المشاريع" data-en-label="Dhura — Projects">
+                                <span class="orbit-label" aria-hidden="true"><b>ذُرى</b> <span data-en="Projects">المشاريع</span></span>
+                            </a>
+                            <a class="orbit-dot dot--out" href="/articles/" data-ring="out" style="--start: .8046; --dur: 120s"
+                               aria-label="بان — المقالات" data-en-label="Ban — Writing">
+                                <span class="orbit-label" aria-hidden="true"><b>بان</b> <span data-en="Writing">المقالات</span></span>
+                            </a>
                         </nav>
                     </div>
                 </div>
@@ -944,13 +936,13 @@
     </footer>
     <!-- seo:scripts:begin -->
     <!-- Scripts -->
-    <script src="/js/i18n.js?v=r46"></script>
-    <script src="/js/covers.js?v=r46"></script>
-    <script src="/main.js?v=r46"></script>
-    <script src="/js/hero-orbit.js?v=r46"></script>
-    <script src="/animations.js?v=r46"></script>
-    <script src="/projects.js?v=r46"></script>
-    <script src="/js/articles-list.js?v=r46"></script>
+    <script src="/js/i18n.js?v=r48"></script>
+    <script src="/js/covers.js?v=r48"></script>
+    <script src="/main.js?v=r48"></script>
+    <script src="/js/hero-orbit.js?v=r48"></script>
+    <script src="/animations.js?v=r48"></script>
+    <script src="/projects.js?v=r48"></script>
+    <script src="/js/articles-list.js?v=r48"></script>
     <!-- seo:scripts:end -->
 </body>
 </html>

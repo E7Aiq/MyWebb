@@ -1985,8 +1985,11 @@ const MANAGED_ASSETS = {
             { file: 'animations.css' },
             { file: 'project.css', note: 'بطاقات المختارات: المشروع في project.css والمقال في article.css' },
             { file: 'article.css' },
-            { file: 'responsive.css' }
+            { file: 'responsive.css' },
+            { file: 'hero.css', note: 'الهيرو «الورق»: المدار والنقاط وزخرفة الريزو — بعد responsive.css كي يغلب على الشريط' }
         ],
+        // صورة الهيرو هي LCP: تُحمَّل مسبقاً قبل أن يكتشفها المحلّل
+        preload: [{ href: '/assets/images/hero/profile-bust.webp', type: 'image/webp' }],
         js: ['js/i18n.js', 'js/covers.js', 'main.js', 'js/hero-orbit.js', 'animations.js', 'projects.js', 'js/articles-list.js']
     },
     '404.html': {
@@ -2008,6 +2011,8 @@ function assetsRegion(cfg, v) {
     L.push('    <!-- تحميل مسبق لما يظهر فوق حدّ الشاشة فقط -->');
     PRELOAD_FONTS.forEach((f) =>
         L.push(`    <link rel="preload" href="/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`));
+    (cfg.preload || []).forEach((img) =>
+        L.push(`    <link rel="preload" href="${img.href}" as="image" type="${img.type}" fetchpriority="high">`));
     L.push('');
     L.push('    <!-- Styles -->');
     cfg.css.forEach((entry) => {

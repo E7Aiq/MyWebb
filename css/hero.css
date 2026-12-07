@@ -1,0 +1,460 @@
+@charset "UTF-8";
+/* ============================================================================
+   الهيرو «الورق» — طباعة ريزو على ورقٍ دافئ (الصفحة الرئيسية وحدها)
+
+   الشعار ثلاثة مدارات مائلة (−24°) حول نقطة؛ هنا الصورة هي النقطة، والمدارات
+   بحبرٍ مطبوع حولها، وثلاث نقاط تسير عليها ببطء — كلّ نقطة رابط. وحدات الرسم:
+   نصف قطر الصورة R = 132، والـ viewBox ‏(-360 -280 700 540) فمركز الصورة عند
+   51.4286% و51.8519% من المسرح.
+
+   الورق هو ورق الموقع نفسه (‎--bg-canvas‎) بلا تغيير في درجته — بقرار صاحب
+   الموقع. بقية الألوان (الحبر والنقاط والريزو) من التصميم المعتمد.
+   ============================================================================ */
+
+.hero{
+  --paper:   var(--bg-canvas);
+  --hair:    #DFD8CC;
+  --navy:    #19213A;
+  --ink:     #2B2F3F;
+  --ease:    cubic-bezier(.2, 0, 0, 1);
+  --stage:   min(400px, (100vw - 22px) * 1.0234);
+  --gutter-x: var(--gutter);
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: 0;
+  background: var(--paper);
+  color: var(--navy);
+}
+
+/* حُبيبات الورق فوق الهيرو كلّه. ضجيجٌ متوسّطه رماديّ وسط (128) بمزج overlay:
+   نقاطٌ أفتح وأغمق بالقدر نفسه، فيبقى لون الورق كما هو في بقية الموقع —
+   multiply كان يُعتمه بنحو 2%. */
+.hero-grain{
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: url('/assets/images/hero/paper-grain.png') repeat;
+  mix-blend-mode: overlay;
+  opacity: .55;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
+}
+
+.hero-inner{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 30px 48px;                /* 30: بطاقة النقطة العليا تبقى تحت الشريط */
+  text-align: center;
+}
+
+/* ── النص: هو الهيرو ──────────────────────────────────────────────────── */
+.hero-text{
+  position: relative;
+  inline-size: 100%;
+}
+
+.hero-name{
+  margin: 0 0 .3em;                        /* ذيل الياء المرسلة ينزل تحت السطر */
+  font-family: var(--font-display);
+  font-size: clamp(62px, 19vw, 100px);     /* ‎74px‎ على 390 */
+  font-weight: 700;
+  line-height: .97;
+  color: var(--navy);
+}
+.hero-name-line{ display: block; }
+.hero-name:lang(en){ letter-spacing: -0.03em; font-size: clamp(44px, 13.5vw, 84px); }
+
+.hero-role{
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #1C2236;
+}
+
+.hero-line{
+  margin: 0 0 28px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #67656C;
+}
+
+/* ── الزرّ: حبّة كحلية بالشعار أبيض ─────────────────────────────────────── */
+.hero-cta{
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  block-size: 54px;
+  padding-inline: 22px 28px;
+  border-radius: 999px;
+  background-color: #26314D;
+  background-image: url('/assets/images/hero/grain-light.png');
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 16px 30px -16px rgba(25, 33, 58, .6);
+  transition: translate 240ms var(--ease), box-shadow 240ms var(--ease), background-color 240ms var(--ease);
+}
+.hero-cta:hover{
+  color: #FFFFFF;
+  background-color: #2C3858;
+  translate: 0 -2px;
+  box-shadow: 0 22px 36px -18px rgba(25, 33, 58, .65);
+}
+.hero-cta:active{ translate: 0 0; }
+.hero-cta:focus-visible{ outline: 3px solid #1E3F95; outline-offset: 3px; }
+.cta-orbits{
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 1;
+  opacity: .2;
+  pointer-events: none;
+}
+.cta-mark{
+  inline-size: 30px;
+  block-size: auto;
+  filter: brightness(0) invert(1);
+}
+.cta-text{ position: relative; }
+
+/* ── المدار ───────────────────────────────────────────────────────────── */
+.hero-orbit{
+  order: -1;
+  display: flex;
+  justify-content: center;
+  inline-size: 100%;
+  margin-block-end: 18px;
+}
+.orbit-stage{
+  position: relative;
+  flex: none;
+  inline-size: var(--stage);
+  aspect-ratio: 700 / 540;
+  /* الصورة في منتصف العمود لا المسرح (هي عند 51.43% منه) */
+  translate: calc(var(--stage) * -0.014286) 0;
+}
+
+.orbit-svg{
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+.ring{ fill: none; stroke: var(--ink); }
+.ring--inner{ stroke-width: 1.4; }
+.ring--mid{ stroke-width: 1.7; }
+.ring--out{ stroke-width: 1.5; }
+.crescent{ fill: var(--ink); }
+.ring-thread{ fill: none; stroke: var(--ink); stroke-width: .5; opacity: .55; }
+.specks{ fill: #C4562C; }
+.specks--navy{ fill: var(--navy); }
+
+/* ── النقاط: روابط على المدارات ───────────────────────────────────────────
+   تسير بـ offset-path على مسار المدار نفسه بالبكسل (من js/hero-orbit.js لكل
+   مقاس). البدء السالب يضعها عند ‎--start‎ من مسارها. لا تظهر قبل أن يُحسب. */
+.orbit-dot{
+  --halo-size: 20px;
+  --core-size: 9px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  offset-anchor: 50% 50%;
+  offset-rotate: 0deg;
+  offset-distance: calc(var(--start) * 100%);
+  animation: orbit-run var(--dur) linear infinite;
+  animation-delay: calc(var(--start) * var(--dur) * -1);
+  -webkit-tap-highlight-color: transparent;
+}
+.orbit-stage:not(.is-ready) .orbit-dot{ visibility: hidden; }
+@keyframes orbit-run{
+  from{ offset-distance: 0%; }
+  to  { offset-distance: 100%; }
+}
+/* التحويم على المدار، أو التركيز، أو لمسةٌ أولى: كلّ النقاط تقف */
+.orbit-stage:hover .orbit-dot,
+.orbit-stage:focus-within .orbit-dot,
+.orbit-stage.is-armed .orbit-dot,
+.orbit-stage.is-offscreen .orbit-dot{ animation-play-state: paused; }
+
+/* هالة ملوّنة شفّافة، ثم حلقة ورقية رفيعة، ثم القلب */
+.orbit-dot::before,
+.orbit-dot::after{
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  translate: -50% -50%;
+  transition: scale 300ms var(--ease);
+}
+.orbit-dot::before{
+  inline-size: var(--halo-size);
+  block-size: var(--halo-size);
+  background: var(--halo);
+  opacity: .55;
+}
+.orbit-dot::after{
+  inline-size: var(--core-size);
+  block-size: var(--core-size);
+  background: var(--core);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.orbit-dot.is-active::before,
+.orbit-dot.is-active::after{ scale: 1.35; }
+.orbit-dot:focus{ outline: none; }
+.orbit-dot:focus-visible::before{ outline: 2px solid #1E3F95; outline-offset: 3px; opacity: .8; }
+
+.dot--out  { --core: #0B4F57; --halo: #6FA3A6; }
+.dot--mid  { --core: #B8431D; --halo: #E79A73; }
+.dot--inner{ --core: #1E3F95; --halo: #8EA3D8; }
+
+/* البطاقة: حبّةٌ ورقية فوق النقطة، لا تظهر قبل التحويم أو اللمسة الأولى.
+   ‎--shift‎ من السكربت يحبسها داخل الشاشة. */
+.orbit-label{
+  position: absolute;
+  left: 50%;
+  bottom: calc(50% + 17px);
+  translate: calc(-50% + var(--shift, 0px)) 4px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 10px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 6px 14px -8px rgba(25, 33, 58, .35);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #67656C;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms var(--ease), translate 220ms var(--ease);
+}
+.orbit-label b{ font-weight: 700; color: var(--navy); }
+.orbit-dot.is-active .orbit-label{ opacity: 1; translate: calc(-50% + var(--shift, 0px)) 0; }
+
+/* ── زخرفة الريزو ─────────────────────────────────────────────────────────
+   كتلٌ مطبوعة تنزف خارج الشاشة، تُمزج بالضرب كالحبر على الورق، وبجانبها
+   شبكات نقاط كحلية. على الجوال بجانب الاسم، وعلى الحاسوب في الزاويتين. */
+.riso,
+.dotgrid{
+  position: absolute;
+  pointer-events: none;
+}
+.riso{
+  background: no-repeat 0 0 / 100% 100%;
+  mix-blend-mode: multiply;
+}
+.riso--orange{ background-image: url('/assets/images/hero/riso-orange.webp'); }
+.riso--teal  { background-image: url('/assets/images/hero/riso-teal.webp'); }
+.dotgrid{
+  --gap: 9px;
+  background: radial-gradient(circle, var(--navy) 1.05px, transparent 1.6px) 0 0 / var(--gap) var(--gap);
+  opacity: .6;
+}
+
+/* الجوال: داخل عمود النص، تنزف خارج حافّة الشاشة (فيزيائياً: البرتقالي يساراً) */
+.riso--side{ inline-size: 74px; block-size: 110px; }
+.riso--side.riso--orange{ left: calc(var(--gutter-x) * -1 - 16px); top: -4px; }
+.riso--side.riso--teal  { right: calc(var(--gutter-x) * -1 - 16px); top: 64px; block-size: 90px; }
+/* الشبكتان على حافّة الكتلة لا بينها وبين الاسم: ذيل ياء «الزبيدي» يملأ عرض السطر */
+.dotgrid--side{ inline-size: 27px; block-size: 45px; }
+.dotgrid--side.dotgrid--orange{ left: calc(var(--gutter-x) * -1 + 18px); top: 8px; z-index: 1; }
+.dotgrid--side.dotgrid--teal  { right: calc(var(--gutter-x) * -1 + 18px); top: 84px; z-index: 1; }
+.riso--corner,
+.dotgrid--corner{ display: none; }
+
+/* ── اللوحي ──────────────────────────────────────────────────────────── */
+@media (min-width: 37.5rem){
+  .hero{ --stage: min(560px, (100vw - 22px) * 1.0234); }
+  .hero-role{ font-size: 21px; }
+  .hero-line{ font-size: 18px; }
+  .riso--side{ inline-size: 96px; block-size: 140px; }
+  .riso--side.riso--teal{ top: 84px; }
+  .dotgrid--side{ --gap: 11px; inline-size: 33px; block-size: 66px; }
+  .dotgrid--side.dotgrid--orange{ left: calc(var(--gutter-x) * -1 + 84px); }
+  .dotgrid--side.dotgrid--teal  { right: calc(var(--gutter-x) * -1 + 84px); top: 104px; }
+}
+
+/* ── الحاسوب: عمودان — المدار يساراً، والنص يميناً على حافّة الشريط ───────── */
+@media (min-width: 64rem){
+  .hero{
+    --stage: clamp(520px, 51.5vw, 742px);  /* الصورة ‎≈280px‎ على 1440 */
+    /* عرض شريط الزاوية الظاهر: ما بين حافّة الحاوية وحافّة الشاشة */
+    --corner: max(36px, (100vw - 75rem) / 2 - 16px);
+  }
+  .hero-inner{
+    display: grid;
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+    align-items: center;
+    min-block-size: calc(100vh - var(--nav-h));
+    min-block-size: calc(min(100svh, 900px) - var(--nav-h));
+    padding-block: 24px;
+    text-align: start;
+  }
+  .hero-orbit{ order: 0; margin: 0; }
+  .orbit-stage{ translate: none; }
+  .orbit-dot{ --halo-size: 24px; --core-size: 11px; }
+  .orbit-label{ font-size: 13px; }
+
+  .hero-name{ font-size: clamp(92px, 8.9vw, 128px); }
+  .hero-name:lang(en){ font-size: clamp(64px, 6vw, 96px); }
+  .hero-role{ font-size: clamp(18px, 1.75vw, 25px); margin-block-end: 10px; }
+  .hero-line{ font-size: clamp(17px, 1.4vw, 20px); margin-block-end: 36px; }
+  .hero-br{ display: none; }
+
+  .riso--side,
+  .dotgrid--side{ display: none; }
+  .riso--corner,
+  .dotgrid--corner{ display: block; }
+  .riso--corner{ inline-size: 150px; block-size: 236px; bottom: 0; }
+  .riso--corner.riso--orange{ left:  calc(var(--corner) - 150px); }
+  .riso--corner.riso--teal  { right: calc(var(--corner) - 150px); }
+  .dotgrid--corner{ --gap: 12px; inline-size: 48px; block-size: 72px; bottom: 24px; }
+  .dotgrid--corner.dotgrid--orange{ left:  calc(var(--corner) + 12px); }
+  .dotgrid--corner.dotgrid--teal  { right: calc(var(--corner) + 12px); }
+}
+
+/* ── الدخول: مرّة واحدة، هادئ ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference){
+  .hero-name,
+  .hero-role,
+  .hero-line,
+  .hero-cta{ animation: hero-rise 900ms var(--ease) both; }
+  .hero-name{ animation-delay: 150ms; }
+  .hero-role{ animation-delay: 300ms; }
+  .hero-line{ animation-delay: 400ms; }
+  .hero-cta { animation-delay: 650ms; }
+  .orbit-svg { animation: hero-fade 1200ms var(--ease) 300ms both; }
+}
+@keyframes hero-rise{ from{ opacity: 0; transform: translateY(16px); } }
+@keyframes hero-fade{ from{ opacity: 0; } }
+
+/* تقليل الحركة: لا دخول ولا دوران — النقاط ساكنة في مواضع بدئها */
+@media (prefers-reduced-motion: reduce){
+  .orbit-dot{ animation: none; }
+  .hero-cta,
+  .orbit-dot::before,
+  .orbit-dot::after,
+  .orbit-label{ transition: none; }
+  .hero-cta:hover{ translate: none; }
+}
+
+/* ── الشريط في الرئيسية: خلفيته كما في بقية الموقع، وشعرةٌ تحته ────────────
+   المنطق كما هو. */
+:root:has(.navbar--home){ --nav-h: 3.75rem; }              /* 60px */
+@media (min-width: 64rem){
+  :root:has(.navbar--home){ --nav-h: 4.75rem; }            /* 76px */
+}
+.navbar.navbar--home{ box-shadow: inset 0 -1px 0 #DFD8CC; }
+.navbar.navbar--home.is-scrolled{ box-shadow: inset 0 -1px 0 #DFD8CC, var(--shadow-1); }
+.navbar--home .logo{
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: #161D33;
+}
+.navbar--home .mobile-toggle span{ block-size: 1.25px; background: #161D33; }
+@media (min-width: 48.0625rem){
+  /* الوسوم (المشاريع/المقالات) تشرحها بطاقات المدار */
+  .navbar--home .nav-gloss{ display: none; }
+  .navbar--home .lang-toggle{
+    min-block-size: 2.25rem;
+    box-shadow: inset 0 0 0 1px #DFD8CC;
+    color: #161D33;
+  }
+  .navbar--home .lang-toggle:hover{ background: rgba(25, 33, 58, .05); }
+}
+
+/* ── عمق المدار: ثلاث طبقات ──────────────────────────────────────────────
+   خلف: النصف العلوي من المدارات (orbit-svg)، يمرّ وراء الرأس. وسط: الصورة
+   كاملة بلا دائرة، خلفيتها ورقٌ قريب من ورق الموقع وحوافّها تذوب فيه. أمام:
+   النصف السفلي (orbit-front) يمرّ فوق الصدر. النقاط روابط فتبقى فوق الكلّ. */
+.hero-bust{
+  position: absolute;
+  left: 30%;
+  top: 12.96%;
+  inline-size: 42.857%;                    /* 300 من 700 */
+  block-size: 79.07%;                      /* 427 من 540 */
+  z-index: 1;
+  -webkit-mask:
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 66%, transparent 96%),
+    radial-gradient(ellipse 50% 72% at 50% 44%, #000 70%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask:
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 66%, transparent 96%),
+    radial-gradient(ellipse 50% 72% at 50% 44%, #000 70%, transparent 100%);
+          mask-composite: intersect;
+}
+.hero-bust picture,
+.hero-bust img{ display: block; inline-size: 100%; block-size: 100%; }
+.hero-bust img{ object-fit: cover; }
+@media (prefers-reduced-motion: no-preference){
+  .hero-bust{ animation: hero-fade 900ms var(--ease) 100ms both; }
+  .orbit-front{ animation: hero-fade 1200ms var(--ease) 300ms both; }
+}
+.orbit-front{
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.orbit-dot{ z-index: 3; }
+/* النصف الخلفي من المدار: النقطة وراء الصورة (الصورة لا تلتقط النقر، فتبقى
+   النقطة قابلة للنقر حيث تظهر). المفعّلة تعلو دائماً. */
+.orbit-dot.is-behind{ z-index: 0; }
+.orbit-dot.is-active,
+.orbit-dot.is-launching{ z-index: 4; }
+.hero-bust{ pointer-events: none; }
+
+/* الانطلاق: نبضةٌ بلون النقطة — الهالة تتّسع وتذوب، والقلب يرسل حلقةً — ثم
+   تنتقل الصفحة وتكبر النقطة إلى شعار القسم. والمدار كلّه يقف لحظتها. */
+.orbit-stage.is-launching .orbit-dot{ animation-play-state: paused; }
+.orbit-dot.is-launching::before{ animation: dot-ping-halo 620ms var(--ease) forwards; }
+.orbit-dot.is-launching::after{ animation: dot-ping-core 620ms var(--ease) forwards; }
+@keyframes dot-ping-halo{
+  from{ scale: 1.35; opacity: .6; }
+  to  { scale: 3.2; opacity: 0; }
+}
+@keyframes dot-ping-core{
+  0%  { scale: 1.35; box-shadow: 0 0 0 2px var(--paper), 0 0 0 0 var(--halo); }
+  35% { scale: 1.7; }
+  100%{ scale: 1.35; box-shadow: 0 0 0 2px var(--paper), 0 0 0 18px transparent; }
+}
+@media (prefers-reduced-motion: reduce){
+  .orbit-dot.is-launching::before,
+  .orbit-dot.is-launching::after{ animation: none; }
+}
+.dot--mid{ --core: #C2422B; --halo: #E79A73; }
+.dot--out{ --core: #1C565B; --halo: #6FA3A6; }
