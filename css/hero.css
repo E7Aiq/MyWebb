@@ -60,7 +60,11 @@
 }
 
 .hero-name{
-  margin: 0 0 .3em;                        /* ذيل الياء المرسلة ينزل تحت السطر */
+  /* ذيل الياء المرسلة ونقطتاها ينزلان تحت السطر: المسافة حشوةٌ داخل الصندوق
+     لا هامشٌ خارجه، فيبقى الحبر كلّه داخل حدود العنصر — سفاري يقصّ ما يخرج
+     منها حين يرسم العنصر في طبقة مستقلة (أثناء حركة الدخول). */
+  margin: -.12em 0 0;
+  padding-block: .12em .3em;
   font-family: var(--font-display);
   font-size: clamp(62px, 19vw, 100px);     /* ‎74px‎ على 390 */
   font-weight: 700;
@@ -349,7 +353,7 @@
   .hero-name,
   .hero-role,
   .hero-line,
-  .hero-cta{ animation: hero-rise 900ms var(--ease) both; }
+  .hero-cta{ animation: hero-rise 900ms var(--ease) backwards; }   /* لا يبقى مفعّلاً بعد انتهائه */
   .hero-name{ animation-delay: 150ms; }
   .hero-role{ animation-delay: 300ms; }
   .hero-line{ animation-delay: 400ms; }
