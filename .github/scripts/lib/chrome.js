@@ -69,7 +69,7 @@ function head(o) {
     lines.push('    }');
     lines.push('    </script>');
     lines.push('');
-    lines.push('    <link rel="icon" href="/favicon.svg" type="image/svg+xml">');
+    lines.push('    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">');
     lines.push('    <link rel="apple-touch-icon" href="/apple-touch-icon.png">');
     lines.push(`    <link rel="canonical" href="${escapeAttr(o.canonical)}">`);
     lines.push('    <link rel="alternate" type="application/atom+xml" title="بان — مقالات محمد الزبيدي" href="/feed.xml">');
