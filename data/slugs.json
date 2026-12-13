@@ -1,61 +1,76 @@
 {
   "30c59148905a8034bddedb74645b7831": {
-    "slug": "organizing-chaos-and-measuring-discrepancies-an-integrated",
+    "slug": "life-expectancy",
     "aliases": [
+      "organizing-chaos-and-measuring-discrepancies-an-integrated",
       "تسوية-بيانات-الأعمار-العالمية-من-ست-مصادر-إلى-مصدر"
     ],
     "title": "تسوية بيانات الأعمار العالمية: من ست مصادر إلى مصدر واحد",
     "kind": "project"
   },
   "30c59148905a80f4b68ed83a2c460454": {
-    "slug": "beyond-the-numbers-a-strategic-bi-deep-dive",
+    "slug": "dashboard-best-practices",
     "aliases": [
+      "beyond-the-numbers-a-strategic-bi-deep-dive",
       "أفضل-الممارسات-لبناء-داشبورد-مميز"
     ],
     "title": "أفضل الممارسات لبناء داشبورد مميز",
     "kind": "project"
   },
   "3cd59148905a807ba484ef707ed9c6f2": {
-    "slug": "زاد-حل-أزمة-نافذة-السياق",
-    "aliases": [],
+    "slug": "zad-context-window",
+    "aliases": [
+      "زاد-حل-أزمة-نافذة-السياق"
+    ],
     "title": "زاد، حل أزمة نافذة السياق",
     "kind": "project"
   },
   "3cd59148905a80a58b32c118d41562d3": {
-    "slug": "نظام-إدارة-الشراكات-من-طلب-الشريك-حتى-المحضر-الموقع",
-    "aliases": [],
+    "slug": "partnership-management",
+    "aliases": [
+      "نظام-إدارة-الشراكات-من-طلب-الشريك-حتى-المحضر-الموقع"
+    ],
     "title": "نظام إدارة الشراكات: من طلب الشريك حتى المحضر الموقَّع",
     "kind": "project"
   },
   "3cd59148905a80d7a718cedbf4a19d90": {
-    "slug": "إستخلاص-بيانات-مختلف-المنشآت-من-خرائط-قوقل",
-    "aliases": [],
+    "slug": "google-maps-extractor",
+    "aliases": [
+      "إستخلاص-بيانات-مختلف-المنشآت-من-خرائط-قوقل"
+    ],
     "title": "إستخلاص بيانات مختلف المنشآت من خرائط قوقل",
     "kind": "project"
   },
   "3dd59148905a80489558db144965ba09": {
-    "slug": "تجربة",
+    "slug": "data-always-lies",
     "aliases": [
+      "تجربة",
       "دائما-ما-تكذب-البيانات"
     ],
     "title": "دائمًا ما تكذب البيانات",
     "kind": "article"
   },
   "41a59148905a80809072f390a2a9157e": {
-    "slug": "بأي-عدسة-نصور-البيانات",
-    "aliases": [],
+    "slug": "data-lens",
+    "aliases": [
+      "بأي-عدسة-نصور-البيانات"
+    ],
     "title": "بأي عدسة نصوّر البيانات؟",
     "kind": "article"
   },
   "d7a7837479d646cb8e529f7df48ca801": {
-    "slug": "الهوية-بين-وطأة-الاعلام-وضعف-الشخصية",
-    "aliases": [],
+    "slug": "identity-and-media",
+    "aliases": [
+      "الهوية-بين-وطأة-الاعلام-وضعف-الشخصية"
+    ],
     "title": "الهُوية بين وطأة الاعلام وضعف الشخصية",
     "kind": "article"
   },
   "e0b1daa47a964f308a4310c2f6494ba2": {
-    "slug": "الذكاء-الاصطناعي-في-كتابة-الإيميلات-متى-تستخدمه-ومتى-تتركه",
-    "aliases": [],
+    "slug": "ai-email-writing",
+    "aliases": [
+      "الذكاء-الاصطناعي-في-كتابة-الإيميلات-متى-تستخدمه-ومتى-تتركه"
+    ],
     "title": "الذكاء الاصطناعي في كتابة الإيميلات — متى تستخدمه ومتى تتركه؟!",
     "kind": "article"
   },

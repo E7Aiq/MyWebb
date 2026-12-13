@@ -13,6 +13,29 @@
 
 const { escapeAttr, escapeHtml, jsonLd, encodePath } = require('./seo');
 
+/* ── اللغة ─────────────────────────────────────────────────────────────────
+   السكربت السطري يعمل قبل الرسم: يضبط lang وdir على <html> من اختيار القارئ
+   المحفوظ، فلا وميض اتجاه. اللغات خارج العربية والإنجليزية تحتاج قاموساً
+   يُجلب؛ إن لم يكن مخبوءاً بعدُ تُخفى الصفحة لحظةً (i18n-wait) حتى يصل —
+   ولها مهلة في CSS تُظهرها مهما حدث. القائمة نفسها في js/i18n.js (LANGS)
+   وفي الصفحتين المكتوبتين يدوياً (index.html و404.html). */
+const LANG_BOOT = "    <script>(function(){var d=document.documentElement;d.classList.add('js');\n"
+    + "    try{var l=localStorage.getItem('alzobaidi:lang');if(l&&/^(en|fr|es|de|pt|tr|ru|zh|ja|hi|bn|ur|id)$/.test(l)){\n"
+    + "    d.lang=l==='zh'?'zh-Hans':l;d.dir=l==='ur'?'rtl':'ltr';\n"
+    + "    if(!localStorage.getItem('alzobaidi:i18n:'+l))d.classList.add('i18n-wait');}}catch(e){}})();</script>";
+
+/* زرّ اللغة: كرة أرضية صغيرة تفتح قائمة اللغات. النقطة اللازوردية صدى نقطة
+   الشعار. aria-label يكتبه js/i18n.js بلغة الصفحة مع «Language» دائماً. */
+const LANG_BUTTON = `<button class="lang-btn" type="button" data-lang-menu aria-haspopup="menu" aria-expanded="false"
+                        aria-label="اللغة · Language" title="اللغة · Language">
+                    <svg class="lang-globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8.6"/>
+                        <path d="M3.4 12h17.2"/>
+                        <path d="M12 3.4c2.4 2.3 3.6 5.2 3.6 8.6s-1.2 6.3-3.6 8.6c-2.4-2.3-3.6-5.2-3.6-8.6S9.6 5.7 12 3.4z"/>
+                        <circle class="lang-globe-dot" cx="18.1" cy="5.9" r="2.6"/>
+                    </svg>
+                </button>`;
+
 /* ── الأصول ─────────────────────────────────────────────────────────────── */
 const asset = (p, v) => `/${String(p).replace(/^\/+/, '')}${v ? `?v=${v}` : ''}`;
 
@@ -41,12 +64,15 @@ function head(o) {
     lines.push('    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">');
     lines.push('    <meta name="color-scheme" content="light">');
     lines.push(`    <meta name="description" content="${escapeAttr(o.description)}">`);
-    lines.push(`    <title>${escapeHtml(o.title)}</title>`);
+    // العنوان يتبع لغة القارئ أيضاً (js/i18n.js): data-en نصّ ثابت، وdata-tr
+    // عنوان محتوى يُترجَم ثم يُصبّ في القالب data-tr-fmt
+    const titleAttrs = (o.titleEn ? ` data-en="${escapeAttr(o.titleEn)}" data-en-fmt="{} | Mohammed Alzobaidi"` : '')
+        + (o.titleTr ? ` data-tr="${escapeAttr(o.titleTr.key)}" data-tr-fmt="${escapeAttr(o.titleTr.fmt)}"` : '');
+    lines.push(`    <title${titleAttrs}>${escapeHtml(o.title)}</title>`);
     lines.push('');
     lines.push('    <!-- بوابة الكشف + اللغة: يعملان قبل الرسم فلا وميض ولا قفزة اتجاه.');
     lines.push('         بدون بوابة .js لا يُخفى أي محتوى إطلاقاً (انظر animations.css). -->');
-    lines.push("    <script>(function(){var d=document.documentElement;d.classList.add('js');");
-    lines.push("    try{if(localStorage.getItem('alzobaidi:lang')==='en'){d.lang='en';d.dir='ltr';}}catch(e){}})();</script>");
+    lines.push(LANG_BOOT);
     lines.push('');
     lines.push('    <!-- مورف الصورة بين القائمة والتفاصيل — يُسجَّل مبكّراً كي يُلتقط pagereveal -->');
     lines.push(`    <script src="${asset('js/view-transitions.js', v)}"></script>`);
@@ -143,9 +169,7 @@ function navbar(section, emblem) {
                     ${item('contact')}
                 </ul>
 
-                <!-- يعرض اللغة التي سينتقل إليها، لا التي هو فيها -->
-                <button class="lang-toggle" type="button" data-lang-toggle
-                        lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
+                ${LANG_BUTTON}
 
                 <button class="mobile-toggle" id="mobileToggle" aria-label="قائمة التنقل" data-en-label="Navigation menu">
                     <span></span>
@@ -182,8 +206,9 @@ function breadcrumb(trail) {
     const items = trail.map((c, i) => {
         const last = i === trail.length - 1;
         const label = escapeHtml(c.name);
-        // عناوين المحتوى بلا data-en: مصدرها data/ ولا نسخة إنجليزية لها.
-        const en = c.en ? ` data-en="${escapeAttr(c.en)}"` : '';
+        // عناوين المحتوى تُترجَم من i18n/<lang>.json عبر data-tr لا data-en
+        const en = (c.en ? ` data-en="${escapeAttr(c.en)}"` : '')
+            + (c.tr ? ` data-tr="${escapeAttr(c.tr)}"` : '');
         const inner = last || !c.url
             ? `<span aria-current="page"${en}>${label}</span>`
             : `<a href="${escapeAttr(c.url)}"${en}>${label}</a>`;
@@ -207,4 +232,4 @@ const articleUrl = (slug) => `/articles/${encodePath(slug)}/`;
 const projectUrl = (slug) => `/projects/${encodePath(slug)}/`;
 const topicUrl = (slug) => `/topics/${encodePath(slug)}/`;
 
-module.exports = { head, navbar, breadcrumb, scripts, FOOTER, asset, articleUrl, projectUrl, topicUrl };
+module.exports = { head, navbar, breadcrumb, scripts, FOOTER, asset, articleUrl, projectUrl, topicUrl, LANG_BOOT, LANG_BUTTON };

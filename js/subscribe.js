@@ -108,10 +108,14 @@
         const nameEn = primary === 'dhura' ? 'Dhura' : 'Ban';
         const otherEn = primary === 'dhura' ? 'Ban' : 'Dhura';
 
+        // أسماء القسمين علمان: بالعربية في العربية، وبحروفهما اللاتينية في غيرها
+        const ar = !window.I18N || window.I18N.lang === 'ar';
+        const vars = { a: ar ? name : nameEn, b: ar ? other : otherEn };
+        const F = (a, e) => (window.I18N ? window.I18N.f(a, e, vars)
+            : a.replace(/\{(\w+)\}/g, (_, k) => vars[k]));
         const what = both
-            ? T(`تم. سيصلك جديد ${name} و${other}.`,
-                `Done. You will hear about new ${nameEn} and ${otherEn} work.`)
-            : T(`تم. سيصلك جديد ${name}.`, `Done. You will hear about new ${nameEn} work.`);
+            ? F('تم. سيصلك جديد {a} و{b}.', 'Done. You will hear about new {a} and {b} work.')
+            : F('تم. سيصلك جديد {a}.', 'Done. You will hear about new {a} work.');
 
         const extra = created
             ? ''

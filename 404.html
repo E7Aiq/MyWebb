@@ -11,14 +11,16 @@
     <!-- بوابة الكشف + اللغة: يعملان قبل الرسم فلا وميض ولا قفزة اتجاه.
          بدون بوابة .js لا يُخفى أي محتوى إطلاقاً (انظر animations.css). -->
     <script>(function(){var d=document.documentElement;d.classList.add('js');
-    try{if(localStorage.getItem('alzobaidi:lang')==='en'){d.lang='en';d.dir='ltr';}}catch(e){}})();</script>
+    try{var l=localStorage.getItem('alzobaidi:lang');if(l&&/^(en|fr|es|de|pt|tr|ru|zh|ja|hi|bn|ur|id)$/.test(l)){
+    d.lang=l==='zh'?'zh-Hans':l;d.dir=l==='ur'?'rtl':'ltr';
+    if(!localStorage.getItem('alzobaidi:i18n:'+l))d.classList.add('i18n-wait');}}catch(e){}})();</script>
 
     <!-- ── منطقة مُدارة: وسوم الأصول وباعث التحديث. القوائم والباعث
          مصدرهما data/site.json + .github/scripts/build-site.js — لا تُحرَّر
          يدوياً. لرفع الباعث: ارفع cacheBuster في data/site.json وحده. ── -->
     <!-- seo:assets:begin -->
     <!-- مورف الصورة بين القائمة والتفاصيل — يُسجَّل مبكّراً كي يُلتقط pagereveal -->
-    <script src="/js/view-transitions.js?v=r50"></script>
+    <script src="/js/view-transitions.js?v=r51"></script>
 
     <!-- تحميل مسبق لما يظهر فوق حدّ الشاشة فقط -->
     <link rel="preload" href="/assets/fonts/thmanyahserifdisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,10 +28,10 @@
     <link rel="preload" href="/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/css/style.css?v=r50">
-    <link rel="stylesheet" href="/css/animations.css?v=r50">
-    <link rel="stylesheet" href="/css/article.css?v=r50">
-    <link rel="stylesheet" href="/css/responsive.css?v=r50">
+    <link rel="stylesheet" href="/css/style.css?v=r51">
+    <link rel="stylesheet" href="/css/animations.css?v=r51">
+    <link rel="stylesheet" href="/css/article.css?v=r51">
+    <link rel="stylesheet" href="/css/responsive.css?v=r51">
     <!-- seo:assets:end -->
     <!-- Speculation Rules: يهيّئ روابط الموقع نفسها مسبقاً عند التلويح (moderate)
          فيبدو التنقّل فورياً. تحسين تدريجي — المتصفّحات غير الداعمة تتجاهله. -->
@@ -59,9 +61,15 @@
                     <li><a href="/#contact" class="nav-link" data-en="Contact">تواصل</a></li>
                 </ul>
 
-                <!-- يعرض اللغة التي سينتقل إليها، لا التي هو فيها -->
-                <button class="lang-toggle" type="button" data-lang-toggle
-                        lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
+                <button class="lang-btn" type="button" data-lang-menu aria-haspopup="menu" aria-expanded="false"
+                        aria-label="اللغة · Language" title="اللغة · Language">
+                    <svg class="lang-globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8.6"/>
+                        <path d="M3.4 12h17.2"/>
+                        <path d="M12 3.4c2.4 2.3 3.6 5.2 3.6 8.6s-1.2 6.3-3.6 8.6c-2.4-2.3-3.6-5.2-3.6-8.6S9.6 5.7 12 3.4z"/>
+                        <circle class="lang-globe-dot" cx="18.1" cy="5.9" r="2.6"/>
+                    </svg>
+                </button>
 
                 <button class="mobile-toggle" id="mobileToggle" aria-label="قائمة التنقل" data-en-label="Navigation menu">
                     <span></span>
@@ -108,9 +116,9 @@
 
     <!-- seo:scripts:begin -->
     <!-- Scripts -->
-    <script src="/js/i18n.js?v=r50"></script>
-    <script src="/main.js?v=r50"></script>
-    <script src="/animations.js?v=r50"></script>
+    <script src="/js/i18n.js?v=r51"></script>
+    <script src="/main.js?v=r51"></script>
+    <script src="/animations.js?v=r51"></script>
     <!-- seo:scripts:end -->
 </body>
 </html>

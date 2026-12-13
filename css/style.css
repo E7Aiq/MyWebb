@@ -404,33 +404,39 @@
 }
 
 /* ============================================================================
-   الوضع الإنجليزي — LTR
+   اللغات — الاتجاه والخطوط والمقاييس
    ============================================================================
-   عائلة الخط لا تتغيّر: خط ثمانية يحمل لاتينيةً كاملة، وتبديلها إلى عائلة
-   ثانية يكسر الهوية ويخالف قاعدة «عائلتان كحدّ أقصى». ما يتغيّر هو ما
+   الواجهة بإحدى عشرة لغة بعد العربية (js/i18n.js). ما يتغيّر بينها هو ما
    يخصّ الكتابة نفسها:
 
-     · التتبّع — اللاتينية تقبل التتبّع السالب عند المقاسات الكبيرة وتحتاجه،
-       والعربية تمنعه منعاً باتاً لأنه يفصل الحروف المتصلة. لذلك يعيش هنا
-       لا في القاعدة العامة.
-     · ارتفاع السطر — 2.0 مقاس للعربية بنقاطها وتشكيلها؛ وهو في اللاتينية
-       تبعثر يفكّ الفقرة. ينزل إلى 1.65.
-     · اتجاه أصل التحويل ينعكس. */
-/* ‏:lang() لا [lang="en"]: الأولى تحسب لغة العنصر من أقرب سلف يحمل السمة،
-   والثانية محدِّد سليل يطابق كل ما تحت <html lang="en"> مهما كان. والفرق
-   حاسم هنا: هيكل المقال والمشروع يحمل lang="ar" ثابتاً، فلو استُعمل
-   محدِّد السليل لتسرّبت مقاييس اللاتينية — ارتفاع سطر 1.65 وتتبّع سالب —
-   إلى نصّ عربيّ يخنقه الأول ويكسر حروفه المتصلة الثاني. */
-:root:lang(en){
-  --origin-start: left center;
+     · الخط — خط ثمانية يحمل العربية واللاتينية الغربية كاملةً (الإنجليزية
+       والفرنسية والإسبانية والألمانية والبرتغالية والإندونيسية)، فلا يتغيّر
+       فيها. وينقصه ğ ş İ التركية، والسيريلية، والصينية، والديفاناغرية،
+       وحروف الأردية (ی ک ے ٹ…). لهذه خطوطها: اللاتينية تبقى من ثمانية أولاً
+       ويُكمل خطّ النظام ما ينقص، إلا الأردية فخطّها أولاً لأن حروفها تتصل
+       بحروف عربية لا يجوز أن تأتي من خطّ آخر.
+     · التتبّع — اللاتينية والسيريلية تقبلان التتبّع السالب عند المقاسات
+       الكبيرة وتحتاجانه. العربية والأردية تمنعانه (يفصل المتصل)، والصينية
+       والديفاناغرية كذلك (يكسر خطّ الشيروريكها ويفكّ مربّع الحرف).
+     · ارتفاع السطر — 2.0 للعربية بنقاطها، 1.65 للاتينية، أعلى للصينية
+       والهندية، وأعلى بكثير للنستعليق الأردي.
+     · اتجاه أصل التحويل يتبع اتجاه الصفحة.
 
+   كل قاعدة هنا على السمة [lang] لا على الجذر وحده: الجزيرة اللغوية داخل
+   صفحة بلغة أخرى (الاسم العربي في الصفحة الأردية، عنوان لم يُترجَم بعد،
+   أسماء اللغات في القائمة) تستعيد خطّها ومقاييسها من نفسها بالوراثة. */
+:root[dir="ltr"]{ --origin-start: left center; }
+
+/* اللاتينية والسيريلية */
+:root[dir="ltr"],
+[lang="en"], [lang="fr"], [lang="es"], [lang="de"], [lang="pt"], [lang="tr"], [lang="id"], [lang="ru"]{
   --lh-body: 1.65;
   --lh-lede: 1.55;
   --lh-head: 1.15;
   --lh-mega: 1.02;
 }
 
-/* جزيرة عربية داخل صفحة إنجليزية تستعيد مقاييسها بالوراثة من نفسها */
+/* العربية — والجزيرة العربية داخل صفحة بلغة أخرى */
 [lang="ar"]{
   --lh-body: 2.0;
   --lh-lede: 1.95;
@@ -438,44 +444,608 @@
   --lh-mega: 1.1;
 }
 
+/* ثمانية لكل ما يغطّيه — تعود به أي جزيرة عربية أو لاتينية */
+[lang="ar"], [lang="en"], [lang="fr"], [lang="es"], [lang="de"], [lang="pt"], [lang="id"]{
+  --font-display: 'Thmanyah Display', 'Thmanyah Display Fallback', Georgia, serif;
+  --font-text:    'Thmanyah Text',    'Thmanyah Text Fallback',    Georgia, serif;
+  --font-sans:    'Thmanyah Sans',    'Thmanyah Sans Fallback',    system-ui, sans-serif;
+}
+
+/* التركية: ثلاثة حروف لا يحملها ثمانية (ğ ş İ) وهي من أكثر حروفها تكراراً.
+   حرفٌ من خطّ آخر وسط الكلمة يُرى بقعةً، فالنصّ كلّه بخطّ واحد يحملها. */
+[lang="tr"]{
+  --font-display: 'Iowan Old Style', 'Palatino', Georgia, 'Noto Serif', 'Thmanyah Display', serif;
+  --font-text:    'Iowan Old Style', 'Palatino', Georgia, 'Noto Serif', 'Thmanyah Text', serif;
+  --font-sans:    system-ui, -apple-system, 'Segoe UI', Roboto, 'Thmanyah Sans', sans-serif;
+}
+
+/* الروسية: اللاتينية من ثمانية والسيريلية من خطّ يجاوره شكلاً */
+[lang="ru"]{
+  --font-display: 'Thmanyah Display', 'Iowan Old Style', Georgia, 'Noto Serif', serif;
+  --font-text:    'Thmanyah Text',    'Iowan Old Style', Georgia, 'Noto Serif', serif;
+  --font-sans:    'Thmanyah Sans',    system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* الصينية المبسّطة: اللاتينية من ثمانية والمقاطع من خطّ النظام */
+[lang|="zh"]{
+  --font-display: 'Thmanyah Display', 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+  --font-text:    'Thmanyah Sans',    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-sans:    'Thmanyah Sans',    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --lh-body: 1.85;
+  --lh-lede: 1.75;
+  --lh-head: 1.32;
+  --lh-mega: 1.18;
+}
+
+/* الهندية: الديفاناغرية تتدلّى فوق السطر وتحته — سطر أعلى */
+[lang="hi"]{
+  --font-display: 'Thmanyah Display', 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+  --font-text:    'Thmanyah Text',    'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+  --font-sans:    'Thmanyah Sans',    'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+  --lh-body: 1.85;
+  --lh-lede: 1.75;
+  --lh-head: 1.38;
+  --lh-mega: 1.22;
+}
+
+/* اليابانية: الكانا والكانجي من خطّ النظام، واللاتينية من ثمانية */
+[lang="ja"]{
+  --font-display: 'Thmanyah Display', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+  --font-text:    'Thmanyah Sans',    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', 'Meiryo', sans-serif;
+  --font-sans:    'Thmanyah Sans',    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', 'Meiryo', sans-serif;
+  --lh-body: 1.9;
+  --lh-lede: 1.8;
+  --lh-head: 1.36;
+  --lh-mega: 1.2;
+}
+
+/* البنغالية: حروفها معلّقة بخطّ علويّ (মাত্রা) وتتدلّى تحته — سطر أعلى */
+[lang="bn"]{
+  --font-display: 'Thmanyah Display', 'Kohinoor Bangla', 'Bangla Sangam MN', 'Noto Sans Bengali', 'Nirmala UI', 'Vrinda', sans-serif;
+  --font-text:    'Thmanyah Text',    'Kohinoor Bangla', 'Bangla Sangam MN', 'Noto Sans Bengali', 'Nirmala UI', 'Vrinda', sans-serif;
+  --font-sans:    'Thmanyah Sans',    'Kohinoor Bangla', 'Bangla Sangam MN', 'Noto Sans Bengali', 'Nirmala UI', 'Vrinda', sans-serif;
+  --lh-body: 1.85;
+  --lh-lede: 1.75;
+  --lh-head: 1.4;
+  --lh-mega: 1.24;
+}
+
+/* اليابانية تنكسر بين أيّ حرفين؛ العناوين والسطور القصيرة تنكسر عند حدود
+   العبارة (كروم ١١٩+، والبقية تتجاهلها). والبنغالية تعدّ قوائمها بأرقامها. */
+:is(h1, h2, h3, .hero-role, .hero-line, .page-subtitle, .article-card-title, .article-lead-title):lang(ja){ word-break: auto-phrase; }
+:is(.article-body, .project-detail-body) ol:lang(bn), ol:lang(bn){ list-style-type: bengali; }
+
+/* الأردية: النستعليق خطّ قرّائها، وهو أطول الخطوط قامةً — يحتاج سطراً
+   أعلى من العربية بكثير. خطّه أولاً في القائمة كلّها (انظر أعلاه). */
+[lang="ur"]{
+  --font-display: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Noto Naskh Arabic', 'Geeza Pro', 'Segoe UI', serif;
+  --font-text:    'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Noto Naskh Arabic', 'Geeza Pro', 'Segoe UI', serif;
+  --font-sans:    'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Noto Naskh Arabic', 'Geeza Pro', 'Segoe UI', sans-serif;
+  --lh-body: 2.5;
+  --lh-lede: 2.4;
+  --lh-head: 1.9;
+  --lh-mega: 1.7;
+}
+
 /* جدول التتبّع: يشتدّ سلباً كلما كبر المقاس، ويصفر عند مقاس المتن.
-   للاتينية وحدها — العربية لا letter-spacing عليها إطلاقاً. */
-.page-title:lang(en){ letter-spacing: -0.03em; }
-.article-title:lang(en),
-.section-title:lang(en),
-.article-lead-title:lang(en),
-.article-card-title:lang(en),
-h1:lang(en), h2:lang(en){ letter-spacing: -0.02em; }
-h3:lang(en), .stage-title:lang(en),
-.hero-role:lang(en), .page-subtitle:lang(en){ letter-spacing: -0.01em; }
-p:lang(en), li:lang(en), .article-body:lang(en){ letter-spacing: 0; }
+   للاتينية والسيريلية وحدهما — انظر أعلاه. */
+.page-title:is(:lang(en), :lang(fr), :lang(es), :lang(de), :lang(pt), :lang(tr), :lang(id), :lang(ru)){ letter-spacing: -0.03em; }
+:is(.article-title, .section-title, .article-lead-title, .article-card-title, h1, h2):is(:lang(en), :lang(fr), :lang(es), :lang(de), :lang(pt), :lang(tr), :lang(id), :lang(ru)){ letter-spacing: -0.02em; }
+:is(h3, .stage-title, .hero-role, .page-subtitle):is(:lang(en), :lang(fr), :lang(es), :lang(de), :lang(pt), :lang(tr), :lang(id), :lang(ru)){ letter-spacing: -0.01em; }
+:is(p, li, .article-body):is(:lang(en), :lang(fr), :lang(es), :lang(de), :lang(pt), :lang(tr), :lang(id), :lang(ru)){ letter-spacing: 0; }
 
-/* بيت الشعر لا يظهر في النسخة الإنجليزية: بيت عربي موزون، ترجمته تُفقده
-   وزنه ومعناه معاً، ونقله كما هو في صفحة إنجليزية يقطع القراءة. يُحذف،
-   وتُختصر فقرة «عني» الإنجليزية فلا تنتهي بتمهيدٍ لشيء غائب. */
-[lang="en"] .poetry-line,
-[lang="en"] .about-bio--lead-in{ display: none; }
+/* بيت الشعر لا يظهر خارج العربية: بيت عربي موزون، ترجمته تُفقده وزنه
+   ومعناه معاً، ونقله كما هو في صفحة بلغة أخرى يقطع القراءة. يُحذف، وتُختصر
+   فقرة «عني» فلا تنتهي بتمهيدٍ لشيء غائب. */
+:root:not(:lang(ar)) .poetry-line,
+:root:not(:lang(ar)) .about-bio--lead-in{ display: none; }
 
-/* ── مبدّل اللغة ────────────────────────────────────────────────────────
-   يعرض اللغة التي سينتقل إليها لا التي هو فيها. عرض ثابت كي لا يقفز
-   الشريط عند التبديل بين «EN» و«ع». */
-.lang-toggle{
+/* ── الانتقال بين اللغات ──────────────────────────────────────────────────
+   i18n-wait: أول صفحة بلغةٍ قاموسها لم يُخبّأ بعد — تُخفى حتى يصل (عادةً
+   أقلّ من عُشر ثانية)، ومهلةٌ تُظهرها بعد ثانيتين ونصف مهما حدث.
+   i18n-fade: تلاشٍ قصير عند الاختيار يستر إعادة تدفّق النصّ. */
+html.i18n-wait body{ opacity: 0; animation: i18n-reveal 0s 2.5s forwards; }
+@keyframes i18n-reveal{ to{ opacity: 1; } }
+html.js body{ transition: opacity var(--dur-mid) var(--ease-out); }
+:is(main, .footer, .nav-links, .logo, .nav-actions){ transition: opacity 170ms var(--ease-out); }
+/* ‏.nav-actions‏ معها: انقلاب الاتجاه ينقل الكرة وزرّ القائمة إلى الطرف الآخر،
+   فتختفي لحظةً وتظهر في مكانها الجديد بدل أن تقفز أمام العين */
+html.i18n-fade :is(main, .footer, .nav-links, .logo, .nav-actions){ opacity: 0; }
+
+/* مقالٌ لم يُترجَم متنه بعد: سطر واحد بلغة القارئ فوق المتن العربي */
+.i18n-note{
+  margin-block-end: var(--s-6, 1.5rem);
+  padding: 0.7rem 1rem;
+  border-radius: var(--r-control);
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+  font-family: var(--font-sans);
+  font-size: var(--t-meta);
+  line-height: 1.6;
+}
+
+/* ── اختيار اللغة ────────────────────────────────────────────────────────
+   كرة أرضية صغيرة بخطّ واحد، ونقطة لازوردية عند كتفها صدى نقطة الشعار.
+   تفتح قائمةً بعمودين: اسم كل لغة بلغتها وخطّها، وتحته اسمها بلغة الصفحة
+   الحالية. اللغة الحالية بلون اللازورد وعلامة. */
+.lang-switch{ position: relative; display: inline-flex; }
+
+.lang-btn{
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-inline-size: 2.75rem;
-  min-block-size: 2.75rem;
-  padding-inline: var(--s-3);
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
   border-radius: var(--r-pill);
-  font-family: var(--font-sans);
-  font-size: var(--t-meta);
-  font-weight: 500;
   color: var(--text-muted);
   background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
   transition: var(--transition-ui);
+  -webkit-tap-highlight-color: transparent;
 }
-.lang-toggle:hover{ color: var(--text); background: var(--bg-element); }
-.lang-toggle:active{ transform: scale(0.94); transition-duration: var(--dur-fast); }
+.lang-btn:hover,
+.lang-btn[aria-expanded="true"]{ color: var(--text); background: var(--bg-element); }
+.lang-btn:active{ transform: scale(0.94); transition-duration: var(--dur-fast); }
+.lang-btn:focus-visible{ outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.lang-globe{
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* خطّ الطول يدور ربع دورة عند التحويم — الكرة تلتفت ولا تتحرّك من مكانها */
+.lang-globe path:last-of-type{
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 420ms var(--ease-out);
+}
+.lang-btn:hover .lang-globe path:last-of-type,
+.lang-btn[aria-expanded="true"] .lang-globe path:last-of-type{ transform: scaleX(0.42); }
+/* القمر الصغير عند كتف الكرة صار شارة اللغة الحالية: حرفٌ من أبجديتها
+   بلونها. من CSS وحده على :lang الجذر، فتظهر صحيحة من أول رسم قبل أي سكربت */
+.lang-btn{ position: relative; }
+.lang-globe-dot{ display: none; }
+.lang-btn::after{
+  content: var(--glyph);
+  position: absolute;
+  inset-block-start: -3px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  min-inline-size: 1.125rem;
+  block-size: 1.125rem;
+  padding-inline: 3px;
+  border-radius: var(--r-pill);
+  font-family: 'Thmanyah Sans', 'Thmanyah Sans Fallback', system-ui, sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #fff;
+  background: var(--o1);
+  box-shadow: 0 0 0 2px var(--bg-canvas);
+  pointer-events: none;
+}
+:root:lang(zh) .lang-btn::after{ font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif; font-size: 0.5625rem; }
+:root:lang(ja) .lang-btn::after{ font-family: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; font-size: 0.5625rem; }
+:root:lang(bn) .lang-btn::after{ font-family: 'Kohinoor Bangla', 'Noto Sans Bengali', sans-serif; font-size: 0.625rem; padding-block-start: 1px; }
+:root:lang(hi) .lang-btn::after{ font-family: 'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif; font-size: 0.625rem; padding-block-start: 1px; }
+.lang-btn.is-new::after{ animation: lang-badge-in 520ms var(--ease-spring) both; }
+@keyframes lang-badge-in{ from{ transform: scale(0.4); opacity: 0; } }
+.lang-btn.is-busy::after{ animation: lang-pulse 900ms var(--ease-out) infinite; }
+@keyframes lang-pulse{ 50%{ opacity: .35; } }
+
+/* ألوان كل لغة: --o1 الكوكب والمدار الأقرب، --o2 المدار الأوسط، --o3 الأبعد
+   وقمره. ألوانٌ تُعرف بها اللغة، مخفّفة على ورق الموقع، بلا أعلام */
+:is([data-orb="ar"], :root:lang(ar) .lang-btn){ --o1: #13784A; --o2: #232323; --o3: #C0282E; --glyph: "ع"; }
+:is([data-orb="en"], :root:lang(en) .lang-btn){ --o1: #1F3A6E; --o2: #C42032; --o3: #7F95C2; --glyph: "En"; }
+:is([data-orb="fr"], :root:lang(fr) .lang-btn){ --o1: #1F4FA3; --o2: #E0453A; --o3: #9DB3DB; --glyph: "Fr"; }
+:is([data-orb="es"], :root:lang(es) .lang-btn){ --o1: #B3201F; --o2: #E3A600; --o3: #E3A600; --glyph: "Es"; }
+:is([data-orb="de"], :root:lang(de) .lang-btn){ --o1: #1E1E1E; --o2: #D3242A; --o3: #E4AE00; --glyph: "De"; }
+:is([data-orb="pt"], :root:lang(pt) .lang-btn){ --o1: #0B6B3A; --o2: #D3302A; --o3: #E2AE16; --glyph: "Pt"; }
+:is([data-orb="tr"], :root:lang(tr) .lang-btn){ --o1: #D21E24; --o2: #EB7A7E; --o3: #D21E24; --glyph: "Tr"; }
+:is([data-orb="ru"], :root:lang(ru) .lang-btn){ --o1: #1D4AA8; --o2: #D2362A; --o3: #A3AEC4; --glyph: "Ру"; }
+:is([data-orb="zh"], :root:lang(zh) .lang-btn){ --o1: #CC2418; --o2: #E6AE00; --o3: #E6AE00; --glyph: "中"; }
+:is([data-orb="hi"], :root:lang(hi) .lang-btn){ --o1: #1F2F8A; --o2: #EC8A1F; --o3: #198A3C; --glyph: "हि"; }
+:is([data-orb="ja"], :root:lang(ja) .lang-btn){ --o1: #BC002D; --o2: #2B2B2B; --o3: #E59AA6; --glyph: "あ"; }
+:is([data-orb="bn"], :root:lang(bn) .lang-btn){ --o1: #006A4E; --o2: #E4263C; --o3: #5FAE8E; --glyph: "বা"; }
+:is([data-orb="ur"], :root:lang(ur) .lang-btn){ --o1: #0F5132; --o2: #3E9B6B; --o3: #A9C4B4; --glyph: "ار"; }
+:is([data-orb="id"], :root:lang(id) .lang-btn){ --o1: #B5122B; --o2: #B5122B; --o3: #CDBFB6; --glyph: "Id"; }
+
+/* الكوكب ومداراته. المدار الأقرب نصفان: خلف القرص ثم أمامه */
+.lang-orb{
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.lang-orb > *{ grid-area: 1 / 1; }
+.orb{
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+}
+.orb-rings{
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  opacity: 0.34; /* زخرفةٌ هامسة: المدارات شفيفة، وتصحو حين تُلمس اللغة أو تُختار */
+  transition: transform 700ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+.orb-r1{ stroke: var(--o1); stroke-width: 1.15; }
+.orb-r2{ stroke: var(--o2); stroke-width: 0.85; stroke-dasharray: 56 7 37; stroke-dashoffset: -6; }
+.orb-r3{ stroke: var(--o3); stroke-width: 0.7; stroke-dasharray: 34 10 40 16; stroke-dashoffset: 2; }
+.orb-moon{ fill: var(--o3); }
+.orb-disc{
+  fill: var(--bg-surface);
+  stroke: color-mix(in oklab, var(--o1) 6%, var(--border-subtle));
+  stroke-width: 0.7;
+  transition: fill 240ms var(--ease-out), stroke 240ms var(--ease-out);
+}
+.lang-orb-glyph{
+  position: relative;
+  font-family: 'Thmanyah Sans', 'Thmanyah Sans Fallback', system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: color-mix(in oklab, var(--o1) 72%, var(--bg-canvas));
+  font-weight: 600;
+  transition: color 240ms var(--ease-out);
+}
+.lang-orb-glyph:lang(ar), .lang-orb-glyph:lang(ur){ margin-block-start: -0.1em; }
+.lang-orb-glyph:lang(zh){ font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif; font-weight: 600; }
+.lang-orb-glyph:lang(ja){ font-family: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; font-weight: 600; }
+.lang-orb-glyph:lang(bn){ font-family: 'Kohinoor Bangla', 'Noto Sans Bengali', sans-serif; font-weight: 600; }
+.lang-orb-glyph:lang(hi){ font-family: 'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif; font-weight: 600; }
+:is(.lang-opt, .lang-row):hover .orb-rings,
+:is(.lang-opt, .lang-row):focus-visible .orb-rings{ transform: rotate(10deg); opacity: 0.6; }
+:is(.lang-opt, .lang-row)[aria-checked="true"] .orb-rings{ opacity: 0.6; }
+:is(.lang-opt, .lang-row)[aria-checked="true"] .orb-disc{ fill: var(--o1); stroke: var(--o1); }
+:is(.lang-opt, .lang-row)[aria-checked="true"] .lang-orb-glyph{ color: #fff; }
+
+.lang-menu{
+  position: absolute;
+  inset-block-start: calc(100% + 0.6rem);
+  inset-inline-end: -0.25rem;
+  z-index: 20;
+  inline-size: 25rem;
+  max-inline-size: calc(100vw - 2rem);
+  padding: 0.5rem;
+  border-radius: var(--r-card);
+  background: var(--bg-canvas);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--border-subtle) 85%, transparent),
+    0 1px 2px oklch(21% 0.02 264 / 0.06),
+    0 18px 40px -12px oklch(21% 0.04 264 / 0.22);
+  transform-origin: top right;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.97);
+  pointer-events: none;
+  transition:
+    opacity 140ms var(--ease-in),
+    transform 160ms var(--ease-in),
+    visibility 0s 160ms;
+}
+:root[dir="rtl"] .lang-menu{ transform-origin: top left; }
+.lang-menu.is-open{
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 260ms var(--ease-spring),
+    visibility 0s;
+}
+.lang-menu:focus{ outline: none; }
+
+.lang-menu-title{
+  padding: 0.35rem 0.75rem 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--text-faint);
+}
+
+.lang-menu-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.lang-opt{
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 3.25rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 10px;
+  text-align: start;
+  color: var(--text);
+  background: transparent;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.lang-opt:hover{ background: var(--bg-element); }
+.lang-opt:focus-visible{ outline: 2px solid var(--focus); outline-offset: -2px; }
+.lang-opt .lang-orb{ inline-size: 2.5rem; block-size: 2.125rem; }
+.lang-opt .lang-orb-glyph{ font-size: 0.6875rem; }
+.lang-opt-text{ display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-inline-size: 0; }
+.lang-opt-name{
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.lang-opt-name:lang(ur){ font-size: 0.875rem; line-height: 1.9; }
+.lang-opt-sub{
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 100%;
+}
+.lang-opt[aria-checked="true"]{ background: color-mix(in oklab, var(--o1) 9%, var(--bg-canvas)); }
+.lang-opt[aria-checked="true"] .lang-opt-name{ color: color-mix(in oklab, var(--o1) 82%, var(--text)); }
+
+/* اقتراح أول زيارة: حبّة صغيرة تحت الكرة بلغة الزائر نفسه */
+.lang-hint{
+  position: absolute;
+  inset-block-start: calc(100% + 0.6rem);
+  inset-inline-end: -0.25rem;
+  z-index: 19;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--n-12);
+  box-shadow: 0 10px 28px -10px oklch(21% 0.04 264 / 0.45);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+  transform-origin: top right;
+  transition: opacity 200ms var(--ease-out), transform 320ms var(--ease-spring);
+  white-space: nowrap;
+}
+:root[dir="rtl"] .lang-hint{ transform-origin: top left; }
+.lang-hint.is-in{ opacity: 1; transform: none; }
+.lang-hint::before{
+  content: '';
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-end: 1.05rem;
+  inline-size: 10px;
+  block-size: 10px;
+  background: inherit;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.lang-hint-go{
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--n-1);
+  background: transparent;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.lang-hint-go:hover{ background: oklch(100% 0 0 / 0.1); }
+.lang-hint-x{
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: var(--r-pill);
+  color: oklch(100% 0 0 / 0.6);
+  background: transparent;
+}
+.lang-hint-x:hover{ color: var(--n-1); background: oklch(100% 0 0 / 0.1); }
+.lang-hint-x svg{ fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+/* ── ورقة اللغة على الجوال ────────────────────────────────────────────────
+   تصعد من أسفل الشاشة بمنحنى ورقة iOS فوق حبر ليلي شفيف ضبابي. الورق
+   نفسه ورق الموقع، والرأس يحمل علامة الشعار واسم «اللغة» بخطّ العرض. كل
+   لغة سطر بارتفاع 60px: حرف من أبجديتها في دائرة، واسمها بخطّها، واسمها
+   بلغة الصفحة تحته، ودائرة اختيار تمتلئ باللازورد للحالية. */
+html.lang-sheet-open,
+html.lang-sheet-open body{ overflow: hidden; overscroll-behavior: none; }
+
+.lang-sheet{ position: fixed; inset: 0; z-index: 3000; --drag: 0; }
+.lang-sheet[hidden]{ display: none; }
+
+.lang-sheet-backdrop{
+  position: absolute;
+  inset: 0;
+  background: oklch(19.5% 0.032 266 / 0.44);
+  -webkit-backdrop-filter: blur(8px) saturate(1.15);
+  backdrop-filter: blur(8px) saturate(1.15);
+  opacity: 0;
+  transition: opacity 280ms var(--ease-in);
+  touch-action: none;
+}
+.lang-sheet.is-open .lang-sheet-backdrop{
+  opacity: calc(1 - var(--drag) * 1.15);
+  transition: opacity 360ms var(--ease-out);
+}
+
+.lang-sheet-panel{
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  flex-direction: column;
+  max-block-size: min(88dvh, 46rem);
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  border-radius: 28px 28px 0 0;
+  background: var(--bg-canvas);
+  box-shadow:
+    0 -1px 0 color-mix(in oklab, var(--border-subtle) 70%, transparent),
+    0 -28px 64px -24px oklch(19% 0.05 264 / 0.38);
+  transform: translate3d(0, 100%, 0);
+  transition: transform 300ms cubic-bezier(.4, 0, 1, 1);
+  will-change: transform;
+}
+.lang-sheet.is-open .lang-sheet-panel{
+  transform: translate3d(0, 0, 0);
+  transition: transform 520ms cubic-bezier(.32, .72, 0, 1);
+}
+.lang-sheet.is-dragging :is(.lang-sheet-panel, .lang-sheet-backdrop){ transition: none; }
+
+/* الرأس مقبض السحب كلّه — هدف أكبر من شريط المقبض وحده */
+.lang-sheet-head{
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1.25rem 0.85rem;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lang-sheet.is-dragging .lang-sheet-head{ cursor: grabbing; }
+.lang-sheet-grip{
+  position: absolute;
+  inset-block-start: 0.6rem;
+  inset-inline-start: 50%;
+  inline-size: 2.5rem;
+  block-size: 0.3125rem;
+  margin-inline-start: -1.25rem;
+  border-radius: var(--r-pill);
+  background: var(--border-interactive);
+}
+.lang-sheet-mark{ block-size: 1.875rem; inline-size: auto; display: block; }
+.lang-sheet-heading{ display: flex; flex-direction: column; align-items: flex-start; min-inline-size: 0; }
+.lang-sheet-title{
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--n-12);
+}
+.lang-sheet-sub{
+  margin-block-start: 0.1rem;
+  font-family: 'Thmanyah Sans', system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.lang-sheet-close{
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--r-pill);
+  color: var(--text-muted);
+  background: var(--bg-element);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.lang-sheet-close:active{ transform: scale(0.92); background: var(--bg-element-hover); }
+.lang-sheet-close:focus-visible{ outline: 2px solid var(--focus); outline-offset: 2px; }
+.lang-sheet-close svg{ fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+.lang-sheet-list{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.25rem 0.75rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border-block-start: 1px solid color-mix(in oklab, var(--border-subtle) 60%, transparent);
+}
+
+.lang-row{
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 1.5rem;
+  align-items: center;
+  gap: 0.875rem;
+  inline-size: 100%;
+  min-block-size: 3.75rem;
+  flex-shrink: 0; /* القائمة عمود flex قابل للتمرير: بلا هذا تنضغط الأسطر الأطول (الأردية) */
+  padding: 0.5rem 0.75rem;
+  border-radius: 1rem;
+  text-align: start;
+  color: var(--text);
+  background: transparent;
+  transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.lang-row:active{ transform: scale(0.985); background: var(--bg-element); }
+.lang-row:focus-visible{ outline: 2px solid var(--focus); outline-offset: -2px; }
+.lang-sheet.is-open .lang-row{
+  animation: lang-row-in 460ms var(--ease-out) both;
+  animation-delay: calc(90ms + var(--i, 0) * 22ms);
+}
+@keyframes lang-row-in{ from{ opacity: 0; transform: translateY(10px); } }
+
+.lang-row .lang-orb{ inline-size: 3.5rem; block-size: 2.9375rem; }
+.lang-row .lang-orb-glyph{ font-size: 0.9375rem; }
+.lang-row-text{ display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-inline-size: 0; }
+/* ‏align-items: flex-start‏: اسم اللغة يحمل اتجاه كتابته (English في ورقة
+   عربية) فلو امتدّ بعرض العمود لانحاز إلى طرفه هو؛ ملتفّاً حول نصّه يجلس
+   على بداية السطر مع شرحه */
+.lang-row-name{
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.lang-row-name:lang(ur){ font-size: 1rem; line-height: 1.9; }
+.lang-row-sub:lang(ur){ line-height: 2; }
+.lang-sheet-title:lang(ur){ font-size: 1.25rem; line-height: 2; }
+.lang-row-sub{
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lang-row-check{ fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.lang-row-check circle{ stroke: var(--border-interactive); stroke-width: 1.5; transition: fill 220ms var(--ease-out), stroke 220ms var(--ease-out); }
+.lang-row-check path{
+  stroke: var(--n-1);
+  stroke-width: 2.2;
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset 260ms var(--ease-out) 60ms;
+}
+
+.lang-row[aria-checked="true"]{ background: color-mix(in oklab, var(--o1) 9%, var(--bg-canvas)); }
+.lang-row[aria-checked="true"] .lang-row-name{ color: color-mix(in oklab, var(--o1) 82%, var(--text)); }
+.lang-row[aria-checked="true"] .lang-row-sub{ color: color-mix(in oklab, var(--o1) 70%, var(--text-faint)); }
+.lang-row[aria-checked="true"] .lang-row-check circle{ fill: var(--o1); stroke: var(--o1); }
+.lang-row[aria-checked="true"] .lang-row-check path{ stroke-dashoffset: 0; }
+
+@media (prefers-reduced-motion: reduce){
+  .lang-menu, .lang-menu.is-open, .lang-hint{ transition-duration: 0s; transform: none; }
+  .lang-sheet-panel, .lang-sheet.is-open .lang-sheet-panel{ transform: none; transition: none; }
+  .lang-sheet-backdrop, .lang-sheet.is-open .lang-sheet-backdrop{ transition-duration: 120ms; }
+  .lang-sheet.is-open .lang-row{ animation: none; }
+  .lang-row-check path, .orb-disc, .lang-orb-glyph, .orb-rings{ transition: none; }
+  .lang-btn.is-new::after{ animation: none; }
+  .lang-globe path:last-of-type{ transition: none; }
+}
 
 
 
@@ -956,6 +1526,9 @@ time, .article-read-time, .article-card-date, .project-card-date,
 /* رابط قسم ملوّن في القائمة العلوية: يحمل لون قسمه دائماً لا خافتاً */
 .nav-link.brand-dhura,
 .nav-link.brand-ban{ color: var(--accent-text); }
+/* ‏inline-flex يُسقط المسافة بين الكلمة المرسلة وشرحها. في العربية يملأ ذيل
+   الحرف المرسل الفراغ؛ في اللغات اللاتينية تلتصق «ذُرى» بـ«Projects» */
+:root[dir="ltr"] .nav-link:is(.brand-dhura, .brand-ban){ gap: 0.35em; }
 .nav-link.brand-dhura:hover,
 .nav-link.brand-ban:hover{ color: var(--solid-hover); }
 

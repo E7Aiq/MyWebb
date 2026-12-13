@@ -436,3 +436,16 @@ curl -s "https://alzobaidi.me/articles/?cb=$RANDOM" | grep -c "article-card\|art
 - **لا يكتب محتوى.** لا وصفاً ولا نصّاً بديلاً ولا حقلاً في البيانات المنظّمة
   لا أصل له في `data/`.
 - **لا ينشر.** الإيداع والدفع من عمل GitHub Actions أو منك.
+
+## مسارات المقالات والمشاريع
+
+المسار إنجليزي قصير (كلمتان إلى أربع): `/articles/data-always-lies/`، `/projects/life-expectancy/`،
+وواحد لكل اللغات. المصدر الوحيد هو `data/slugs.json`: لكل معرّف Notion حقل `slug` (المسار الحالي)
+و`aliases` (كل مسار قديم). لتغيير مسار: اكتبه في `slug` وانقل القديم إلى `aliases`، ثم `npm run build`.
+
+- محتوى جديد بلا مدخل يأخذ مساره من عنوانه في `i18n/en.json` تلقائياً؛ وإن لم يُترجَم بعدُ
+  أخذ مساراً مؤقتاً (`article-3dd59148`) يُرقّى وحده حين تصل الترجمة، والبناء ينبّه عليه.
+- كل مسار في `aliases` يُبنى له جسر تحويل (canonical + refresh + JS). GitHub Pages لا يصدر 301 لمسار
+  مخصّص، فالبناء يكتب أيضاً `data/redirects.csv` بصيغة Cloudflare Bulk Redirects (الصيغتان
+  المرمَّزة والمفكوكة لكل مسار عربي). استيراده مرة في Cloudflare ← Rules ← Bulk Redirects
+  يجعلها 301 حقيقية على الحافّة؛ والجسور تبقى احتياطاً.

@@ -13,6 +13,11 @@
     const T = (ar, en) => (window.I18N ? window.I18N.t(ar, en) : ar);
     const readTime = (m, w) => (window.I18N ? window.I18N.readTime(m, w) : `${m || 5} دقائق`);
     const formatDate = (d) => (window.I18N ? window.I18N.date(d) : '');
+    /* قالب بعدد، وحقل محتوى مترجم (i18n/<lang>.json) — الأصل احتياطاً */
+    const F = (ar, en, vars) => (window.I18N ? window.I18N.f(ar, en, vars)
+        : ar.replace(/\{(\w+)\}/g, (_, k) => vars[k]));
+    const tr = (item, field, fallback) => (window.I18N ? window.I18N.item(item.id, field, fallback) : fallback);
+    const isAr = () => !window.I18N || window.I18N.lang === 'ar';
 
     /* مطلقة من الجذر: هذه السكربتات تعمل الآن من /articles/ و/articles/<slug>/
        أيضاً، والمسار النسبي كان سيطلب /articles/<slug>/data/articles.json. */
@@ -76,7 +81,7 @@
             /* التصيير المسبق عربيّ — وهو الأصل. إن كانت لغة الواجهة إنجليزية
                عند التحميل فلا مفرّ من إعادة البناء، وإلا بقيت تسميات
                البطاقات وتواريخها عربيةً وحدها وسط واجهة إنجليزية. */
-            if (!window.I18N || window.I18N.lang !== 'en') {
+            if (isAr()) {
                 announce(container.querySelectorAll('.article-card, .article-lead').length);
                 return;
             }
@@ -106,8 +111,8 @@
         } else if (count === 0) {
             el.textContent = T('لا مقالات بعد.', 'Nothing published yet.');
         } else {
-            const n = window.I18N ? window.I18N.num(count) : count;
-            el.textContent = T(`عُرض ${n} من المقالات.`, `Showing ${count} article${count === 1 ? '' : 's'}.`);
+            el.textContent = F('عُرض {n} من المقالات.',
+                { one: 'Showing {n} article.', other: 'Showing {n} articles.' }, { n: count });
         }
     }
 
@@ -116,7 +121,7 @@
         const container = document.getElementById(CONFIG.featuredGridId);
         if (container.dataset.prerendered === '1') {
             delete container.dataset.prerendered;
-            if (!window.I18N || window.I18N.lang !== 'en') return;
+            if (isAr()) return;
         }
         try {
             await fetchSlugs();
@@ -180,7 +185,7 @@
 
         a.innerHTML = `
             ${cover}
-            <h2 class="article-lead-title">${escapeHtml(article.title)}</h2>
+            <h2 class="article-lead-title">${escapeHtml(tr(article, 'title', article.title))}</h2>
             ${metaRow(article)}
         `;
         return a;
@@ -217,13 +222,13 @@
         a.innerHTML = `
             ${cover}
             <div class="article-card-content">
-                <h3 class="article-card-title">${escapeHtml(article.title)}</h3>
-                <p class="article-card-title-en">${escapeHtml(article.title_en || '')}</p>
-                <p class="article-card-description">${escapeHtml(article.description || '')}</p>
+                <h3 class="article-card-title">${escapeHtml(tr(article, 'title', article.title))}</h3>
+                <p class="article-card-title-en">${isAr() ? escapeHtml(article.title_en || '') : ''}</p>
+                <p class="article-card-description">${escapeHtml(tr(article, 'summary', article.description || ''))}</p>
                 ${metaRow(article)}
                 <div class="article-card-footer">
                     <div class="article-card-tags">
-                        ${tags.map((t) => `<span class="article-tag">${escapeHtml(t)}</span>`).join('')}
+                        ${tags.map((t) => `<span class="article-tag">${escapeHtml(T(t, t))}</span>`).join('')}
                     </div>
                 </div>
             </div>

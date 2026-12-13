@@ -73,6 +73,9 @@
 }
 .hero-name-line{ display: block; }
 .hero-name:lang(en){ letter-spacing: -0.03em; font-size: clamp(44px, 13.5vw, 84px); }
+/* النستعليق الأردي أطول الخطوط قامةً: سطر الدور والشعار يحتاجان هواءً أكثر */
+.hero-role:lang(ur){ line-height: 2.1; }
+.hero-line:lang(ur){ line-height: 2.3; }
 
 .hero-role{
   margin: 0 0 8px;
@@ -390,12 +393,12 @@
 @media (min-width: 48.0625rem){
   /* الوسوم (المشاريع/المقالات) تشرحها بطاقات المدار */
   .navbar--home .nav-gloss{ display: none; }
-  .navbar--home .lang-toggle{
+  .navbar--home .lang-btn{
     min-block-size: 2.25rem;
     box-shadow: inset 0 0 0 1px #DFD8CC;
     color: #161D33;
   }
-  .navbar--home .lang-toggle:hover{ background: rgba(25, 33, 58, .05); }
+  .navbar--home .lang-btn:hover{ background: rgba(25, 33, 58, .05); }
 }
 
 /* ── عمق المدار: ثلاث طبقات ──────────────────────────────────────────────

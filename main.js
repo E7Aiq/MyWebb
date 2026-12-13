@@ -36,7 +36,11 @@
 
         const unmountNavOverlay = () => {
             if (!navLinksHome || navLinks.parentElement !== document.body) return;
-            navLinksHome.insertBefore(navLinks, navLinksBefore);
+            /* الجار المحفوظ قد يكون انتقل منذئذٍ داخل غلاف (زرّ اللغة يُلفّ في
+               ‎.lang-switch‎ بعد التحميل) — فيُصعَد منه إلى ابن البيت المباشر */
+            let ref = navLinksBefore;
+            while (ref && ref.parentNode !== navLinksHome) ref = ref.parentNode;
+            navLinksHome.insertBefore(navLinks, ref || null);
         };
 
         const lockPageScroll = () => {

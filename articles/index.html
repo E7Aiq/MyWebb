@@ -5,15 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light">
     <meta name="description" content="مقالات محمد الزبيدي في تحليل البيانات - SQL, Power BI, Python والمزيد. أحدث المنشور: «بأي عدسة نصوّر البيانات؟»، «دائمًا ما تكذب البيانات»،">
-    <title>مدوّنة بان | محمد الزبيدي</title>
+    <title data-en="Ban — Writing" data-en-fmt="{} | Mohammed Alzobaidi">مدوّنة بان | محمد الزبيدي</title>
 
     <!-- بوابة الكشف + اللغة: يعملان قبل الرسم فلا وميض ولا قفزة اتجاه.
          بدون بوابة .js لا يُخفى أي محتوى إطلاقاً (انظر animations.css). -->
     <script>(function(){var d=document.documentElement;d.classList.add('js');
-    try{if(localStorage.getItem('alzobaidi:lang')==='en'){d.lang='en';d.dir='ltr';}}catch(e){}})();</script>
+    try{var l=localStorage.getItem('alzobaidi:lang');if(l&&/^(en|fr|es|de|pt|tr|ru|zh|ja|hi|bn|ur|id)$/.test(l)){
+    d.lang=l==='zh'?'zh-Hans':l;d.dir=l==='ur'?'rtl':'ltr';
+    if(!localStorage.getItem('alzobaidi:i18n:'+l))d.classList.add('i18n-wait');}}catch(e){}})();</script>
 
     <!-- مورف الصورة بين القائمة والتفاصيل — يُسجَّل مبكّراً كي يُلتقط pagereveal -->
-    <script src="/js/view-transitions.js?v=r50"></script>
+    <script src="/js/view-transitions.js?v=r51"></script>
 
     <!-- تحميل مسبق لما يظهر فوق حدّ الشاشة فقط -->
     <link rel="preload" href="/assets/fonts/thmanyahserifdisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,12 +23,12 @@
     <link rel="preload" href="/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/css/style.css?v=r50">
-    <link rel="stylesheet" href="/css/animations.css?v=r50">
-    <link rel="stylesheet" href="/css/article.css?v=r50">
-    <link rel="stylesheet" href="/css/subscribe.css?v=r50">
-    <link rel="stylesheet" href="/css/arc-carousel.css?v=r50">
-    <link rel="stylesheet" href="/css/responsive.css?v=r50">
+    <link rel="stylesheet" href="/css/style.css?v=r51">
+    <link rel="stylesheet" href="/css/animations.css?v=r51">
+    <link rel="stylesheet" href="/css/article.css?v=r51">
+    <link rel="stylesheet" href="/css/subscribe.css?v=r51">
+    <link rel="stylesheet" href="/css/arc-carousel.css?v=r51">
+    <link rel="stylesheet" href="/css/responsive.css?v=r51">
 
     <!-- Speculation Rules: يهيّئ روابط الموقع نفسها مسبقاً عند التلويح (moderate)
          فيبدو التنقّل فورياً. تحسين تدريجي — المتصفّحات غير الداعمة تتجاهله. -->
@@ -78,25 +80,25 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "url": "https://alzobaidi.me/articles/%D8%A8%D8%A3%D9%8A-%D8%B9%D8%AF%D8%B3%D8%A9-%D9%86%D8%B5%D9%88%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA/",
+        "url": "https://alzobaidi.me/articles/data-lens/",
         "name": "بأي عدسة نصوّر البيانات؟"
       },
       {
         "@type": "ListItem",
         "position": 2,
-        "url": "https://alzobaidi.me/articles/%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9/",
+        "url": "https://alzobaidi.me/articles/data-always-lies/",
         "name": "دائمًا ما تكذب البيانات"
       },
       {
         "@type": "ListItem",
         "position": 3,
-        "url": "https://alzobaidi.me/articles/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D9%83%D8%AA%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%A5%D9%8A%D9%85%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D8%AA%D9%89-%D8%AA%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%D9%87-%D9%88%D9%85%D8%AA%D9%89-%D8%AA%D8%AA%D8%B1%D9%83%D9%87/",
+        "url": "https://alzobaidi.me/articles/ai-email-writing/",
         "name": "الذكاء الاصطناعي في كتابة الإيميلات — متى تستخدمه ومتى تتركه؟!"
       },
       {
         "@type": "ListItem",
         "position": 4,
-        "url": "https://alzobaidi.me/articles/%D8%A7%D9%84%D9%87%D9%88%D9%8A%D8%A9-%D8%A8%D9%8A%D9%86-%D9%88%D8%B7%D8%A3%D8%A9-%D8%A7%D9%84%D8%A7%D8%B9%D9%84%D8%A7%D9%85-%D9%88%D8%B6%D8%B9%D9%81-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9/",
+        "url": "https://alzobaidi.me/articles/identity-and-media/",
         "name": "الهُوية بين وطأة الاعلام وضعف الشخصية"
       }
     ]
@@ -137,9 +139,15 @@
                     <li><a href="/#contact" class="nav-link" data-en="Contact">تواصل</a></li>
                 </ul>
 
-                <!-- يعرض اللغة التي سينتقل إليها، لا التي هو فيها -->
-                <button class="lang-toggle" type="button" data-lang-toggle
-                        lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
+                <button class="lang-btn" type="button" data-lang-menu aria-haspopup="menu" aria-expanded="false"
+                        aria-label="اللغة · Language" title="اللغة · Language">
+                    <svg class="lang-globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8.6"/>
+                        <path d="M3.4 12h17.2"/>
+                        <path d="M12 3.4c2.4 2.3 3.6 5.2 3.6 8.6s-1.2 6.3-3.6 8.6c-2.4-2.3-3.6-5.2-3.6-8.6S9.6 5.7 12 3.4z"/>
+                        <circle class="lang-globe-dot" cx="18.1" cy="5.9" r="2.6"/>
+                    </svg>
+                </button>
 
                 <button class="mobile-toggle" id="mobileToggle" aria-label="قائمة التنقل" data-en-label="Navigation menu">
                     <span></span>
@@ -198,67 +206,67 @@
         <section class="articles-section breakout" aria-label="فهرس المقالات" data-en-label="Article index">
             <p class="visually-hidden" id="gridStatus" role="status" aria-live="polite"></p>
             <div id="articles-grid" class="articles-grid articles-index" data-prerendered="1">
-        <a class="article-lead rv" data-id="41a59148905a80809072f390a2a9157e" href="/articles/%D8%A8%D8%A3%D9%8A-%D8%B9%D8%AF%D8%B3%D8%A9-%D9%86%D8%B5%D9%88%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA/">
+        <a class="article-lead rv" data-id="41a59148905a80809072f390a2a9157e" href="/articles/data-lens/">
             <img class="article-lead-cover" src="/assets/images/articles/41a59148905a80809072f390a2a9157e-cover.webp" alt=""
                  loading="eager" fetchpriority="high" decoding="async" width="1600" height="900">
-            <h2 class="article-lead-title">بأي عدسة نصوّر البيانات؟</h2>
+            <h2 class="article-lead-title" data-tr="41a59148905a80809072f390a2a9157e:title">بأي عدسة نصوّر البيانات؟</h2>
             <div class="article-card-meta">
-                <span class="article-card-date"><time datetime="2026-12-10">١٠ ديسمبر ٢٠٢٦</time></span>
+                <span class="article-card-date"><time datetime="2026-12-10" data-date>١٠ ديسمبر ٢٠٢٦</time></span>
                 <span class="article-card-category"></span>
-                <span class="article-read-time">٣ دقائق قراءة</span>
+                <span class="article-read-time" data-rt="3">٣ دقائق قراءة</span>
             </div>
         </a>
-        <a class="article-card rv" data-id="3dd59148905a80489558db144965ba09" href="/articles/%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9/">
+        <a class="article-card rv" data-id="3dd59148905a80489558db144965ba09" href="/articles/data-always-lies/">
             <div class="article-card-image-wrapper">
                 <img class="article-card-image" src="/assets/images/articles/3dd59148905a80489558db144965ba09-cover.webp" alt=""
                      loading="lazy" decoding="async" width="1600" height="893">
             </div>
             <div class="article-card-content">
-                <h3 class="article-card-title">دائمًا ما تكذب البيانات</h3>
+                <h3 class="article-card-title" data-tr="3dd59148905a80489558db144965ba09:title">دائمًا ما تكذب البيانات</h3>
                 <p class="article-card-title-en"></p>
                 <p class="article-card-description"></p>
             <div class="article-card-meta">
-                <span class="article-card-date"><time datetime="2026-11-10">١٠ نوفمبر ٢٠٢٦</time></span>
+                <span class="article-card-date"><time datetime="2026-11-10" data-date>١٠ نوفمبر ٢٠٢٦</time></span>
                 <span class="article-card-category"></span>
-                <span class="article-read-time">٦ دقائق قراءة</span>
+                <span class="article-read-time" data-rt="6">٦ دقائق قراءة</span>
             </div>
                 <div class="article-card-footer">
                     <div class="article-card-tags"></div>
                 </div>
             </div>
         </a>
-        <a class="article-card rv" data-id="e0b1daa47a964f308a4310c2f6494ba2" href="/articles/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D9%83%D8%AA%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%A5%D9%8A%D9%85%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D8%AA%D9%89-%D8%AA%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%D9%87-%D9%88%D9%85%D8%AA%D9%89-%D8%AA%D8%AA%D8%B1%D9%83%D9%87/">
+        <a class="article-card rv" data-id="e0b1daa47a964f308a4310c2f6494ba2" href="/articles/ai-email-writing/">
             <div class="article-card-image-wrapper">
                 <img class="article-card-image" src="/assets/images/articles/e0b1daa47a964f308a4310c2f6494ba2-cover.webp" alt=""
                      loading="lazy" decoding="async" width="1600" height="900">
             </div>
             <div class="article-card-content">
-                <h3 class="article-card-title">الذكاء الاصطناعي في كتابة الإيميلات — متى تستخدمه ومتى تتركه؟!</h3>
+                <h3 class="article-card-title" data-tr="e0b1daa47a964f308a4310c2f6494ba2:title">الذكاء الاصطناعي في كتابة الإيميلات — متى تستخدمه ومتى تتركه؟!</h3>
                 <p class="article-card-title-en"></p>
                 <p class="article-card-description"></p>
             <div class="article-card-meta">
-                <span class="article-card-date"><time datetime="2025-04-12">١٢ أبريل ٢٠٢٥</time></span>
+                <span class="article-card-date"><time datetime="2025-04-12" data-date>١٢ أبريل ٢٠٢٥</time></span>
                 <span class="article-card-category"></span>
-                <span class="article-read-time">٣ دقائق قراءة</span>
+                <span class="article-read-time" data-rt="3">٣ دقائق قراءة</span>
             </div>
                 <div class="article-card-footer">
                     <div class="article-card-tags"></div>
                 </div>
             </div>
         </a>
-        <a class="article-card rv" data-id="d7a7837479d646cb8e529f7df48ca801" href="/articles/%D8%A7%D9%84%D9%87%D9%88%D9%8A%D8%A9-%D8%A8%D9%8A%D9%86-%D9%88%D8%B7%D8%A3%D8%A9-%D8%A7%D9%84%D8%A7%D8%B9%D9%84%D8%A7%D9%85-%D9%88%D8%B6%D8%B9%D9%81-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9/">
+        <a class="article-card rv" data-id="d7a7837479d646cb8e529f7df48ca801" href="/articles/identity-and-media/">
             <div class="article-card-image-wrapper">
                 <img class="article-card-image" src="/assets/images/articles/d7a7837479d646cb8e529f7df48ca801-cover.webp" alt=""
                      loading="lazy" decoding="async" width="1600" height="900">
             </div>
             <div class="article-card-content">
-                <h3 class="article-card-title">الهُوية بين وطأة الاعلام وضعف الشخصية</h3>
+                <h3 class="article-card-title" data-tr="d7a7837479d646cb8e529f7df48ca801:title">الهُوية بين وطأة الاعلام وضعف الشخصية</h3>
                 <p class="article-card-title-en"></p>
                 <p class="article-card-description"></p>
             <div class="article-card-meta">
-                <span class="article-card-date"><time datetime="2023-09-09">٩ سبتمبر ٢٠٢٣</time></span>
+                <span class="article-card-date"><time datetime="2023-09-09" data-date>٩ سبتمبر ٢٠٢٣</time></span>
                 <span class="article-card-category"></span>
-                <span class="article-read-time">دقيقتان قراءة</span>
+                <span class="article-read-time" data-rt="2">دقيقتان قراءة</span>
             </div>
                 <div class="article-card-footer">
                     <div class="article-card-tags"></div>
@@ -323,12 +331,12 @@
     </footer>
     <script>window.SUBSCRIBE_CONFIG={"url":"https://hswidotyrnlvkkeddszn.supabase.co","key":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhzd2lkb3R5cm5sdmtrZWRkc3puIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3Njg2NDQsImV4cCI6MjA5NjM0NDY0NH0.H_xibI87OI0Vj_ae_Y_TwPuljQYH0NEQSFWkTM0BL1M"};</script>
     <!-- Scripts -->
-    <script src="/js/i18n.js?v=r50"></script>
-    <script src="/js/covers.js?v=r50"></script>
-    <script src="/main.js?v=r50"></script>
-    <script src="/animations.js?v=r50"></script>
-    <script src="/js/articles-list.js?v=r50"></script>
-    <script src="/js/subscribe.js?v=r50"></script>
-    <script src="/js/arc-carousel.js?v=r50" onerror="document.documentElement.classList.remove('arc-on');var a=document.querySelector('.arc');if(a)a.hidden=true"></script>
+    <script src="/js/i18n.js?v=r51"></script>
+    <script src="/js/covers.js?v=r51"></script>
+    <script src="/main.js?v=r51"></script>
+    <script src="/animations.js?v=r51"></script>
+    <script src="/js/articles-list.js?v=r51"></script>
+    <script src="/js/subscribe.js?v=r51"></script>
+    <script src="/js/arc-carousel.js?v=r51" onerror="document.documentElement.classList.remove('arc-on');var a=document.querySelector('.arc');if(a)a.hidden=true"></script>
 </body>
 </html>

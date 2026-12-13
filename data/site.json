@@ -2,7 +2,7 @@
   "_comment": "المصدر الوحيد لبيانات الموقع الوصفية. كل عنوان ووصف وبطاقة مشاركة في الموقع يُبنى من هنا — لا تُكتب هذه القيم في أي ملف HTML مباشرةً. راجع docs/SEO.md.",
 
   "origin": "https://alzobaidi.me",
-  "cacheBuster": "r50",
+  "cacheBuster": "r51",
 
   "name_ar": "محمد الزبيدي",
   "name_en": "Mohammed Alzobaidi",
@@ -87,7 +87,8 @@
       "label_ar": "الموضوعات",
       "label_en": "Topics",
       "title_ar": "الموضوعات | محمد الزبيدي",
-      "description_ar": "فهرس الموضوعات التي يغطّيها الموقع؛ لكل موضوع صفحة تجمع ما كُتب وما بُني فيه."
+      "description_ar": "فهرس الموضوعات التي يغطّيها الموقع؛ لكل موضوع صفحة تجمع ما كُتب وما بُني فيه.",
+      "description_en": "An index of the topics this site covers; each topic has a page gathering what was written and built in it."
     }
   },
 

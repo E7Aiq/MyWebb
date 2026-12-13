@@ -14,6 +14,11 @@
     const T = (ar, en) => (window.I18N ? window.I18N.t(ar, en) : ar);
     const readTime = (m, w) => (window.I18N ? window.I18N.readTime(m, w) : `${m || 5} دقائق`);
     const formatDate = (d) => (window.I18N ? window.I18N.date(d) : '');
+    /* قالب بعدد، وحقل محتوى مترجم (i18n/<lang>.json) — الأصل احتياطاً */
+    const F = (ar, en, vars) => (window.I18N ? window.I18N.f(ar, en, vars)
+        : ar.replace(/\{(\w+)\}/g, (_, k) => vars[k]));
+    const tr = (item, field, fallback) => (window.I18N ? window.I18N.item(item.id, field, fallback) : fallback);
+    const isAr = () => !window.I18N || window.I18N.lang === 'ar';
 
     /* مطلقة من الجذر: الصفحات صارت تسكن أدلّة فرعية (/projects/<slug>/)،
        والمسار النسبي كان سيطلب /projects/<slug>/data/projects.json. */
@@ -94,7 +99,7 @@
             const filters = document.getElementById(CONFIG.filtersId);
             if (filters) delete filters.dataset.prerendered;
             /* التصيير المسبق عربيّ — انظر التعليق نفسه في js/articles-list.js */
-            if (!window.I18N || window.I18N.lang !== 'en') {
+            if (isAr()) {
                 initFilters();
                 announce(container.querySelectorAll('.project-card').length);
                 return;
@@ -126,8 +131,8 @@
         } else if (count === 0) {
             el.textContent = T('لا نتائج.', 'No results.');
         } else {
-            const n = window.I18N ? window.I18N.num(count) : count;
-            el.textContent = T(`عُرض ${n} من المشاريع.`, `Showing ${count} project${count === 1 ? '' : 's'}.`);
+            el.textContent = F('عُرض {n} من المشاريع.',
+                { one: 'Showing {n} project.', other: 'Showing {n} projects.' }, { n: count });
         }
     }
 
@@ -136,7 +141,7 @@
         const container = document.getElementById(CONFIG.featuredGridId);
         if (container.dataset.prerendered === '1') {
             delete container.dataset.prerendered;
-            if (!window.I18N || window.I18N.lang !== 'en') return;
+            if (isAr()) return;
         }
         try {
             await fetchSlugs();
@@ -183,7 +188,8 @@
 
         const href = hrefFor(project.id);
         const categories = (project.categories || []).slice(0, 4);
-        const latinTitle = isLatin(project.title);
+        const title = tr(project, 'title', project.title);
+        const latinTitle = isAr() && isLatin(title);
         // ‏last_edited تاريخ آخر مزامنة مع Notion، لا تاريخ نشر. عرضه كأنه
         // تاريخ نشر كان يناقض الترتيب أمام عين القارئ: الفرز يعتمد date
         // وحده ويضع الفارغ في الآخر، فيجلس المشروع بلا تاريخ في الأسفل
@@ -211,9 +217,9 @@
             ${cover}
             <div class="project-card-content">
                 <h3 class="project-card-title">${latinTitle
-                    ? `<bdi dir="ltr">${escapeHtml(project.title)}</bdi>`
-                    : escapeHtml(project.title)}</h3>
-                <p class="project-card-summary">${escapeHtml(project.summary || '')}</p>
+                    ? `<bdi dir="ltr">${escapeHtml(title)}</bdi>`
+                    : escapeHtml(title)}</h3>
+                <p class="project-card-summary">${escapeHtml(tr(project, 'summary', project.summary || ''))}</p>
                 <div class="project-card-meta">
                     <span class="project-card-date">${when
                         ? `<time datetime="${escapeAttr(when)}">${escapeHtml(formatDate(when))}</time>`
@@ -221,7 +227,7 @@
                     <span class="project-card-read">${project.read_time ? readTime(project.read_time) : ''}</span>
                 </div>
                 <div class="project-card-categories">
-                    ${categories.map((c) => `<span class="category-tag">${escapeHtml(c)}</span>`).join('')}
+                    ${categories.map((c) => `<span class="category-tag">${escapeHtml(T(c, c))}</span>`).join('')}
                 </div>
                 <div class="project-card-actions">
                     <a class="project-card-btn project-card-btn-details project-card-link"
@@ -242,7 +248,7 @@
         const categories = new Set();
         projects.forEach((p) => (p.categories || []).forEach((c) => categories.add(c)));
 
-        // أسماء التصنيفات تأتي من البيانات ولا تُترجَم — «الكل» وحدها نصّ واجهة
+        // أسماء التصنيفات وسوم Notion الإنجليزية: الاسم نفسه مفتاح ترجمته
         container.innerHTML =
             `<button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">${T('الكل', 'All')}</button>`;
 
@@ -252,7 +258,7 @@
             btn.className = 'filter-btn';
             btn.dataset.filter = cat;
             btn.setAttribute('aria-pressed', 'false');
-            btn.textContent = cat;
+            btn.textContent = T(cat, cat);
             container.appendChild(btn);
         });
     }

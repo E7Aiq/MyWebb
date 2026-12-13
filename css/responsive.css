@@ -133,7 +133,7 @@
   html:not(.js) .nav-actions{ flex-wrap: wrap; inline-size: 100%; }
   html:not(.js) .mobile-toggle{ display: none; }
   /* المبدّل يحتاج جافاسكربت ليعمل، فلا يُعرض بدونها زرّاً ميتاً */
-  html:not(.js) .lang-toggle{ display: none; }
+  html:not(.js) .lang-btn{ display: none; }
   html:not(.js) .nav-links{
     position: static;
     inline-size: 100%;

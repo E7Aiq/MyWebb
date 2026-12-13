@@ -25,6 +25,7 @@ const { parse } = require('node-html-parser');
 const S = require('./lib/seo');
 const C = require('./lib/chrome');
 const OG = require('./lib/og');
+const K = require('./lib/i18n-keys');
 
 const { ROOT } = S;
 
@@ -68,12 +69,45 @@ const orderProjects = (p) => [...p].sort((x, y) => {
  * يكون شورك. السجلّ يحفظ المعرّف الأول، ويسجّل القديم في aliases فيُكتب له
  * جسر تحويل تلقائياً.
  */
+/* ── معرّفات المقالات والمشاريع: إنجليزية قصيرة ───────────────────────────
+   المصدر الوحيد للمسارات هو data/slugs.json: لكل معرّف Notion مساره الحالي
+   (slug) وكل مساراته القديمة (aliases) التي يُكتب لها جسر تحويل. مقال جديد
+   بلا مدخل يأخذ مساره من i18n/en.json: المسار الذي اختارته الترجمة الآلية
+   (slug)، وإلا من عنوانه الإنجليزي: كلمتان إلى أربع،
+   بلا أدوات ربط. إن لم يُترجَم بعدُ أخذ مساراً مؤقتاً (article-3dd59148)
+   يُرقّى وحده — ويصير القديم جسراً — حين يصل العنوان الإنجليزي. */
+const SLUG_STOP = new Set(('a an the of for from to and or in on at by with without vs when how why what '
+    + 'it its is are be your my our their this that between into about').split(' '));
+const PROVISIONAL = /^(article|project)-[0-9a-f]{8}$/;
+
+let enTitles = null;
+function englishSlug(item) {
+    if (!enTitles) {
+        try { enTitles = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n', 'en.json'), 'utf8')).items || {}; }
+        catch { enTitles = {}; }
+    }
+    // مسار مختار مع الترجمة الآلية (translate.js) يتقدّم على المشتقّ من العنوان
+    const chosen = enTitles[item.id] && enTitles[item.id].slug;
+    if (chosen && /^[a-z0-9]+(?:-[a-z0-9]+){0,4}$/.test(chosen)) return chosen;
+    const title = (enTitles[item.id] && enTitles[item.id].title) || (S.isLatin(item.title) ? item.title : '');
+    const words = String(title).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter((w) => w && !SLUG_STOP.has(w));
+    return words.slice(0, 4).join('-') || `${item.kind}-${item.id.slice(0, 8)}`;
+}
+
 function assignSlug(item, ledger, used, desiredSlug) {
     const key = item.id;
-    const desired = desiredSlug || S.slugify(item.title) || key.slice(0, 12);
+    const content = item.kind === 'article' || item.kind === 'project';
+    const desired = desiredSlug || (content ? englishSlug(item) : S.slugify(item.title)) || key.slice(0, 12);
 
     const record = ledger[key] || { slug: null, aliases: [] };
-    let slug = record.slug || desired;
+    // المسار المؤقت يُرقّى حين يصير للعنوان ترجمة إنجليزية
+    const upgrade = record.slug && PROVISIONAL.test(record.slug) && !PROVISIONAL.test(desired);
+    let slug = (!upgrade && record.slug) || desired;
+    if (content && PROVISIONAL.test(slug)) {
+        warn(`«${item.title}» بلا عنوان إنجليزي — مساره مؤقت /${item.kind}s/${slug}/. `
+            + 'ترجم عنوانه في i18n/en.json أو اكتب مساره في data/slugs.json.');
+    }
 
     // تصادم مع عنصر آخر ⇒ لاحقة من المعرّف، لا كسر صامت
     let candidate = slug;
@@ -84,7 +118,8 @@ function assignSlug(item, ledger, used, desiredSlug) {
 
     const aliases = new Set(record.aliases || []);
     if (record.slug && record.slug !== slug) aliases.add(record.slug);
-    if (desired !== slug) aliases.add(desired);
+    // للمقال والمشروع: المشتقّ لم يكن مساراً منشوراً قطّ، فلا جسر له
+    if (!content && desired !== slug) aliases.add(desired);
     aliases.delete(slug);
 
     ledger[key] = { slug, aliases: [...aliases], title: item.title, kind: item.kind };
@@ -222,6 +257,8 @@ function buildTopics(ctx) {
         g.name = [...g.variants.entries()]
             .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ar'))[0][0];
         g.variantList = [...g.variants.keys()].sort();
+        // الوسوم تُكتب في Notion بالإنجليزية: الاسم نفسه مفتاح ترجمته
+        g.nameEn = S.isLatin(g.name) ? g.name : '';
     }
 
     /* المعرّف يمرّ بالسجلّ كما يمرّ معرّف المقال: أوّل معرّف أُعطي للموضوع
@@ -537,6 +574,9 @@ function renderProse(item, ctx) {
         if (!frame.getAttribute('title')) frame.setAttribute('title', 'تضمين تفاعلي');
     });
 
+    // ── مفاتيح الترجمة: كل كتلة نصّية تحمل بصمة نصّها (lib/i18n-keys.js) ──
+    K.stampBlocks(root);
+
     root.querySelectorAll('pre').forEach((pre) => {
         pre.setAttribute('tabindex', '0');
         pre.setAttribute('role', 'region');
@@ -562,7 +602,8 @@ function renderProse(item, ctx) {
                 && normaliseTitle(node.text) === normaliseTitle(item.title);
             firstHeadingSeen = true;
             const cls = isDuplicate ? ' class="is-duplicate-title"' : '';
-            out.push(`<h2${cls}>${node.innerHTML}</h2>`);
+            const k = node.getAttribute('data-k') ? ` data-k="${node.getAttribute('data-k')}"` : '';
+            out.push(`<h2${cls}${k}>${node.innerHTML}</h2>`);
             continue;
         }
 
@@ -600,7 +641,7 @@ function renderProse(item, ctx) {
 function figure(img) {
     const alt = (img.getAttribute('alt') || '').trim();
     const caption = alt && alt.length > 3 && !looksLikeFilename(alt)
-        ? `<figcaption>${S.escapeHtml(alt)}</figcaption>`
+        ? `<figcaption${K.keyAttr(alt)}>${S.escapeHtml(alt)}</figcaption>`
         : '';
     return `<figure>${img.toString()}${caption}</figure>`;
 }
@@ -610,14 +651,25 @@ function figure(img) {
    ============================================================================ */
 
 const dateCell = (item) => item.date
-    ? `<time datetime="${S.escapeAttr(item.date)}">${S.escapeHtml(S.formatDate(item.date))}</time>`
+    ? `<time datetime="${S.escapeAttr(item.date)}" data-date>${S.escapeHtml(S.formatDate(item.date))}</time>`
     : '';
+
+/* خطاطيف الترجمة — js/i18n.js يقرؤها ويبدّل النصّ بلغة القارئ:
+   data-tr  حقل من حقول المحتوى (العنوان، الملخّص) من i18n/<lang>.json
+   data-rt  زمن القراءة بالدقائق؛ data-rt-short بلا كلمة «قراءة»
+   data-num عدد يُكتب بأرقام اللغة */
+const tr = (item, field) => ` data-tr="${S.escapeAttr(item.id)}:${field}"`;
+const rtCell = (minutes, withWord = true) => minutes
+    ? ` data-rt="${S.escapeAttr(minutes)}"${withWord ? '' : ' data-rt-short'}>${S.escapeHtml(S.readTime(minutes, withWord))}`
+    : '>';
+const numCell = (n) => ` data-num="${n}">${S.toArabicDigits(n)}`;
+const enAttr = (en) => (en ? ` data-en="${S.escapeAttr(en)}"` : '');
 
 function articleMetaRow(item) {
     return `            <div class="article-card-meta">
                 <span class="article-card-date">${dateCell(item)}</span>
                 <span class="article-card-category">${S.escapeHtml(item.category || '')}</span>
-                <span class="article-read-time">${item.readTime ? S.escapeHtml(S.readTime(item.readTime)) : ''}</span>
+                <span class="article-read-time"${rtCell(item.readTime)}</span>
             </div>`;
 }
 
@@ -628,7 +680,7 @@ function articleLeadHtml(item) {
         : '';
     return `        <a class="article-lead rv" data-id="${S.escapeAttr(item.id)}" href="${S.escapeAttr(item.url)}">
 ${cover}
-            <h2 class="article-lead-title">${S.escapeHtml(item.title)}</h2>
+            <h2 class="article-lead-title"${tr(item, 'title')}>${S.escapeHtml(item.title)}</h2>
 ${articleMetaRow(item)}
         </a>`;
 }
@@ -641,14 +693,14 @@ function articleCardHtml(item) {
             </div>`
         : '';
     const tags = item.topics.slice(0, 3)
-        .map((t) => `<span class="article-tag">${S.escapeHtml(t)}</span>`).join('');
+        .map((t) => `<span class="article-tag"${enAttr(S.isLatin(t) && t)}>${S.escapeHtml(t)}</span>`).join('');
 
     return `        <a class="article-card rv" data-id="${S.escapeAttr(item.id)}" href="${S.escapeAttr(item.url)}">
 ${cover}
             <div class="article-card-content">
-                <h3 class="article-card-title">${S.escapeHtml(item.title)}</h3>
+                <h3 class="article-card-title"${tr(item, 'title')}>${S.escapeHtml(item.title)}</h3>
                 <p class="article-card-title-en">${S.escapeHtml(item.titleEn)}</p>
-                <p class="article-card-description">${S.escapeHtml(item.rawDescription)}</p>
+                <p class="article-card-description"${item.rawDescription ? tr(item, 'summary') : ''}>${S.escapeHtml(item.rawDescription)}</p>
 ${articleMetaRow(item)}
                 <div class="article-card-footer">
                     <div class="article-card-tags">${tags}</div>
@@ -665,7 +717,7 @@ function projectCardHtml(item) {
             </div>`
         : '';
     const categories = item.topics.slice(0, 4)
-        .map((c) => `<span class="category-tag">${S.escapeHtml(c)}</span>`).join('');
+        .map((c) => `<span class="category-tag"${enAttr(S.isLatin(c) && c)}>${S.escapeHtml(c)}</span>`).join('');
     const preview = item.previewLink
         ? `\n                    <a class="project-card-btn project-card-btn-preview"
                        href="${S.escapeAttr(item.previewLink)}" target="_blank" rel="noopener" data-en="Live preview">معاينة المشروع</a>`
@@ -678,11 +730,11 @@ function projectCardHtml(item) {
     return `        <article class="project-card rv" data-id="${S.escapeAttr(item.id)}" data-categories="${S.escapeAttr(JSON.stringify(item.topics))}">
 ${cover}
             <div class="project-card-content">
-                <h3 class="project-card-title">${title}</h3>
-                <p class="project-card-summary">${S.escapeHtml(item.rawDescription)}</p>
+                <h3 class="project-card-title"${tr(item, 'title')}>${title}</h3>
+                <p class="project-card-summary"${item.rawDescription ? tr(item, 'summary') : ''}>${S.escapeHtml(item.rawDescription)}</p>
                 <div class="project-card-meta">
                     <span class="project-card-date">${dateCell(item)}</span>
-                    <span class="project-card-read">${item.readTime ? S.escapeHtml(S.readTime(item.readTime)) : ''}</span>
+                    <span class="project-card-read"${rtCell(item.readTime)}</span>
                 </div>
                 <div class="project-card-categories">${categories}</div>
                 <div class="project-card-actions">
@@ -746,12 +798,12 @@ function detailFooter(item, ordered, index, ctx) {
         if (prev) {
             html += `                <a class="article-nav-item prev" href="${S.escapeAttr(prev.url)}">
                     <span class="article-nav-label" ${label(L.prev)}</span>
-                    <span class="article-nav-title">${S.escapeHtml(prev.title)}</span></a>\n`;
+                    <span class="article-nav-title"${tr(prev, 'title')}>${S.escapeHtml(prev.title)}</span></a>\n`;
         }
         if (next) {
             html += `                <a class="article-nav-item next" href="${S.escapeAttr(next.url)}">
                     <span class="article-nav-label" ${label(L.next)}</span>
-                    <span class="article-nav-title">${S.escapeHtml(next.title)}</span></a>\n`;
+                    <span class="article-nav-title"${tr(next, 'title')}>${S.escapeHtml(next.title)}</span></a>\n`;
         }
         html += '            </div>\n';
     }
@@ -760,7 +812,7 @@ function detailFooter(item, ordered, index, ctx) {
     if (item.related && item.related.length) {
         html += `            <div><h2 class="article-footer-heading" data-en="Related">محتوى ذو صلة</h2><div class="article-footer-more">\n`
             + item.related.map((r) => `                <a href="${S.escapeAttr(r.url)}">
-                    <span class="article-footer-more-title">${S.escapeHtml(r.title)}</span>
+                    <span class="article-footer-more-title"${tr(r, 'title')}>${S.escapeHtml(r.title)}</span>
                     <span data-en="${r.kind === 'article' ? 'Article' : 'Project'}">${r.kind === 'article' ? 'مقال' : 'مشروع'}</span></a>`).join('\n')
             + '\n            </div></div>\n';
     }
@@ -772,8 +824,8 @@ function detailFooter(item, ordered, index, ctx) {
     if (others.length) {
         html += `            <div><h2 class="article-footer-heading" ${label(L.more)}</h2><div class="article-footer-more">\n`
             + others.map((o) => `                <a href="${S.escapeAttr(o.url)}">
-                    <span class="article-footer-more-title">${S.escapeHtml(o.title)}</span>
-                    <span>${o.readTime ? S.escapeHtml(S.readTime(o.readTime, false)) : ''}</span></a>`).join('\n')
+                    <span class="article-footer-more-title"${tr(o, 'title')}>${S.escapeHtml(o.title)}</span>
+                    <span${rtCell(o.readTime, false)}</span></a>`).join('\n')
             + '\n            </div></div>\n';
     }
 
@@ -781,8 +833,8 @@ function detailFooter(item, ordered, index, ctx) {
     if (item.topicLinks && item.topicLinks.length) {
         html += `            <div><h2 class="article-footer-heading" data-en="Topics">الموضوعات</h2><div class="article-footer-more">\n`
             + item.topicLinks.map((t) => `                <a href="${S.escapeAttr(t.url)}">
-                    <span class="article-footer-more-title">${S.escapeHtml(t.name)}</span>
-                    <span>${S.toArabicDigits(t.items.length)}</span></a>`).join('\n')
+                    <span class="article-footer-more-title"${t.nameEn ? ` data-en="${S.escapeAttr(t.nameEn)}"` : ''}>${S.escapeHtml(t.name)}</span>
+                    <span${numCell(t.items.length)}</span></a>`).join('\n')
             + '\n            </div></div>\n';
     }
 
@@ -814,7 +866,7 @@ function detailPage(item, ordered, index, ctx) {
     const trail = [
         { name: 'الرئيسية', en: 'Home', url: '/' },
         { name: `${section.brand_ar} — ${section.label_ar}`, en: `${section.brand_en} — ${section.label_en}`, url: `/${section.slug}/` },
-        { name: item.title, url: null }
+        { name: item.title, url: null, tr: `${item.id}:title` }
     ];
 
     const cover = item.cover
@@ -828,10 +880,10 @@ function detailPage(item, ordered, index, ctx) {
     const metaRow = isArticle
         ? `                <span id="article-date" class="article-date">${dateCell(item)}</span>
                 <span id="article-category" class="article-category">${S.escapeHtml(item.category || '')}</span>
-                <span id="article-read-time" class="article-read-time">${item.readTime ? S.escapeHtml(S.readTime(item.readTime)) : ''}</span>`
+                <span id="article-read-time" class="article-read-time"${rtCell(item.readTime)}</span>`
         : `                <span id="project-date" class="project-detail-date">${dateCell(item)}</span>
-                <span id="project-read-time" class="project-detail-read-time">${item.readTime ? S.escapeHtml(S.readTime(item.readTime)) : ''}</span>
-                <span id="project-categories" class="project-detail-categories">${item.topics.map((c) => `<span class="category-tag">${S.escapeHtml(c)}</span>`).join('')}</span>`;
+                <span id="project-read-time" class="project-detail-read-time"${rtCell(item.readTime)}</span>
+                <span id="project-categories" class="project-detail-categories">${item.topics.map((c) => `<span class="category-tag"${enAttr(S.isLatin(c) && c)}>${S.escapeHtml(c)}</span>`).join('')}</span>`;
 
     const previewBlock = (!isArticle && item.previewLink)
         ? `
@@ -851,6 +903,7 @@ function detailPage(item, ordered, index, ctx) {
 
     const head = C.head({
         title: item.pageTitle,
+        titleTr: { key: `${item.id}:title`, fmt: `{} | ${isArticle ? site.sections.articles.brand_en : site.sections.projects.brand_en}` },
         description: item.description,
         canonical,
         ogType: 'article',
@@ -894,7 +947,7 @@ ${C.breadcrumb(trail)}
             <!-- الترويسة أولاً بعرض الغلاف: العنوان بخطّ العرض ثم الميتا، والغلاف
                  لوحةٌ تحتها، ثم المتن في عمود القراءة. -->
             <header class="article-header u-wide">
-                <h1 id="${isArticle ? 'article' : 'project'}-title" class="article-title">${title}</h1>
+                <h1 id="${isArticle ? 'article' : 'project'}-title" class="article-title"${tr(item, 'title')}>${title}</h1>
                 <div class="article-meta">
 ${metaRow}
                 </div>
@@ -962,6 +1015,7 @@ function articlesIndexPage(ctx) {
 
     const head = C.head({
         title: S.buildTitle(`مدوّنة ${s.brand_ar}`, site.name_ar),
+        titleEn: `${s.brand_en} — ${s.label_en}`,
         description: indexDescription(s.description_ar, ctx.articles, 'أحدث المنشور'),
         canonical,
         ogType: 'website',
@@ -1067,6 +1121,7 @@ function projectsIndexPage(ctx) {
 
     const head = C.head({
         title: S.buildTitle(`${s.brand_ar} — ${s.label_ar}`, site.name_ar),
+        titleEn: `${s.brand_en} — ${s.label_en}`,
         description: indexDescription(s.description_ar, ctx.projects, 'منها'),
         canonical,
         ogType: 'website',
@@ -1235,6 +1290,7 @@ function unsubscribePage(ctx) {
     const site = ctx.site;
     const head = C.head({
         title: S.buildTitle('إلغاء الاشتراك', site.name_ar),
+        titleEn: 'Unsubscribe',
         description: 'إدارة اشتراكك في تحديثات ذُرى وبان.',
         canonical: `${site.origin}/unsubscribe/`,
         ogType: 'website',
@@ -1306,8 +1362,8 @@ function topicPage(topic, ctx) {
         { name: 'الرئيسية', en: 'Home', url: '/' },
         { name: site.sections.topics.label_ar, en: site.sections.topics.label_en, url: '/topics/' },
         // الوسم يجلس تحت محوره، فيقرأ الزاحف البنية لا القائمة المسطّحة
-        ...(topic.pillar ? [{ name: topic.pillar.name, url: topic.pillar.url }] : []),
-        { name: topic.name, url: null }
+        ...(topic.pillar ? [{ name: topic.pillar.name, en: topic.pillar.nameEn, url: topic.pillar.url }] : []),
+        { name: topic.name, en: topic.nameEn, url: null }
     ];
 
     const articles = topic.items.filter((i) => i.kind === 'article');
@@ -1328,12 +1384,13 @@ function topicPage(topic, ctx) {
 
     const list = (items) => `            <div class="article-footer-more">
 ${items.map((i) => `                <a href="${S.escapeAttr(i.url)}">
-                    <span class="article-footer-more-title">${S.escapeHtml(i.title)}</span>
-                    <span${i.readTime ? '' : ` data-en="${i.kind === 'article' ? 'Article' : 'Project'}"`}>${i.readTime ? S.escapeHtml(S.readTime(i.readTime, false)) : (i.kind === 'article' ? 'مقال' : 'مشروع')}</span></a>`).join('\n')}
+                    <span class="article-footer-more-title"${tr(i, 'title')}>${S.escapeHtml(i.title)}</span>
+                    ${i.readTime ? `<span${rtCell(i.readTime, false)}</span>` : `<span data-en="${i.kind === 'article' ? 'Article' : 'Project'}">${i.kind === 'article' ? 'مقال' : 'مشروع'}</span>`}</a>`).join('\n')}
             </div>`;
 
     const head = C.head({
         title: S.buildTitle(topic.name, site.name_ar),
+        titleEn: topic.nameEn,
         description,
         canonical,
         ogType: 'website',
@@ -1358,25 +1415,25 @@ ${C.navbar(null, { href: '/', src: '/assets/logos/ban.webp', alt: 'بان', w: 4
 ${C.breadcrumb(trail)}
 
         <header class="page-header breakout">
-            <h1 class="page-title rv">${S.escapeHtml(topic.name)}</h1>
-            <p class="section-label rv">${S.escapeHtml(counts)} في هذا الموضوع</p>
+            <h1 class="page-title rv"${enAttr(topic.nameEn)}>${S.escapeHtml(topic.name)}</h1>
+            <p class="section-label rv" data-counts="${articles.length},${projects.length}">${S.escapeHtml(counts)} في هذا الموضوع</p>
         </header>
 
-        <section class="articles-section breakout" id="topic-items" aria-label="محتوى الموضوع">
+        <section class="articles-section breakout" id="topic-items" aria-label="محتوى الموضوع" data-en-label="Topic content">
             <div class="articles-grid">
 ${topic.isPillar && topic.topics.length ? `                <div><h2 class="article-footer-heading" data-en="Topics in this pillar">موضوعات هذا المحور</h2>
             <div class="article-footer-more">
 ${topic.topics.map((t) => `                <a href="${S.escapeAttr(t.url)}">
-                    <span class="article-footer-more-title">${S.escapeHtml(t.name)}</span>
-                    <span>${S.toArabicDigits(t.items.length)}</span></a>`).join('\n')}
+                    <span class="article-footer-more-title"${enAttr(t.nameEn)}>${S.escapeHtml(t.name)}</span>
+                    <span${numCell(t.items.length)}</span></a>`).join('\n')}
             </div></div>` : ''}
 ${articles.length ? `                <div><h2 class="article-footer-heading" data-en="From the Ban blog">من مدوّنة بان</h2>\n${list(articles)}</div>` : ''}
 ${projects.length ? `                <div><h2 class="article-footer-heading" data-en="From the Dhura projects">من مشاريع ذُرى</h2>\n${list(projects)}</div>` : ''}
 ${topic.pillar ? `                <div><h2 class="article-footer-heading" data-en="Part of">ضمن محور</h2>
             <div class="article-footer-more">
                 <a href="${S.escapeAttr(topic.pillar.url)}">
-                    <span class="article-footer-more-title">${S.escapeHtml(topic.pillar.name)}</span>
-                    <span>${S.toArabicDigits(topic.pillar.items.length)}</span></a>
+                    <span class="article-footer-more-title"${enAttr(topic.pillar.nameEn)}>${S.escapeHtml(topic.pillar.name)}</span>
+                    <span${numCell(topic.pillar.items.length)}</span></a>
             </div></div>` : ''}
                 <a class="btn btn-secondary article-footer-back" href="/topics/" data-en="All topics">كل الموضوعات</a>
             </div>
@@ -1402,8 +1459,8 @@ function topicsHubPage(ctx) {
 
     const rows = (topics) => `            <div class="article-footer-more">
 ${topics.map((topic) => `                <a href="${S.escapeAttr(topic.url)}">
-                    <span class="article-footer-more-title">${S.escapeHtml(topic.name)}</span>
-                    <span>${S.toArabicDigits(topic.items.length)}</span></a>`).join('\n')}
+                    <span class="article-footer-more-title"${enAttr(topic.nameEn)}>${S.escapeHtml(topic.name)}</span>
+                    <span${numCell(topic.items.length)}</span></a>`).join('\n')}
             </div>`;
 
     /* مجمَّعة بالمحاور لا قائمةً مسطّحة: البنية إشارة للزاحف كما هي دلالة
@@ -1413,14 +1470,15 @@ ${topics.map((topic) => `                <a href="${S.escapeAttr(topic.url)}">
 
     const list = ctx.topics.length
         ? [
-            ...live.map((pl) => `                <div><h2 class="article-footer-heading">${S.escapeHtml(pl.name)}</h2>
+            ...live.map((pl) => `                <div><h2 class="article-footer-heading"${enAttr(pl.nameEn)}>${S.escapeHtml(pl.name)}</h2>
 ${rows([pl, ...pl.topics])}</div>`),
             ...(loose.length ? [`                <div><h2 class="article-footer-heading" data-en="Other topics">موضوعات أخرى</h2>\n${rows(loose)}</div>`] : [])
         ].join('\n')
-        : `            <p class="error-message">لا موضوعات بعد.</p>`;
+        : `            <p class="error-message" data-en="No topics yet.">لا موضوعات بعد.</p>`;
 
     const head = C.head({
         title: S.buildTitle(t.label_ar, site.name_ar),
+        titleEn: t.label_en,
         description: t.description_ar,
         canonical,
         ogType: 'website',
@@ -1458,11 +1516,11 @@ ${C.navbar(null, { href: '/', src: '/assets/logos/ban.webp', alt: 'بان', w: 4
 ${C.breadcrumb(trail)}
 
         <header class="page-header breakout">
-            <h1 class="page-title rv">${S.escapeHtml(t.label_ar)}</h1>
-            <p class="section-label rv">${S.escapeHtml(t.description_ar)}</p>
+            <h1 class="page-title rv"${enAttr(t.label_en)}>${S.escapeHtml(t.label_ar)}</h1>
+            <p class="section-label rv"${enAttr(t.description_en)}>${S.escapeHtml(t.description_ar)}</p>
         </header>
 
-        <section class="articles-section breakout" id="topics-list" aria-label="فهرس الموضوعات">
+        <section class="articles-section breakout" id="topics-list" aria-label="فهرس الموضوعات" data-en-label="Topics index">
             <div class="articles-grid topics-index">
 ${list}
             </div>
@@ -2186,6 +2244,31 @@ function schemaService(cfg, ctx) {
  * والترتيب بالمفتاح لا بترتيب العرض: ترتيب العرض يتبدّل مع كل تغيير تاريخ،
  * فيُنتج فرقاً وهمياً في git ويضاعف احتمال التعارض بين المسارين.
  */
+/* ── قائمة التحويل الدائم (301) ────────────────────────────────────────────
+   GitHub Pages لا يصدر 301 لمسار مخصّص؛ جسور التحويل أعلاه صفحات بـ
+   canonical وrefresh. هذا الملف يحمل الأزواج نفسها بصيغة Cloudflare Bulk
+   Redirects (CSV) — يُستورَد مرة في لوحة Cloudflare فتصير التحويلات 301
+   حقيقية على الحافّة قبل أن يبلغ الطلبُ الجسرَ. كل مسار عربي بصيغتيه:
+   المرمَّزة (كما يرسلها المتصفّح) والمفكوكة. */
+function writeRedirectList(ctx) {
+    const host = new URL(ctx.site.origin).host;
+    const rows = [];
+    const add = (dir, from, to) => {
+        const enc = `/${dir}/${encodeURIComponent(from)}/`;
+        const raw = `/${dir}/${from}/`;
+        for (const src of new Set([enc, raw])) {
+            rows.push([`${host}${src}`, `${ctx.site.origin}${to}`, '301', 'TRUE', 'FALSE', 'FALSE', 'FALSE']);
+        }
+    };
+    for (const item of [...ctx.articles, ...ctx.projects]) {
+        for (const alias of item.aliases) add(item.kind === 'article' ? 'articles' : 'projects', alias, item.url);
+    }
+    for (const topic of ctx.topics) for (const alias of topic.aliases || []) add('topics', alias, topic.url);
+    const csv = ['source_url,target_url,status_code,preserve_query_string,include_subdomains,subpath_matching,preserve_path_suffix']
+        .concat(rows.map((r) => r.join(','))).join('\n') + '\n';
+    write('data/redirects.csv', csv);
+}
+
 function writeLedger(ledger) {
     const rel = 'data/slugs.json';
     const abs = path.join(ROOT, rel);
@@ -2391,6 +2474,7 @@ async function main() {
         }
     }
     report.counts.bridges = bridges;
+    writeRedirectList(ctx);
 
     // ── الصفحات اليدوية: المناطق المُدارة وحدها ──────────────────────────
     patchRegions('index.html', homeRegions(ctx));

@@ -7,7 +7,9 @@
     "build": "node .github/scripts/build-site.js",
     "check": "node .github/scripts/check-seo.js",
     "seo": "npm run build && npm run check",
-    "serve": "python3 -m http.server 5173 --bind 127.0.0.1"
+    "serve": "python3 -m http.server 5173 --bind 127.0.0.1",
+    "i18n": "node .github/scripts/i18n.js extract && node .github/scripts/i18n.js check",
+    "translate": "node .github/scripts/translate.js all"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",

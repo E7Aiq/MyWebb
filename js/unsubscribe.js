@@ -67,13 +67,16 @@
                 return;
             }
 
+            const ar = !window.I18N || window.I18N.lang === 'ar';
             const still = [];
-            if (data.dhura) still.push('ذُرى');
-            if (data.ban) still.push('بان');
+            if (data.dhura) still.push(ar ? 'ذُرى' : 'Dhura');
+            if (data.ban) still.push(ar ? 'بان' : 'Ban');
+            const vars = { list: window.I18N ? window.I18N.list(still) : still.join(' و') };
 
             show(note, 'ok', still.length
-                ? T(`تم. ما زلت مشتركاً في ${still.join(' و')}.`,
-                    `Done. You are still subscribed to ${still.join(' and ')}.`)
+                ? (window.I18N
+                    ? window.I18N.f('تم. ما زلت مشتركاً في {list}.', 'Done. You are still subscribed to {list}.', vars)
+                    : `تم. ما زلت مشتركاً في ${vars.list}.`)
                 : T('تم إلغاء اشتراكك. لن يصلك بريد بعد الآن.',
                     'You have been unsubscribed. You will not receive any more email.'));
             if (actions) actions.hidden = true;

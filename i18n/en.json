@@ -1,0 +1,34 @@
+{
+  "ui": {},
+  "items": {
+    "3dd59148905a80489558db144965ba09": {
+      "title": "Data Always Lies"
+    },
+    "e0b1daa47a964f308a4310c2f6494ba2": {
+      "title": "AI for Writing Emails — When to Use It, and When to Let It Go"
+    },
+    "d7a7837479d646cb8e529f7df48ca801": {
+      "title": "Identity Between the Weight of Media and a Weak Sense of Self"
+    },
+    "3cd59148905a807ba484ef707ed9c6f2": {
+      "title": "Zad: Solving the Context-Window Crisis",
+      "summary": "A command-line tool that solves a problem every developer working with AI agents knows: the context window fills up, you have to clear it, and you lose every decision and every path you tried that failed. Zad automatically saves only the four things code can’t tell you about itself — the plan, the decisions, the approaches that failed, and the constraints — so you can clear freely without losing anything. Published on GitHub, installed with a single command."
+    },
+    "3cd59148905a80a58b32c118d41562d3": {
+      "title": "Partnership Management System: From a Partner’s Request to a Signed Record",
+      "summary": "A system that turns partnership requests scattered across WhatsApp and stray messages into one organized track — four questions and the partner replies, then a real available appointment, then full follow-up through to the signed meeting record. Its first deployment is for the I’tidal association, but it is built as a standalone product that any organization receiving partnerships — and tired of scattered requests — can customize."
+    },
+    "3cd59148905a80d7a718cedbf4a19d90": {
+      "title": "Extracting Business Data from Google Maps",
+      "summary": "A local, open-source tool that pulls business listings from Google Maps — name, category, city, business contact number, rating — within predefined fields that never go beyond public business data and never touch personal data. It runs entirely on your machine without uploading anything to an external server, and it is driven by configuration files, so you can adapt it to any sector you need. The point is that it is designed from the ground up with safeguards aligned with data-protection regulations — not safeguards bolted on after the tool is already running."
+    },
+    "30c59148905a8034bddedb74645b7831": {
+      "title": "Reconciling Global Life-Expectancy Data: From Six Sources to One",
+      "summary": "Global sources (WHO, the World Bank, OWID, UNICEF, Kaggle and the CDC) merged into a single source of truth covering 236 countries over 75 years. The real challenge wasn’t cleaning but unifying identity: 26 correction rules for conflicting country names (Turkey/Türkiye, and Venezuela even with a typo in Kaggle) recovered hundreds of rows that would otherwise have been silently lost. The hardest call came with the anomalies: instead of deleting extreme life-expectancy records (under 13 years), they were documented as a reflection of historical facts such as the genocide in Rwanda; and instead of “correcting” a logical contradiction between the healthy and total life-expectancy measures, it was documented as a methodological effect reflecting each organization’s different priorities. The result: a data pipeline that doesn’t hide conflicting numbers between organizations, but exposes them and leaves the user to decide."
+    },
+    "30c59148905a80f4b68ed83a2c460454": {
+      "title": "Best Practices for Building an Outstanding Dashboard",
+      "summary": "Superstore analytics dashboard. I built a complete dashboard from raw data covering more than 9,000 sales records over 4 years — from breaking down one huge table into an organized data model (Star Schema), through carefully calculated measures (compound annual growth rate, average order value), to a design that keeps the key reference figures from shifting randomly on every interaction. The result: real insights — chief among them that furniture sells almost as much as technology but is roughly seven times less profitable — not just numbers displayed beautifully."
+    }
+  }
+}
