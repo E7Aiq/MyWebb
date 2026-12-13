@@ -224,6 +224,9 @@
     "30c59148905a80f4b68ed83a2c460454": {
       "title": "Etkileyici Bir Dashboard Oluşturmanın En İyi Uygulamaları",
       "summary": "Superstore analitik dashboard’u. 4 yıla yayılan 9.000’den fazla satış kaydının ham verisinden eksiksiz bir dashboard oluşturdum — tek bir devasa tabloyu düzenli bir veri modeline (yıldız şeması) ayırmaktan, özenle hesaplanmış ölçülere (bileşik yıllık büyüme oranı, ortalama sipariş değeri) ve büyük referans rakamların her etkileşimde rastgele değişmesini önleyen bir tasarıma kadar. Sonuç: gerçek içgörüler — en önemlisi, mobilyanın neredeyse teknoloji kadar satış yapması ama yaklaşık yedi kat daha düşük kârlılıkla — yalnızca güzel sunulmuş rakamlar değil."
+    },
+    "41a59148905a80809072f390a2a9157e": {
+      "title": "Verileri hangi mercekle resmediyoruz?"
     }
   }
 }

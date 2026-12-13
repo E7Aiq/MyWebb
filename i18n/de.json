@@ -236,6 +236,9 @@
     "30c59148905a80f4b68ed83a2c460454": {
       "title": "Best Practices für ein herausragendes Dashboard",
       "summary": "Superstore-Analyse-Dashboard. Ich habe ein vollständiges Dashboard aus Rohdaten von über 9.000 Verkaufsdatensätzen aus 4 Jahren gebaut — von der Zerlegung einer einzigen riesigen Tabelle in ein geordnetes Datenmodell (Sternschema) über sorgfältig berechnete Kennzahlen (durchschnittliche jährliche Wachstumsrate, durchschnittlicher Bestellwert) bis zu einem Design, das die großen Referenzzahlen davor bewahrt, sich bei jeder Interaktion zufällig zu verändern. Das Ergebnis: echte Erkenntnisse — vor allem, dass Möbel fast so viel Umsatz bringen wie Technik, aber etwa siebenmal weniger profitabel sind — statt bloß schön präsentierter Zahlen."
+    },
+    "41a59148905a80809072f390a2a9157e": {
+      "title": "Durch welche Linse betrachten wir Daten?"
     }
   }
 }

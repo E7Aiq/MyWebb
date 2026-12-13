@@ -224,6 +224,9 @@
     "30c59148905a80f4b68ed83a2c460454": {
       "title": "Praktik Terbaik Membangun Dashboard yang Istimewa",
       "summary": "Dashboard analitik Superstore. Saya membangun dashboard lengkap dari data mentah lebih dari 9.000 catatan penjualan selama 4 tahun — mulai dari memecah satu tabel raksasa menjadi model data yang tertata (skema bintang), lalu ukuran yang dihitung dengan cermat (tingkat pertumbuhan tahunan majemuk, rata-rata nilai pesanan), hingga desain yang menjaga angka acuan utama agar tidak berubah acak setiap kali ada interaksi. Hasilnya: wawasan nyata — yang terpenting, furnitur terjual hampir sebanyak teknologi, tetapi dengan profitabilitas sekitar tujuh kali lebih rendah — bukan sekadar angka yang ditampilkan dengan indah."
+    },
+    "41a59148905a80809072f390a2a9157e": {
+      "title": "Dengan lensa apa kita memotret data?"
     }
   }
 }

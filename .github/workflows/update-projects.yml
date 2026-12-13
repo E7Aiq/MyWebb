@@ -43,6 +43,9 @@ jobs:
       # والمتون بعده: مفاتيحها بصمات تُختم في الصفحات المبنية. الخطوتان لا
       # تُفشلان النشر أبداً؛ ما لم يُترجم يظهر بأصله ويُترجم في التشغيلة التالية.
       - name: Translate titles (before build)
+        # الترجمة لا تؤخّر النشر ولا تُفشله: مهلة صارمة، وتعثّرها لا يوقف ما بعدها
+        timeout-minutes: 8
+        continue-on-error: true
         env:
           AIAPI: ${{ secrets.AIAPI }}
         run: |
@@ -53,6 +56,9 @@ jobs:
         run: node .github/scripts/build-site.js
 
       - name: Translate interface and bodies (after build)
+        # الترجمة لا تؤخّر النشر ولا تُفشله: مهلة صارمة، وتعثّرها لا يوقف ما بعدها
+        timeout-minutes: 16
+        continue-on-error: true
         env:
           AIAPI: ${{ secrets.AIAPI }}
         run: |

@@ -381,8 +381,42 @@
         document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
     }
 
+    /* صورة الواجهة بزيّ أهل اللغة (الرئيسية وحدها). الأصل للعربية، والأردية
+       تشارك البنغالية صورتها. */
+    const PORTRAITS = { en: 'en', fr: 'fr', es: 'es', de: 'de', pt: 'pt', tr: 'tr', ru: 'ru', zh: 'zh',
+        ja: 'ja', hi: 'hi', bn: 'bn', ur: 'bn', id: 'id' };
+    let bust = null, bustOriginal = '';
+    function portraitUrl(code) {
+        if (!bust) {
+            bust = document.querySelector('.hero-bust picture');
+            if (!bust) return null;
+            const ar = bust.querySelector('source').getAttribute('srcset');
+            bustOriginal = /\/portrait\//.test(ar) ? 'assets/images/hero/profile-bust-wide.webp' : ar;
+        }
+        return PORTRAITS[code] ? `assets/images/hero/portrait/${PORTRAITS[code]}.webp` : bustOriginal;
+    }
+    function setPortrait(code) {
+        const url = portraitUrl(code);
+        if (!url) return;
+        const img = bust.querySelector('img');
+        if (img.getAttribute('src') === url) return;
+        bust.querySelector('source').srcset = url;
+        img.src = url;
+        // صور الأزياء أطول للأعلى وشفافيتها مخبوزة فيها (css/hero.css)
+        bust.parentNode.classList.toggle('is-portrait', url.includes('/portrait/'));
+    }
+    /** تُجلب الصورة وتُفكّ قبل التبديل، فلا تظهر فارغةً لحظة الانتقال */
+    function preloadPortrait(code) {
+        const url = portraitUrl(code);
+        if (!url) return Promise.resolve();
+        const im = new Image();
+        im.src = url;
+        return im.decode().catch(() => {});
+    }
+
     function apply(code) {
         lang = code;
+        setPortrait(code);
         dict = code === 'ar' ? { ui: {}, items: {} } : (dicts[code] || { ui: {}, items: {} });
         setRoot(code);
         swap(document);
@@ -399,7 +433,7 @@
         const ticket = ++switching;
         store.set(KEY, code);
         if (btn) btn.classList.add('is-busy');
-        await loadDict(code);
+        await Promise.all([loadDict(code), withTimeout(preloadPortrait(code), 1500)]);
         if (btn) btn.classList.remove('is-busy');
         if (ticket !== switching) return;
 

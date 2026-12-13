@@ -29,6 +29,9 @@
     "30c59148905a80f4b68ed83a2c460454": {
       "title": "Best Practices for Building an Outstanding Dashboard",
       "summary": "Superstore analytics dashboard. I built a complete dashboard from raw data covering more than 9,000 sales records over 4 years — from breaking down one huge table into an organized data model (Star Schema), through carefully calculated measures (compound annual growth rate, average order value), to a design that keeps the key reference figures from shifting randomly on every interaction. The result: real insights — chief among them that furniture sells almost as much as technology but is roughly seven times less profitable — not just numbers displayed beautifully."
+    },
+    "41a59148905a80809072f390a2a9157e": {
+      "title": "Through Which Lens Do We Picture Data?"
     }
   }
 }

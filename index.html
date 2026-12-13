@@ -18,7 +18,7 @@
          يدوياً. لرفع الباعث: ارفع cacheBuster في data/site.json وحده. ── -->
     <!-- seo:assets:begin -->
     <!-- مورف الصورة بين القائمة والتفاصيل — يُسجَّل مبكّراً كي يُلتقط pagereveal -->
-    <script src="/js/view-transitions.js?v=r51"></script>
+    <script src="/js/view-transitions.js?v=r52"></script>
 
     <!-- تحميل مسبق لما يظهر فوق حدّ الشاشة فقط -->
     <link rel="preload" href="/assets/fonts/thmanyahserifdisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,14 +27,14 @@
     <link rel="preload" href="/assets/images/hero/profile-bust-wide.webp" as="image" type="image/webp" fetchpriority="high">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/css/style.css?v=r51">
-    <link rel="stylesheet" href="/css/animations.css?v=r51">
+    <link rel="stylesheet" href="/css/style.css?v=r52">
+    <link rel="stylesheet" href="/css/animations.css?v=r52">
     <!-- بطاقات المختارات: المشروع في project.css والمقال في article.css -->
-    <link rel="stylesheet" href="/css/project.css?v=r51">
-    <link rel="stylesheet" href="/css/article.css?v=r51">
-    <link rel="stylesheet" href="/css/responsive.css?v=r51">
+    <link rel="stylesheet" href="/css/project.css?v=r52">
+    <link rel="stylesheet" href="/css/article.css?v=r52">
+    <link rel="stylesheet" href="/css/responsive.css?v=r52">
     <!-- الهيرو «الورق»: المدار والنقاط وزخرفة الريزو — بعد responsive.css كي يغلب على الشريط -->
-    <link rel="stylesheet" href="/css/hero.css?v=r51">
+    <link rel="stylesheet" href="/css/hero.css?v=r52">
     <!-- seo:assets:end -->
 
     <!-- Speculation Rules: يهيّئ روابط الموقع نفسها مسبقاً عند التلويح (moderate)
@@ -290,6 +290,13 @@
                                 <img src="assets/images/hero/profile-bust-wide.jpg" alt="محمد الزبيدي"
                                      width="760" height="954" fetchpriority="high" decoding="async">
                             </picture>
+                            <!-- لكل لغة صورةٌ بزيّ أهلها (assets/images/hero/portrait/<لغة>.webp)؛
+                                 تُختار هنا قبل أول رسم، ويبدّلها js/i18n.js عند تغيير اللغة.
+                                 العربية على الصورة الأصلية، والأردية تشارك البنغالية صورتها. -->
+                            <script>(function(){var l=document.documentElement.lang.slice(0,2);
+                            if(!/^(en|fr|es|de|pt|tr|ru|zh|ja|hi|bn|ur|id)$/.test(l))return;if(l==='ur')l='bn';
+                            var p=document.currentScript.previousElementSibling,u='assets/images/hero/portrait/'+l+'.webp';
+                            p.querySelector('source').srcset=u;p.querySelector('img').src=u;p.parentNode.classList.add('is-portrait');})();</script>
                         </div>
                         <!-- الطبقة الأمامية: النصف السفلي من المدارات يمرّ فوق الصدر -->
                         <svg class="orbit-front" viewBox="-360 -280 700 540" width="700" height="540" aria-hidden="true" focusable="false">
@@ -944,13 +951,13 @@
     </footer>
     <!-- seo:scripts:begin -->
     <!-- Scripts -->
-    <script src="/js/i18n.js?v=r51"></script>
-    <script src="/js/covers.js?v=r51"></script>
-    <script src="/main.js?v=r51"></script>
-    <script src="/js/hero-orbit.js?v=r51"></script>
-    <script src="/animations.js?v=r51"></script>
-    <script src="/projects.js?v=r51"></script>
-    <script src="/js/articles-list.js?v=r51"></script>
+    <script src="/js/i18n.js?v=r52"></script>
+    <script src="/js/covers.js?v=r52"></script>
+    <script src="/main.js?v=r52"></script>
+    <script src="/js/hero-orbit.js?v=r52"></script>
+    <script src="/animations.js?v=r52"></script>
+    <script src="/projects.js?v=r52"></script>
+    <script src="/js/articles-list.js?v=r52"></script>
     <!-- seo:scripts:end -->
 </body>
 </html>

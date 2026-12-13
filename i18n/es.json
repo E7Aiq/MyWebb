@@ -236,6 +236,9 @@
     "30c59148905a80f4b68ed83a2c460454": {
       "title": "Buenas prácticas para construir un dashboard excelente",
       "summary": "Dashboard analítico de Superstore. Construí un dashboard completo a partir de datos en bruto de más de 9.000 ventas a lo largo de 4 años — desde descomponer una única tabla enorme en un modelo de datos ordenado (esquema en estrella), pasando por medidas calculadas con cuidado (tasa de crecimiento anual compuesta, valor medio del pedido), hasta un diseño que impide que las grandes cifras de referencia cambien al azar con cada interacción. El resultado: conclusiones reales — la principal, que los muebles venden casi tanto como la tecnología pero con una rentabilidad unas siete veces menor — y no solo números bien presentados."
+    },
+    "41a59148905a80809072f390a2a9157e": {
+      "title": "¿Con qué lente retratamos los datos?"
     }
   }
 }

@@ -422,6 +422,15 @@
     radial-gradient(ellipse 50% 68% at 50% 46%, #000 76%, transparent 100%);
           mask-composite: intersect;
 }
+/* صور اللغات بأزيائها (assets/images/hero/portrait): فوق إطارها 150 بكسلاً
+   زائدة، فالصندوق أطول للأعلى بقدرها (75.5 من 540) والوجه في موضعه نفسه؛
+   الشفافية مخبوزة فيها على شكل المدار، فلا قناع هنا: الرأس والقبّعة كاملان. */
+.hero-bust.is-portrait{
+  top: -1.016%;
+  block-size: 102.936%;
+  -webkit-mask: none;
+          mask: none;
+}
 .hero-bust picture,
 .hero-bust img{ display: block; inline-size: 100%; block-size: 100%; }
 .hero-bust img{ object-fit: cover; }

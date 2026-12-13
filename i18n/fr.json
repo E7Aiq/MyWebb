@@ -236,6 +236,9 @@
     "30c59148905a80f4b68ed83a2c460454": {
       "title": "Les bonnes pratiques pour construire un tableau de bord remarquable",
       "summary": "Tableau de bord analytique Superstore. J’ai construit un tableau de bord complet à partir des données brutes de plus de 9 000 ventes sur 4 ans — de la décomposition d’une immense table unique en un modèle de données structuré (schéma en étoile), en passant par des mesures calculées avec soin (taux de croissance annuel composé, panier moyen), jusqu’à une conception qui empêche les grands chiffres de référence de varier au hasard à chaque interaction. Résultat : de vraies conclusions — la principale étant que le mobilier se vend presque autant que la technologie, mais avec une rentabilité environ sept fois moindre — et pas seulement de jolis chiffres."
+    },
+    "41a59148905a80809072f390a2a9157e": {
+      "title": "Avec quel objectif photographier les données ?"
     }
   }
 }
