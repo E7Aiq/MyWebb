@@ -315,7 +315,7 @@ async function processArticle(page) {
         title: getTitle(props.Title || props.Name),
         title_en: getRichText(props.Title_EN),
         description: getRichText(props.Description),
-        date: getDate(props.Date),
+        date: getDate(props.Date) || page.created_time || page.last_edited_time,
         category: getSelect(props.Category),
         tags: getMultiSelect(props.Tags),
         // getCover() returns a presigned URL that dies after an hour. It must
