@@ -14,7 +14,6 @@
   "1672c407ef": "Es lo que hizo el poeta con su poesía: Badawi al-Jabal no relató los hechos de veinte años, sino que alcanzó su sentido en un solo verso.",
   "f67d0e9ccf": "Y el sentido, en la visualización de datos, es hacer llegar a quien mira lo que dicen los datos. Cualquier complicación o recorte traiciona ese sentido.",
   "bcfd763595": "No digo nada nuevo",
-  "bfe923a80f": "Esta idea no es ajena a los especialistas de todo el mundo. Edward Tufte, uno de los grandes referentes de la visualización de datos, sostiene que la excelencia en los gráficos consiste en comunicar ideas complejas con claridad, precisión y eficiencia, y advierte contra lo que llamó «basura gráfica»: todo elemento que carga con más de lo que puede soportar.",
   "c8e5f828c9": "Y en nuestra herencia árabe, la elocuencia es que las palabras se ajusten a lo que exige la situación, y la concisión es elocuencia. Con esa vara de medir, una buena visualización es una imagen elocuente: dice lo que dicen los datos, ni más ni menos.",
   "97fcc7518e": "¿Y qué pasa con los datos complejos?",
   "76a8a6ec4a": "Alguien podría objetar: algunos datos son complejos por naturaleza, y simplificarlos es empobrecerlos. Es una objeción razonable.",
@@ -23,5 +22,6 @@
   "3b03acee70": "Y la que impone quien hace la imagen para lucir su destreza, y esa traiciona el sentido.",
   "3f51a34a36": "Una sola pregunta las distingue: ¿este elemento sirve a lo que dicen los datos, o a quien los representó?",
   "e19a36875c": "En resumen",
-  "7445c3e64a": "<strong>No hagas la imagen más compleja de lo que la verdad admite, ni más simple de lo que exige.</strong>"
+  "7445c3e64a": "<strong>No hagas la imagen más compleja de lo que la verdad admite, ni más simple de lo que exige.</strong>",
+  "a3557f565c": "Esta idea no es ajena a los especialistas en el mundo. Edward Tufte, una de las mayores autoridades en visualización de datos, sostiene que la excelencia gráfica consiste en comunicar ideas complejas con claridad, precisión y economía, y advierte contra lo que llamó «chartjunk»: cualquier elemento gráfico cargado con más de lo que puede soportar."
 }

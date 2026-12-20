@@ -14,7 +14,6 @@
   "1672c407ef": "That is what the poet did with his poetry: Badawi al-Jabal did not recount the events of twenty years; he reached their meaning in a single line.",
   "f67d0e9ccf": "And meaning, in data visualization, is getting across to the viewer what the data is saying. Any complication or omission betrays that meaning.",
   "bcfd763595": "Nothing I’m saying is new",
-  "bfe923a80f": "This idea is no stranger to specialists around the world. Edward Tufte, one of the leading authorities on data visualization, holds that excellence in graphics means communicating complex ideas with clarity, precision and efficiency, and he warns against what he called “chartjunk”: every element that carries more than it can bear.",
   "c8e5f828c9": "And in our Arab heritage, eloquence is speech that fits what the situation demands, and brevity is eloquence. By that measure, a good visualization is an eloquent picture: it says what the data says, no more and no less.",
   "97fcc7518e": "And what about complex data?",
   "76a8a6ec4a": "Someone might object: some data is complex by nature, and simplifying it flattens it. A fair objection.",
@@ -23,5 +22,6 @@
   "3b03acee70": "And complexity the maker of the picture imposes to show off his skill, which betrays the meaning.",
   "3f51a34a36": "And a single question tells them apart: does this element serve what the data is saying, or does it serve the person who pictured it?",
   "e19a36875c": "The bottom line",
-  "7445c3e64a": "<strong>Don’t make the picture more complex than the truth can bear, or simpler than it demands.</strong>"
+  "7445c3e64a": "<strong>Don’t make the picture more complex than the truth can bear, or simpler than it demands.</strong>",
+  "a3557f565c": "This idea is hardly unfamiliar to specialists around the world. Edward Tufte, one of the foremost authorities on data visualization, argues that graphical excellence lies in communicating complex ideas with clarity, precision, and efficiency, and warns against what he dubbed “chartjunk”—any element burdened with more than it can bear."
 }

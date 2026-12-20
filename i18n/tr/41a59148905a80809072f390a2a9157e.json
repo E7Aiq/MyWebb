@@ -14,7 +14,6 @@
   "1672c407ef": "Şairin şiiriyle yaptığı da buydu: Bedevi el-Cebel yirmi yılın olaylarını tek tek anlatmadı, onların anlamına tek bir beyitte ulaştı.",
   "f67d0e9ccf": "Veri görselleştirmede anlam ise verilerin söylediğini izleyiciye ulaştırmaktır. Her türlü karmaşıklaştırma ya da kırpma, anlama ihanettir.",
   "bcfd763595": "Yeni bir şey söylemiyorum",
-  "bfe923a80f": "Bu fikir dünyadaki uzmanlara hiç de yabancı değil. Veri görselleştirmenin en önemli isimlerinden Edward Tufte, grafiklerde mükemmelliğin karmaşık fikirleri açıklık, kesinlik ve verimlilikle aktarmak olduğunu savunur ve “chartjunk” adını verdiği şeye karşı uyarır: kaldırabileceğinden fazlasını taşıyan her öğe.",
   "c8e5f828c9": "Bizim Arap mirasımızda da belâgat, sözün durumun gereğine uygun olmasıdır; özlü söz de belâgattir. Bu ölçüyle iyi bir veri görseli, beliğ bir görseldir: Verilerin söylediğini söyler, ne fazla ne eksik.",
   "97fcc7518e": "Peki ya karmaşık veriler?",
   "76a8a6ec4a": "Biri şöyle itiraz edebilir: Bazı veriler doğası gereği karmaşıktır ve onları sadeleştirmek yüzeyselleştirmektir. Yerinde bir itiraz.",
@@ -23,5 +22,6 @@
   "3b03acee70": "Ve görseli yapanın becerisini sergilemek için dayattığı karmaşıklık; bu, anlama ihanettir.",
   "3f51a34a36": "İkisini birbirinden ayıran tek bir soru var: Bu öğe verilerin söylediğine mi hizmet ediyor, yoksa onu görselleştirene mi?",
   "e19a36875c": "Sonuç",
-  "7445c3e64a": "<strong>Görseli, gerçeğin kaldırabileceğinden daha karmaşık, gerektirdiğinden daha basit yapmayın.</strong>"
+  "7445c3e64a": "<strong>Görseli, gerçeğin kaldırabileceğinden daha karmaşık, gerektirdiğinden daha basit yapmayın.</strong>",
+  "a3557f565c": "Bu fikir dünyadaki uzmanlar için hiç de yabancı değil. Veri görselleştirmenin önde gelen isimlerinden Edward Tufte, grafiklerdeki mükemmelliğin karmaşık fikirleri netlik, hassasiyet ve sadelikle aktarmaktan geçtiğini savunur ve “chartjunk” adını verdiği şeyden, yani taşıyabileceğinden fazlası yüklenmiş her türlü görsel unsurdan sakındırır."
 }
