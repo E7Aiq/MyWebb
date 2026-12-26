@@ -1,14 +1,17 @@
 @charset "UTF-8";
 /* ============================================================================
-   الهيرو «الورق» — طباعة ريزو على ورقٍ دافئ (الصفحة الرئيسية وحدها)
+   الهيرو «الشعار» (الصفحة الرئيسية وحدها)
 
-   الشعار ثلاثة مدارات مائلة (−24°) حول نقطة؛ هنا الصورة هي النقطة، والمدارات
-   بحبرٍ مطبوع حولها، وثلاث نقاط تسير عليها ببطء — كلّ نقطة رابط. وحدات الرسم:
-   نصف قطر الصورة R = 132، والـ viewBox ‏(-360 -280 700 540) فمركز الصورة عند
-   51.4286% و51.8519% من المسرح.
+   الشعار نفسه — assets/logos/mark.webp أثراً متّجهاً (#logoInk) بلا تعديل في
+   رسمه — بحبر الموقع، والصورة تطلع من قلب الهلال، وثلاث نقاط تسير على منتصف
+   خطّ المدار الخارجي؛ كلّ نقطة رابط. وحدات الرسم: viewBox ‏(-360 -280 700 540)،
+   ومركز الهلال عند (−19، 84.8) = 48.71% و67.56% من المسرح.
 
-   الورق هو ورق الموقع نفسه (‎--bg-canvas‎) بلا تغيير في درجته — بقرار صاحب
-   الموقع. بقية الألوان (الحبر والنقاط والريزو) من التصميم المعتمد.
+   الدخول مرّة واحدة (≈2.5 ثانية) ثم سكون:
+     0–1.1s   ينفتح خطٌّ واحد حول المركز فيصير الشعار كاملاً
+     1.35s    تغادر النقطة قلب الشعار إلى فتحة المدار أعلى اليمين
+     1.45s    تطلع الصورة من قلب الهلال
+     2.25s    تظهر النقاط الثلاث وتبدأ السير
    ============================================================================ */
 
 .hero{
@@ -28,20 +31,6 @@
   color: var(--navy);
 }
 
-/* حُبيبات الورق فوق الهيرو كلّه. ضجيجٌ متوسّطه رماديّ وسط (128) بمزج overlay:
-   نقاطٌ أفتح وأغمق بالقدر نفسه، فيبقى لون الورق كما هو في بقية الموقع —
-   multiply كان يُعتمه بنحو 2%. */
-.hero-grain{
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: url('/assets/images/hero/paper-grain.png') repeat;
-  mix-blend-mode: overlay;
-  opacity: .55;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
-          mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
-}
 
 .hero-inner{
   position: relative;
@@ -154,29 +143,33 @@
   margin-block-end: 18px;
 }
 .orbit-stage{
+  /* إزاحةٌ مشتركة للنقاط الثلاث: «عنّي» (‎--start: 0‎) يبدأ عند نقطة المسار
+     77/120 — فتحة المدار أعلى اليمين — حيث تصل نقطة الشعار */
+  --phase: .641667;
   position: relative;
   flex: none;
   inline-size: var(--stage);
   aspect-ratio: 700 / 540;
-  /* الصورة في منتصف العمود لا المسرح (هي عند 51.43% منه) */
-  translate: calc(var(--stage) * -0.014286) 0;
 }
 
-.orbit-svg{
+.logo-layer,
+.logo-pin{
   position: absolute;
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
   overflow: visible;
+  pointer-events: none;
 }
-.ring{ fill: none; stroke: var(--ink); }
-.ring--inner{ stroke-width: 1.4; }
-.ring--mid{ stroke-width: 1.7; }
-.ring--out{ stroke-width: 1.5; }
-.crescent{ fill: var(--ink); }
-.ring-thread{ fill: none; stroke: var(--ink); stroke-width: .5; opacity: .55; }
-.specks{ fill: #C4562C; }
-.specks--navy{ fill: var(--navy); }
+.logo-back { z-index: 0; }
+.logo-front{ z-index: 2; }
+.logo-pin  { z-index: 2; }
+.logo-ink{ fill: var(--navy); }              /* ‎#19213A‎ */
+.logo-dot{
+  fill: #1033B4;                            /* نقطة الشعار اللازوردية */
+  transform-box: fill-box;
+  transform-origin: center;
+}
 
 /* ── النقاط: روابط على المدارات ───────────────────────────────────────────
    تسير بـ offset-path على مسار المدار نفسه بالبكسل (من js/hero-orbit.js لكل
@@ -193,9 +186,9 @@
   border-radius: 50%;
   offset-anchor: 50% 50%;
   offset-rotate: 0deg;
-  offset-distance: calc(var(--start) * 100%);
-  animation: orbit-run var(--dur) linear infinite;
-  animation-delay: calc(var(--start) * var(--dur) * -1);
+  /* المسار مغلق: ما جاوز 100% يلتفّ إلى أوّله */
+  offset-distance: calc((var(--start) + var(--phase)) * 100%);
+  animation: orbit-run var(--dur) linear calc((var(--start) + var(--phase)) * var(--dur) * -1) infinite;
   -webkit-tap-highlight-color: transparent;
 }
 .orbit-stage:not(.is-ready) .orbit-dot{ visibility: hidden; }
@@ -203,10 +196,8 @@
   from{ offset-distance: 0%; }
   to  { offset-distance: 100%; }
 }
-/* التحويم على المدار، أو التركيز، أو لمسةٌ أولى: كلّ النقاط تقف */
-.orbit-stage:hover .orbit-dot,
-.orbit-stage:focus-within .orbit-dot,
-.orbit-stage.is-armed .orbit-dot,
+/* خارج الشاشة تقف. التحويم أو اللمس أو التركيز على نقطة يُبطئها حتى تقف
+   ثم تعود بنعومة (playbackRate في js/hero-orbit.js) */
 .orbit-stage.is-offscreen .orbit-dot{ animation-play-state: paused; }
 
 /* هالة ملوّنة شفّافة، ثم حلقة ورقية رفيعة، ثم القلب */
@@ -239,7 +230,7 @@
 
 .dot--out  { --core: #0B4F57; --halo: #6FA3A6; }
 .dot--mid  { --core: #B8431D; --halo: #E79A73; }
-.dot--inner{ --core: #1E3F95; --halo: #8EA3D8; }
+.dot--inner{ --core: #1033B4; --halo: #8EA3D8; }   /* لازورد نقطة الشعار: هي هي */
 
 /* البطاقة: حبّةٌ ورقية فوق النقطة، لا تظهر قبل التحويم أو اللمسة الأولى.
    ‎--shift‎ من السكربت يحبسها داخل الشاشة. */
@@ -269,55 +260,18 @@
 .orbit-label b{ font-weight: 700; color: var(--navy); }
 .orbit-dot.is-active .orbit-label{ opacity: 1; translate: calc(-50% + var(--shift, 0px)) 0; }
 
-/* ── زخرفة الريزو ─────────────────────────────────────────────────────────
-   كتلٌ مطبوعة تنزف خارج الشاشة، تُمزج بالضرب كالحبر على الورق، وبجانبها
-   شبكات نقاط كحلية. على الجوال بجانب الاسم، وعلى الحاسوب في الزاويتين. */
-.riso,
-.dotgrid{
-  position: absolute;
-  pointer-events: none;
-}
-.riso{
-  background: no-repeat 0 0 / 100% 100%;
-  mix-blend-mode: multiply;
-}
-.riso--orange{ background-image: url('/assets/images/hero/riso-orange.webp'); }
-.riso--teal  { background-image: url('/assets/images/hero/riso-teal.webp'); }
-.dotgrid{
-  --gap: 9px;
-  background: radial-gradient(circle, var(--navy) 1.05px, transparent 1.6px) 0 0 / var(--gap) var(--gap);
-  opacity: .6;
-}
-
-/* الجوال: داخل عمود النص، تنزف خارج حافّة الشاشة (فيزيائياً: البرتقالي يساراً) */
-.riso--side{ inline-size: 74px; block-size: 110px; }
-.riso--side.riso--orange{ left: calc(var(--gutter-x) * -1 - 16px); top: -4px; }
-.riso--side.riso--teal  { right: calc(var(--gutter-x) * -1 - 16px); top: 64px; block-size: 90px; }
-/* الشبكتان على حافّة الكتلة لا بينها وبين الاسم: ذيل ياء «الزبيدي» يملأ عرض السطر */
-.dotgrid--side{ inline-size: 27px; block-size: 45px; }
-.dotgrid--side.dotgrid--orange{ left: calc(var(--gutter-x) * -1 + 18px); top: 8px; z-index: 1; }
-.dotgrid--side.dotgrid--teal  { right: calc(var(--gutter-x) * -1 + 18px); top: 84px; z-index: 1; }
-.riso--corner,
-.dotgrid--corner{ display: none; }
 
 /* ── اللوحي ──────────────────────────────────────────────────────────── */
 @media (min-width: 37.5rem){
   .hero{ --stage: min(560px, (100vw - 22px) * 1.0234); }
   .hero-role{ font-size: 21px; }
   .hero-line{ font-size: 18px; }
-  .riso--side{ inline-size: 96px; block-size: 140px; }
-  .riso--side.riso--teal{ top: 84px; }
-  .dotgrid--side{ --gap: 11px; inline-size: 33px; block-size: 66px; }
-  .dotgrid--side.dotgrid--orange{ left: calc(var(--gutter-x) * -1 + 84px); }
-  .dotgrid--side.dotgrid--teal  { right: calc(var(--gutter-x) * -1 + 84px); top: 104px; }
 }
 
 /* ── الحاسوب: عمودان — المدار يساراً، والنص يميناً على حافّة الشريط ───────── */
 @media (min-width: 64rem){
   .hero{
     --stage: clamp(520px, 51.5vw, 742px);  /* الصورة ‎≈280px‎ على 1440 */
-    /* عرض شريط الزاوية الظاهر: ما بين حافّة الحاوية وحافّة الشاشة */
-    --corner: max(36px, (100vw - 75rem) / 2 - 16px);
   }
   .hero-inner{
     display: grid;
@@ -329,7 +283,6 @@
     text-align: start;
   }
   .hero-orbit{ order: 0; margin: 0; }
-  .orbit-stage{ translate: none; }
   .orbit-dot{ --halo-size: 24px; --core-size: 11px; }
   .orbit-label{ font-size: 13px; }
 
@@ -339,16 +292,6 @@
   .hero-line{ font-size: clamp(17px, 1.4vw, 20px); margin-block-end: 36px; }
   .hero-br{ display: none; }
 
-  .riso--side,
-  .dotgrid--side{ display: none; }
-  .riso--corner,
-  .dotgrid--corner{ display: block; }
-  .riso--corner{ inline-size: 150px; block-size: 236px; bottom: 0; }
-  .riso--corner.riso--orange{ left:  calc(var(--corner) - 150px); }
-  .riso--corner.riso--teal  { right: calc(var(--corner) - 150px); }
-  .dotgrid--corner{ --gap: 12px; inline-size: 48px; block-size: 72px; bottom: 24px; }
-  .dotgrid--corner.dotgrid--orange{ left:  calc(var(--corner) + 12px); }
-  .dotgrid--corner.dotgrid--teal  { right: calc(var(--corner) + 12px); }
 }
 
 /* ── الدخول: مرّة واحدة، هادئ ─────────────────────────────────────────── */
@@ -361,14 +304,15 @@
   .hero-role{ animation-delay: 300ms; }
   .hero-line{ animation-delay: 400ms; }
   .hero-cta { animation-delay: 650ms; }
-  .orbit-svg { animation: hero-fade 1200ms var(--ease) 300ms both; }
 }
 @keyframes hero-rise{ from{ opacity: 0; transform: translateY(16px); } }
 @keyframes hero-fade{ from{ opacity: 0; } }
 
 /* تقليل الحركة: لا دخول ولا دوران — النقاط ساكنة في مواضع بدئها */
 @media (prefers-reduced-motion: reduce){
-  .orbit-dot{ animation: none; }
+  .orbit-dot{ animation: none; }             /* ثابتة عند ‎--start‎ */
+  .logo-dot{ visibility: hidden; }           /* «عنّي» نفسه في موضعها */
+  .orbit-stage{ transform: none; transition: none; }
   .hero-cta,
   .orbit-dot::before,
   .orbit-dot::after,
@@ -401,59 +345,95 @@
   .navbar--home .lang-btn:hover{ background: rgba(25, 33, 58, .05); }
 }
 
-/* ── عمق المدار: ثلاث طبقات ──────────────────────────────────────────────
-   خلف: النصف العلوي من المدارات (orbit-svg)، يمرّ وراء الرأس. وسط: الصورة
-   كاملة بلا دائرة، خلفيتها ورقٌ قريب من ورق الموقع وحوافّها تذوب فيه. أمام:
-   النصف السفلي (orbit-front) يمرّ فوق الصدر. النقاط روابط فتبقى فوق الكلّ. */
+/* ── الصورة: تطلع من قلب الهلال ────────────────────────────────────────────
+   إطارٌ واحد لكل الصور (760×1104، العينان عند 362.5، 456) بشفافية نظيفة. الصندوق
+   في وحدات الرسم: (-183.6، -277.0) بعرض 345 وارتفاع 501.2 — العينان عند
+   (−19، −70)، فيظهر الصدر والكتفان في جوف الهلال لا الرأس وحده. يقصّها الهلال
+   من أسفل على منتصف شريطه السفلي (clip-path)، بلا حافّة ولا تلاشٍ؛ والنصف
+   الأمامي من الشعار يغطّي خطّ القصّ، فتبدو داخلةً فيه. */
 .hero-bust{
-  /* الصدر والكتفان: القصّ بعرض الصورة كلّه، والوجه بمقاسه وموضعه كما كان */
   position: absolute;
-  left: 23.94%;
-  top: 12.96%;
-  inline-size: 54.66%;                     /* 383 من 700 */
-  block-size: 88.96%;                      /* 480 من 540 */
+  left: 25.206%;
+  top: 0.556%;
+  inline-size: 49.286%;
+  block-size: 92.807%;
   z-index: 1;
-  -webkit-mask:
-    linear-gradient(to bottom, transparent 0, #000 6%, #000 74%, transparent 97%),
-    radial-gradient(ellipse 50% 68% at 50% 46%, #000 76%, transparent 100%);
-  -webkit-mask-composite: source-in;
-          mask:
-    linear-gradient(to bottom, transparent 0, #000 6%, #000 74%, transparent 97%),
-    radial-gradient(ellipse 50% 68% at 50% 46%, #000 76%, transparent 100%);
-          mask-composite: intersect;
-}
-/* صور اللغات بأزيائها (assets/images/hero/portrait): فوق إطارها 150 بكسلاً
-   زائدة، فالصندوق أطول للأعلى بقدرها (75.5 من 540) والوجه في موضعه نفسه؛
-   الشفافية مخبوزة فيها على شكل المدار، فلا قناع هنا: الرأس والقبّعة كاملان. */
-.hero-bust.is-portrait{
-  top: -1.016%;
-  block-size: 102.936%;
-  -webkit-mask: none;
-          mask: none;
+  pointer-events: none;
+  clip-path: polygon(-5.06% -11.97%, -5.06% 75.21%, -4.42% 75.27%, -3.75% 75.15%, -3.11% 75.09%, -2.45% 75.07%, -1.78% 74.95%, -1.14% 74.93%, -0.48% 74.83%, 0.16% 74.79%, 0.83% 74.69%, 1.49% 74.67%, 2.13% 74.59%, 2.80% 74.49%, 3.44% 74.45%, 4.10% 74.45%, 4.77% 81.45%, 5.41% 82.31%, 6.07% 83.07%, 6.71% 83.75%, 7.38% 84.32%, 8.05% 84.86%, 8.68% 85.28%, 9.35% 85.62%, 9.99% 86.22%, 10.65% 86.56%, 11.32% 86.90%, 11.96% 87.20%, 12.62% 87.34%, 13.26% 87.58%, 13.93% 87.98%, 14.60% 88.26%, 15.23% 88.42%, 15.90% 88.67%, 16.54% 88.93%, 17.20% 89.07%, 17.87% 89.35%, 18.51% 89.43%, 19.18% 89.59%, 19.81% 89.79%, 20.48% 90.03%, 21.15% 90.07%, 21.78% 90.27%, 22.45% 90.39%, 23.09% 90.47%, 23.76% 90.71%, 24.42% 90.73%, 25.06% 90.79%, 25.73% 90.95%, 26.36% 90.95%, 27.03% 91.07%, 27.70% 91.15%, 28.34% 91.35%, 29.00% 91.37%, 29.64% 91.37%, 30.31% 91.43%, 30.97% 91.47%, 31.61% 91.49%, 32.28% 91.63%, 32.91% 91.63%, 33.58% 91.63%, 34.25% 91.63%, 34.89% 91.63%, 35.55% 91.63%, 36.19% 91.63%, 36.86% 91.63%, 37.52% 91.63%, 38.16% 91.63%, 38.83% 91.61%, 39.47% 91.61%, 40.13% 91.57%, 40.80% 91.55%, 41.44% 91.41%, 42.10% 91.41%, 42.74% 91.41%, 43.41% 91.41%, 44.07% 91.37%, 44.71% 91.23%, 45.38% 91.05%, 46.02% 91.01%, 46.68% 90.99%, 47.35% 90.95%, 47.99% 90.89%, 48.65% 90.73%, 49.29% 90.59%, 49.96% 90.53%, 50.62% 90.47%, 51.26% 90.27%, 51.93% 90.17%, 52.57% 90.11%, 53.23% 89.99%, 53.90% 89.83%, 54.54% 89.71%, 55.20% 89.59%, 55.84% 89.37%, 56.51% 89.37%, 57.18% 89.17%, 57.81% 88.93%, 58.48% 88.83%, 59.12% 88.67%, 59.78% 88.48%, 60.45% 88.32%, 61.09% 88.02%, 61.76% 87.94%, 62.39% 87.60%, 63.06% 87.58%, 63.73% 87.32%, 64.36% 87.12%, 65.03% 86.92%, 65.67% 86.68%, 66.34% 86.48%, 67.00% 86.22%, 67.64% 86.00%, 68.31% 85.68%, 68.94% 85.48%, 69.61% 85.20%, 70.28% 84.86%, 70.91% 84.66%, 71.58% 84.32%, 72.22% 84.17%, 72.89% 83.81%, 73.55% 83.43%, 74.19% 83.29%, 74.86% 82.87%, 75.49% 82.65%, 76.16% 82.31%, 76.83% 81.93%, 77.47% 81.49%, 78.13% 81.29%, 78.77% 80.89%, 79.44% 80.49%, 80.10% 80.05%, 80.74% 79.86%, 81.41% 79.40%, 82.05% 78.96%, 82.71% 78.56%, 83.38% 78.10%, 84.02% 77.80%, 84.68% 77.34%, 85.32% 76.84%, 85.99% 76.38%, 86.65% 75.88%, 87.29% 75.41%, 87.96% 74.83%, 88.60% 74.29%, 89.26% 73.77%, 89.93% 73.17%, 90.57% 72.57%, 91.23% 71.73%, 91.87% 71.06%, 92.54% 70.42%, 93.20% 69.70%, 93.84% 68.68%, 94.51% 67.78%, 95.15% 66.81%, 95.81% 65.03%, 96.48% 58.94%, 97.12% 58.70%, 97.78% 58.48%, 98.42% 58.27%, 99.09% 58.03%, 99.76% 58.03%, 100.39% 57.81%, 101.06% 57.81%, 101.70% 57.81%, 102.36% 57.37%, 102.36% -11.97%);
 }
 .hero-bust picture,
 .hero-bust img{ display: block; inline-size: 100%; block-size: 100%; }
-.hero-bust img{ object-fit: cover; }
-@media (prefers-reduced-motion: no-preference){
-  .hero-bust{ animation: hero-fade 900ms var(--ease) 100ms both; }
-  .orbit-front{ animation: hero-fade 1200ms var(--ease) 300ms both; }
-}
-.orbit-front{
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  inline-size: 100%;
-  block-size: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
+.hero-bust img{ object-fit: contain; }
 .orbit-dot{ z-index: 3; }
-/* النصف الخلفي من المدار: النقطة وراء الصورة (الصورة لا تلتقط النقر، فتبقى
-   النقطة قابلة للنقر حيث تظهر). المفعّلة تعلو دائماً. */
-.orbit-dot.is-behind{ z-index: 0; }
 .orbit-dot.is-active,
 .orbit-dot.is-launching{ z-index: 4; }
-.hero-bust{ pointer-events: none; }
+
+/* ميلٌ خفيف مع المؤشر (‎--lean‎ و‎--open‎ من السكربت) */
+.orbit-stage{
+  transform: rotate(calc(var(--lean, 0) * 1deg)) scale(calc(1 + var(--open, 0) * .012));
+  transition: transform 900ms var(--ease);
+}
+
+/* ── الدخول ─────────────────────────────────────────────────────────────── */
+@property --sweep{ syntax: '<angle>'; inherits: false; initial-value: 372deg; }
+@media (prefers-reduced-motion: no-preference){
+  /* ١. خطٌّ واحد ينفتح حول مركز الهلال، من فتحة المدار (38°) */
+  .logo-layer{
+    -webkit-mask: conic-gradient(from 38deg at 48.71% 67.56%, #000 var(--sweep), transparent calc(var(--sweep) + 10deg));
+            mask: conic-gradient(from 38deg at 48.71% 67.56%, #000 var(--sweep), transparent calc(var(--sweep) + 10deg));
+    animation: logo-open 1100ms cubic-bezier(.45, 0, .2, 1) both;
+  }
+  /* ٢. نقطة الشعار تظهر في قلبه بمقاسه مع اكتماله، وعند 1.35s تخرج إلى فتحة
+     المدار: يميناً أوّلاً ثم صعوداً (المحوران بتسارعين مختلفين، فينحني المسار
+     حول الوجه)، وتصغر من أوّل خروجها إلى مقاس الكوكب. تبلغ المدار عند 1.95s،
+     وعند 2.25s يتسلّمها «عنّي» ويسير. */
+  .logo-dot-x{ animation: logo-dot-x 2250ms both; }
+  .logo-dot-y{ animation: logo-dot-y 2250ms both; }
+  .logo-dot  { animation: logo-dot 2250ms both, logo-dot-off 1ms 2250ms forwards; }
+  /* ٣. الصورة تطلع من الهلال */
+  .hero-bust img{ animation: bust-rise 800ms cubic-bezier(.2, .7, .2, 1) 1450ms both; }
+  /* ٤. النقاط: تظهر عند 2.25s وتبدأ السير، كلٌّ من ‎--start‎ */
+  .orbit-dot{
+    animation:
+      dot-in 500ms var(--ease) 2250ms both,
+      orbit-run var(--dur) linear calc(2250ms - (var(--start) + var(--phase)) * var(--dur)) infinite both;
+  }
+  /* «عنّي» لا يظهر ظهوراً: يتسلّم نقطة الشعار في موضعها، ثم تتّسع هالته */
+  .orbit-dot.dot--inner{
+    animation:
+      dot-handoff 2250ms step-end both,
+      orbit-run var(--dur) linear calc(2250ms - (var(--start) + var(--phase)) * var(--dur)) infinite both;
+  }
+  .orbit-dot.dot--inner::before{ animation: halo-in 600ms var(--ease) 2250ms both; }
+}
+@keyframes logo-open{ from{ --sweep: -10deg; } to{ --sweep: 372deg; } }
+/* 0–0.79s خفيّة · 0.79–1.1s تكبر في القلب · تثبت · 1.35–1.95s إلى المدار ·
+   تنتظر حتى 2.25s (‎--end-s‎ من السكربت: مقاس قلب الكوكب بوحدات الرسم) */
+@keyframes logo-dot-x{
+  0%    { transform: translateX(var(--from-x)); }
+  60%   { transform: translateX(var(--from-x)); animation-timing-function: cubic-bezier(.3, .55, .3, 1); }
+  86.67%{ transform: none; }
+  100%  { transform: none; }
+}
+@keyframes logo-dot-y{
+  0%    { transform: translateY(var(--from-y)); }
+  60%   { transform: translateY(var(--from-y)); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  86.67%{ transform: none; }
+  100%  { transform: none; }
+}
+@keyframes logo-dot{
+  0%    { transform: scale(0); animation-timing-function: step-end; }
+  35%   { transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  49%   { transform: scale(var(--from-s)); }
+  60%   { transform: scale(var(--from-s)); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  80%   { transform: scale(var(--end-s, .5)); }
+  100%  { transform: scale(var(--end-s, .5)); }
+}
+@keyframes logo-dot-off{ to{ visibility: hidden; } }
+@keyframes dot-handoff{ from{ visibility: hidden; } to{ visibility: visible; } }
+@keyframes halo-in{ from{ scale: 0; opacity: 0; } }
+@keyframes bust-rise{ from{ transform: translateY(64%); } }
+@keyframes dot-in{ from{ opacity: 0; scale: .4; } }
 
 /* الانطلاق: نبضةٌ بلون النقطة — الهالة تتّسع وتذوب، والقلب يرسل حلقةً — ثم
    تنتقل الصفحة وتكبر النقطة إلى شعار القسم. والمدار كلّه يقف لحظتها. */

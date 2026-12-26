@@ -2035,6 +2035,13 @@ const PRELOAD_FONTS = [
     'thmanyahseriftext-Regular.woff2',
     'thmanyahsans-Regular.woff2'
 ];
+// الصورة العربية بمقاسيها كما في <picture> الهيرو (ويطابقها AR_PORTRAIT في js/i18n.js)
+const AR_PORTRAIT = {
+    href: '/assets/images/hero/portrait/ar.webp',
+    type: 'image/webp',
+    srcset: '/assets/images/hero/portrait/ar-640.webp 640w, /assets/images/hero/portrait/ar.webp 760w',
+    sizes: '(min-width: 64rem) clamp(256px, 25.4vw, 366px), (min-width: 37.5rem) min(276px, calc(50.4vw - 11px)), min(197px, calc(49.3vw - 9px))'
+};
 
 const MANAGED_ASSETS = {
     'index.html': {
@@ -2044,11 +2051,14 @@ const MANAGED_ASSETS = {
             { file: 'project.css', note: 'بطاقات المختارات: المشروع في project.css والمقال في article.css' },
             { file: 'article.css' },
             { file: 'responsive.css' },
-            { file: 'hero.css', note: 'الهيرو «الورق»: المدار والنقاط وزخرفة الريزو — بعد responsive.css كي يغلب على الشريط' }
+            { file: 'hero.css', note: 'الهيرو «الشعار»: الشعار والصورة والنقاط — بعد responsive.css كي يغلب على الشريط' }
         ],
+        // خطوط ما فوق الحدّ في الرئيسية: الاسم (Serif Display Bold) والسطران تحته
+        // والبطاقات (Sans Bold وRegular)
+        fonts: ['thmanyahserifdisplay-Bold.woff2', 'thmanyahsans-Bold.woff2', 'thmanyahsans-Regular.woff2'],
         // صورة الهيرو هي LCP: تُحمَّل مسبقاً قبل أن يكتشفها المحلّل
-        preload: [{ href: '/assets/images/hero/profile-bust-wide.webp', type: 'image/webp' }],
-        js: ['js/i18n.js', 'js/covers.js', 'main.js', 'js/hero-orbit.js', 'animations.js', 'projects.js', 'js/articles-list.js']
+        preload: [AR_PORTRAIT],
+        js: ['js/i18n.js', 'js/covers.js', 'main.js', 'js/hero-orbit.js', 'animations.js', 'js/journey-orbit.js', 'projects.js', 'js/articles-list.js']
     },
     '404.html': {
         css: [
@@ -2067,10 +2077,12 @@ function assetsRegion(cfg, v) {
     L.push(`    <script src="${C.asset('js/view-transitions.js', v)}"></script>`);
     L.push('');
     L.push('    <!-- تحميل مسبق لما يظهر فوق حدّ الشاشة فقط -->');
-    PRELOAD_FONTS.forEach((f) =>
+    (cfg.fonts || PRELOAD_FONTS).forEach((f) =>
         L.push(`    <link rel="preload" href="/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`));
-    (cfg.preload || []).forEach((img) =>
-        L.push(`    <link rel="preload" href="${img.href}" as="image" type="${img.type}" fetchpriority="high">`));
+    (cfg.preload || []).forEach((img) => {
+        const set = img.srcset ? ` imagesrcset="${img.srcset}" imagesizes="${img.sizes}"` : '';
+        L.push(`    <link rel="preload" href="${img.href}" as="image" type="${img.type}"${set} fetchpriority="high">`);
+    });
     L.push('');
     L.push('    <!-- Styles -->');
     cfg.css.forEach((entry) => {
