@@ -2041,74 +2041,80 @@ section.on-ink{
 }
 
 
-/* ── رحلة بناء الحل: أعمدة صاعدة ─────────────────────────────────────────
-   الرحلة من المشكلة إلى أثرٍ يُقاس، فتُرسم كما يُرسم الأثر: مخطّط أعمدة
-   يعلو عموداً بعد عمود. لكلّ مرحلة عمودٌ بلونها، رقمه في رأسه، ونصّها
-   تحت خطّ الأساس. ترتيب RTL (يمين → يسار) يأتي من اتجاه المستند، فيصعد
-   المخطّط نحو اليسار في العربية ونحو اليمين في الإنجليزية بلا قاعدة خاصة.
+/* ── رحلة بناء الحل: المراحل على مدار ───────────────────────────────────
+   المدار ضربةُ حبرٍ في تكوين القسم لا صورةٌ بجانبه، يتبدّل سُمكها كضربة
+   الشعار. يرسمها js/journey-orbit.js من مواضع المراحل الفعلية:
+   • الحاسوب (≥60rem): تدخل من حافة الصفحة وترقّ صاعدةً بالمراحل الأربع
+     (‎--lift يحسبه السكربت)، ثم تلتفّ على نفسها مرّةً وتذوب مقابل العنوان.
+   • اللوحي: الخطّ نفسه فوق القائمة، ونقاط المراحل عليه.
+   • الجوال: كوكبٌ هافتون يطلّ من حافة البداية، والمراحل على مدارٍ حوله،
+     ونصّها ينزاح مع الانحناء (‎--in).
+   بلا سكربت: لا خطّ، والكواكب نقاطٌ ملوّنة والقائمة سليمة.
 
-   ‏<ol> فالترتيب هو المعنى، ولذلك nth-child لا data-motif: اللون والارتفاع
-   يشفّران موضع المرحلة في التسلسل، فلو أُعيد ترتيبها تبعتها. */
+   ‏<ol> فالترتيب هو المعنى، ولذلك nth-child لا data-motif. */
+.skills{ overflow: clip; }
+.skills > .container{ position: relative; }
+.skills.has-orbit .section-kicker::after{ content: none; }   /* المدار يقوم مقام الخطّ */
+.skills .section-head,
+.journey{ position: relative; z-index: 1; }
+
+.journey-path{
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.jp-ink{ fill: #19213A; }   /* حبر الشعار */
+.jp-sun{ stroke: var(--stage-2-ink); stroke-linecap: round; }   /* هافتون الجوال */
+
+/* ── القائمة ── */
 .journey-grid{
-  --chart-h: 9.5rem;
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 var(--s-6);
+  grid-template-columns: minmax(0, 1fr);
   list-style: none;
 }
-/* خطّ الأساس: محور المخطّط تحت الأعمدة الأربعة */
-.journey-grid::before{
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: var(--chart-h);
-  block-size: 1px;
-  background: var(--border-strong);
+.stage-card{
+  position: relative;
+  display: flex;
+  flex-direction: column;
 }
-
-.stage-card{ display: flex; flex-direction: column; }
-.stage-card:nth-child(1){ --stage-ink: var(--stage-1-ink); --stage-bar: var(--stage-1-bar); --h: 0.36; }
-.stage-card:nth-child(2){ --stage-ink: var(--stage-2-ink); --stage-bar: var(--stage-2-bar); --h: 0.57; }
-.stage-card:nth-child(3){ --stage-ink: var(--stage-3-ink); --stage-bar: var(--stage-3-bar); --h: 0.78; }
-.stage-card:nth-child(4){ --stage-ink: var(--stage-4-ink); --stage-bar: var(--stage-4-bar); --h: 1; }
+.stage-card:nth-child(1){ --stage-ink: var(--stage-1-ink); --stage-bar: var(--stage-1-bar); }
+.stage-card:nth-child(2){ --stage-ink: var(--stage-2-ink); --stage-bar: var(--stage-2-bar); }
+.stage-card:nth-child(3){ --stage-ink: var(--stage-3-ink); --stage-bar: var(--stage-3-bar); }
+.stage-card:nth-child(4){ --stage-ink: var(--stage-4-ink); --stage-bar: var(--stage-4-bar); }
 .stage-canvas{ display: none; }   /* محفوظ في العقد، لم يعد يُرسم عليه */
 
-/* خانة المخطّط: ارتفاع ثابت، والعمود يقف على قاعدتها */
-.stage-bar{
-  position: relative;
-  display: block;
-  block-size: var(--chart-h);
-}
-.stage-bar::before{
-  content: '';
+/* نقطة المرحلة بلونها، وحلقةٌ ورقية تفصلها عن الخطّ. مركزها على المدار. */
+.stage-planet{
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  block-size: calc(var(--h) * 100%);
-  background: var(--stage-bar);
-  border-block-start: 2px solid var(--stage-ink);
-  border-start-start-radius: var(--r-control);
-  border-start-end-radius: var(--r-control);
-  transform-origin: 50% 100%;
+  inline-size: .875rem;
+  block-size: .875rem;
+  border-radius: 50%;
+  background: var(--stage-ink);
+  box-shadow: 0 0 0 5px var(--bg-canvas);
+  transition: scale 320ms var(--ease-out);
 }
-/* الرقم في رأس عموده: قاعدته تحت حافّة العمود بـ ‎2.75rem دائماً */
+.stage-card:hover .stage-planet{ scale: 1.35; }
+
+.stage-head{
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+}
 .stage-number{
-  position: absolute;
-  inset-inline-start: var(--s-4);
-  inset-block-end: calc(var(--h) * 100% - 2.75rem);
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: 1.125rem;
   font-weight: 700;
   line-height: 1;
   color: var(--stage-ink);
 }
-
 .stage-title{
   font-family: var(--font-text);
   font-size: var(--t-h3);
   font-weight: 700;
-  margin-block-start: var(--s-6);
 }
 .stage-desc{
   font-family: var(--font-text);
@@ -2116,68 +2122,70 @@ section.on-ink{
   line-height: 1.85;
   color: var(--text-muted);
   margin-block-start: var(--s-2);
+  max-inline-size: 36ch;
 }
-.stage-tags{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--s-2);
-  margin-block-start: var(--s-4);
-  font-family: var(--font-sans);
-  font-size: var(--t-meta);
-  color: var(--text-faint);
-}
-/* الفاصلة على الوسم السابق لا على التالي: بـ::before كانت تُفتتح بها
-   الأسطر الملتفّة. وبـ::after تلتفّ مع وسمها ذيلاً لا صدراً. */
-.stage-tag:not(:last-child)::after{
-  content: '·';
-  margin-inline-start: var(--s-2);
-}
-
-/* نموّ الأعمدة عند الكشف: العمود يرتفع من قاعدته، والرقم يلحقه.
-   البوابتان نفساهما (‎.js والحركة المسموحة) — بدونهما العمود قائم أصلاً. */
-@media (prefers-reduced-motion: no-preference){
-  .js .stage-bar::before{ transition: transform 640ms var(--ease-out); }
-  .js .stage-number{ transition: opacity var(--dur-slow) var(--ease-out) 260ms; }
-  .js .stage-card:not(.animate) .stage-bar::before{ transform: scaleY(0.12); }
-  .js .stage-card:not(.animate) .stage-number{ opacity: 0; }
-}
-
-/* ── الجوال: العمود يصير مقياساً أفقياً ─────────────────────────────────
-   في عمود واحد لا يُقرأ مخطّط أعمدة. يبقى المعنى نفسه بالمقياس نفسه:
-   مسارٌ ممتلئ بنسبة موضع المرحلة — ٣٦٪ ثم ٥٧٪ ثم ٧٨٪ ثم الامتلاء. */
+/* اللوحي: الخطّ نفسه بين العنوان والقائمة. مكانه محجوزٌ نسبةً من
+   العرض، ونقاط المراحل عليه، ولون كلٍّ منها لون رقمها في القائمة. */
 @media (max-width: 59.99rem){
+  .has-orbit .journey{ padding-block-start: 56%; }
+  .journey-grid{ gap: var(--s-8); }
+  .stage-planet{
+    display: none;
+    inset: 0 auto auto 0;
+    translate: calc(var(--px, 0px) - 50%) calc(var(--py, 0px) - 50%);
+  }
+  .has-orbit .stage-planet{ display: block; }
+}
+/* الجوال: المراحل حول الكوكب، ونصّ كلٍّ منها ينزاح بقدر انحناء المدار عنده */
+@media (max-width: 37.49rem){
+  .skills{ overflow: clip visible; }   /* طرف المدار يخرج من الحافة تحت نهاية القسم بقليل */
+  .has-orbit .journey{ padding-block: var(--s-8) var(--s-12); }
+  .journey-grid{ gap: 2.5rem; }
+  .stage-card{ padding-inline-start: var(--in, 0px); }
+  .stage-desc{ text-wrap: balance; }
+}
+@media (min-width: 37.5rem) and (max-width: 59.99rem){
+  .has-orbit .journey{ padding-block-start: 42%; }
+  .journey-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* حاسوب ضيّق: الرقم فوق العنوان، فلا تفيض الكلمات الطويلة عن عمودها */
+@media (min-width: 60rem) and (max-width: 74.99rem){
+  .stage-head{ flex-direction: column; gap: var(--s-2); }
+}
+/* الحاسوب: أربعة أعمدة على المدار. الكوكب على زاوية البداية العليا لكل
+   مرحلة، والمحتوى تحته؛ والإزاحة الرأسية من السكربت. */
+@media (min-width: 60rem){
+  .journey{ padding-block: var(--s-8) 0; }
   .journey-grid{
-    grid-template-columns: 1fr;
-    gap: var(--s-12);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--s-8);
+    align-items: start;
   }
-  .journey-grid::before{ display: none; }
+  .stage-card{
+    margin-block-start: var(--lift, 0px);
+    padding-block-start: 2.5rem;
+    transition: margin-block-start 600ms var(--ease-out);
+  }
+  .stage-planet{ inset-block-start: 0; inset-inline-start: 0; translate: 0 -50%; }
+  :root[dir="rtl"] .stage-planet{ translate: 50% -50%; }
+  :root:not([dir="rtl"]) .stage-planet{ translate: -50% -50%; }
+}
 
-  .stage-bar{
-    block-size: 2.75rem;
-    border-radius: var(--r-control);
-    background: var(--bg-element);
-  }
-  .stage-bar::before{
-    inset-block: 0;
-    inset-inline-end: auto;
-    block-size: auto;
-    inline-size: calc(var(--h) * 100%);
-    border-block-start: 0;
-    border-inline-end: 2px solid var(--stage-ink);
-    border-radius: var(--r-control);
-    transform-origin: var(--origin-start);
-  }
-  .stage-number{
-    inset-block: 0;
-    display: flex;
-    align-items: center;
-    inset-inline-start: var(--s-3);
-  }
-  .stage-title{ margin-block-start: var(--s-4); }
-
-  @media (prefers-reduced-motion: no-preference){
-    .js .stage-card:not(.animate) .stage-bar::before{ transform: scaleX(0.12); }
-  }
+/* الكشف: قناعٌ هو خطّ منتصف كل ضربة يُرسم من أوّله. السكربت لا ينشئ القناع
+   أصلاً مع تقليل الحركة، ويرفعه بعد الرسم. */
+.jp-wipe{
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2400ms cubic-bezier(.45, 0, .2, 1);
+}
+.journey-path.is-drawn .jp-wipe{ stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference){
+  .jp-sun{ transition: opacity 1400ms var(--ease-out), transform 1800ms var(--ease-out); }
+  .journey-path:not(.is-drawn) .jp-sun{ opacity: 0; transform: translateX(28px); }
+  :root:not([dir="rtl"]) .journey-path:not(.is-drawn) .jp-sun{ transform: translateX(-28px); }
 }
 
 /* ============================================================================

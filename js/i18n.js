@@ -381,36 +381,36 @@
         document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
     }
 
-    /* صورة الواجهة بزيّ أهل اللغة (الرئيسية وحدها). الأصل للعربية، والأردية
-       تشارك البنغالية صورتها. */
+    /* صورة الواجهة بزيّ أهل اللغة (الرئيسية وحدها). كلّها في إطارٍ واحد
+       (760×1104) بشفافية نظيفة، فلا تتغيّر إلا الصورة. العربية بمقاسيها كما في
+       index.html، والأردية تشارك البنغالية صورتها. */
     const PORTRAITS = { en: 'en', fr: 'fr', es: 'es', de: 'de', pt: 'pt', tr: 'tr', ru: 'ru', zh: 'zh',
         ja: 'ja', hi: 'hi', bn: 'bn', ur: 'bn', id: 'id' };
-    let bust = null, bustOriginal = '';
-    function portraitUrl(code) {
-        if (!bust) {
-            bust = document.querySelector('.hero-bust picture');
-            if (!bust) return null;
-            const ar = bust.querySelector('source').getAttribute('srcset');
-            bustOriginal = /\/portrait\//.test(ar) ? 'assets/images/hero/profile-bust-wide.webp' : ar;
-        }
-        return PORTRAITS[code] ? `assets/images/hero/portrait/${PORTRAITS[code]}.webp` : bustOriginal;
+    const AR_PORTRAIT = {
+        srcset: 'assets/images/hero/portrait/ar-640.webp 640w, assets/images/hero/portrait/ar.webp 760w',
+        sizes: '(min-width: 64rem) clamp(256px, 25.4vw, 366px), (min-width: 37.5rem) min(276px, calc(50.4vw - 11px)), min(197px, calc(49.3vw - 9px))',
+        src: 'assets/images/hero/portrait/ar.jpg'
+    };
+    function portraitFor(code) {
+        if (!PORTRAITS[code]) return AR_PORTRAIT;
+        const u = `assets/images/hero/portrait/${PORTRAITS[code]}.webp`;
+        return { srcset: u, sizes: '', src: u };
     }
     function setPortrait(code) {
-        const url = portraitUrl(code);
-        if (!url) return;
-        const img = bust.querySelector('img');
-        if (img.getAttribute('src') === url) return;
-        bust.querySelector('source').srcset = url;
-        img.src = url;
-        // صور الأزياء أطول للأعلى وشفافيتها مخبوزة فيها (css/hero.css)
-        bust.parentNode.classList.toggle('is-portrait', url.includes('/portrait/'));
+        const pic = document.querySelector('.hero-bust picture');
+        if (!pic) return;
+        const p = portraitFor(code), source = pic.querySelector('source'), img = pic.querySelector('img');
+        if (source.getAttribute('srcset') === p.srcset) return;
+        if (p.sizes) source.setAttribute('sizes', p.sizes); else source.removeAttribute('sizes');
+        source.srcset = p.srcset;
+        img.src = p.src;
     }
     /** تُجلب الصورة وتُفكّ قبل التبديل، فلا تظهر فارغةً لحظة الانتقال */
     function preloadPortrait(code) {
-        const url = portraitUrl(code);
-        if (!url) return Promise.resolve();
-        const im = new Image();
-        im.src = url;
+        if (!document.querySelector('.hero-bust picture')) return Promise.resolve();
+        const p = portraitFor(code), im = new Image();
+        if (p.sizes) { im.sizes = p.sizes; im.srcset = p.srcset; }   // يختار المقاس كما ستختاره الصفحة
+        im.src = p.src;
         return im.decode().catch(() => {});
     }
 
